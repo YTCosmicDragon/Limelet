@@ -2331,13 +2331,13 @@
            const errorText = String(detail);
            const networkFailure = error instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(errorText);
            console.warn('Supabase authentication request did not complete:', errorText);
-           if (authMode === 'signup' && (error?.code === 'user_already_exists' || error?.code === 'email_exists' || /already (registered|exists)|user already registered/i.test(errorText))) {
-             errorBox.textContent = 'This username already has an account. Choose Login below to sign in.';
-                       } else if (networkFailure) {
-              errorBox.textContent = 'The account service could not be reached from this preview. Check your connection, then try again.';
-            } else if (/invalid login credentials|invalid email or password/i.test(errorText)) {
-              errorBox.textContent = `No account matched “${username}” and that password. Check the spelling and password, then try again.`;
-            } else {
+                       if (authMode === 'signup' && (error?.code === 'user_already_exists' || error?.code === 'email_exists' || /already (registered|exists)|user already registered/i.test(errorText))) {
+              errorBox.textContent = 'Could not create an account with those details. Please check them and try again.';
+                        } else if (networkFailure) {
+               errorBox.textContent = 'The account service could not be reached from this preview. Check your connection, then try again.';
+             } else if (/invalid login credentials|invalid email or password/i.test(errorText)) {
+               errorBox.textContent = 'Sign-in failed. Check your login details and try again. Having trouble signing in to an older account? Try the login method you originally used. If you still can’t get in, contact support for help.';
+             } else {
               errorBox.textContent = errorText || 'Could not sign in. Check your username and password and try again.';
             }
          }
