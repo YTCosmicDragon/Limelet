@@ -2940,8 +2940,14 @@ el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stat
           const key = String(account.id), cached = players.get(key) || {};
           players.set(key, {...cached, ...publicLook(), id:account.id, name:account.username, last:cached.last});
         }
-        const now = Date.now();
-               const sorted = [...players.values()].map(player => ({...player, online:String(player.id)===String(account?.id)||(livePresenceReady?livePresenceIds.has(String(player.id)):Number(player.last)>0&&now-Number(player.last)<60000)})).sort((a,b) => Number(b.online)-Number(a.online)||String(a.name||'Player').localeCompare(String(b.name||'Player'),undefined,{sensitivity:'base'}));
+                 const now = Date.now();
+         // Use either live Supabase presence or the existing Gun heartbeat. Some
+         // players may only be visible through one of these live-status channels.
+         const sorted = [...players.values()].map(player => {
+           const id = String(player.id);
+           const freshHeartbeat = Number(player.last) > 0 && now - Number(player.last) < 60000;
+           return {...player, online:id===String(account?.id) || livePresenceIds.has(id) || freshHeartbeat};
+         }).sort((a,b) => Number(b.online)-Number(a.online)||String(a.name||'Player').localeCompare(String(b.name||'Player'),undefined,{sensitivity:'base'}));
 
        $('#onlineCount').textContent = sorted.length;
                                list.innerHTML = sorted.length ? sorted.map(player => {const banner=player.banner||'Sunshine Starter';return `<div class="player" style="${esc(bannerBackground(player))}" title="${esc(player.online?'Online':'Offline')} · ${esc(banner)}"><i class="online-dot ${player.online?'':'offline'}" aria-label="${player.online?'Online':'Offline'}"></i>${customAvatar(player,36)}<span class="player-info"><span class="player-name" style="color:${esc(player.name_color||'#fff')}">${esc(player.name||'Player')}${String(player.id)===String(account?.id)?' (you)':''}</span><span class="player-banner-label">${esc(banner)}</span></span></div>`}).join('') : '<div class="muted">No players found</div>';
