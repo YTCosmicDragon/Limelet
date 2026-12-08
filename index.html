@@ -1883,7 +1883,9 @@
          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
          global: { fetch: supabaseFetch }
        });
-    let profileView = null, leaderboardSort = 'tokens', tradesSubscription = null, tradeChatSubscription = null, activeTrade = null, tradeMessages = [], chatSubscription = null;
+         let profileView = null, leaderboardSort = 'tokens', tradesSubscription = null, tradeChatSubscription = null, activeTrade = null, tradeMessages = [], chatSubscription = null;
+     let livePresenceChannel = null, livePresenceReady = false, livePresenceIds = new Set();
+
                                        const defaultPlusBadge = `<span class="lime-plus-badge" title="Limelet Plus" aria-label="Limelet Plus">PLUS</span>`;
                        function plusBadgeHtml() { return defaultPlusBadge; }
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -2097,9 +2099,50 @@
        if (!error) { activeEvent = event?.is_active ? event : null; if (account) { setTop(); if (page === 'market' || page === 'stats') render(); } }
      }
 
-                       let globalEventsChannel = null, profileUpdatesChannel = null;
-       function subscribeProfileUpdates(){if(!sb||profileUpdatesChannel)return;profileUpdatesChannel=sb.channel('limelet-profile-updates').on('postgres_changes',{event:'UPDATE',schema:'public',table:'profiles'},payload=>{const row=payload.new;if(!row?.id)return;globalOnline[row.id]={...globalOnline[row.id],...profileLook(row)};const rosterIndex=chatRoster.findIndex(p=>String(p.id)===String(row.id));if(rosterIndex>=0)chatRoster[rosterIndex]={...chatRoster[rosterIndex],...profileLook(row)};if(profileView?.id===row.id)profileView={...profileView,...row};if(page==='chat'){renderOnline();renderChatMessages();}else if(page==='leaderboard'||page==='friends'||page==='trade'||page==='tradeRoom'||page==='player'||page==='stats')render();}).on('postgres_changes',{event:'INSERT',schema:'public',table:'profiles'},()=>{loadChatRoster();}).subscribe();}
-               async function loadChatRoster(){if(!sb)return;try{let rows=[],from=0,batchSize=1000;while(true){const {data,error}=await sb.from('profiles').select('id,username,equipped_lime,name_color,chat_color,banner,custom_banner,unlocked_banners,is_lime_plus').order('username',{ascending:true}).range(from,from+batchSize-1);if(error)throw error;const batch=data||[];rows=rows.concat(batch);if(batch.length<batchSize)break;from+=batchSize;}chatRoster=rows.map(row=>{const cached=globalOnline[row.id]||{},look=profileLook(row);const current={...cached,...look,id:row.id,name:row.username||cached.name||'Player',last:cached.last};globalOnline[row.id]=current;return current;});if(page==='chat')renderOnline();}catch(error){console.warn('Could not load Chat player list:',error?.message||error);}}
+                                               let globalEventsChannel = null, profileUpdatesChannel = null;
+        function subscribeProfileUpdates(){if(!sb||profileUpdatesChannel)return;profileUpdatesChannel=sb.channel('limelet-profile-updates').on('postgres_changes',{event:'UPDATE',schema:'public',table:'profiles'},payload=>{const row=payload.new;if(!row?.id)return;globalOnline[row.id]={...globalOnline[row.id],...profileLook(row)};const rosterIndex=chatRoster.findIndex(p=>String(p.id)===String(row.id));if(rosterIndex>=0)chatRoster[rosterIndex]={...chatRoster[rosterIndex],...profileLook(row)};if(profileView?.id===row.id)profileView={...profileView,...row};if(page==='chat'){renderOnline();renderChatMessages();}else if(page==='leaderboard'||page==='friends'||page==='trade'||page==='tradeRoom'||page==='player'||page==='stats')render();}).on('postgres_changes',{event:'INSERT',schema:'public',table:'profiles'},()=>{loadChatRoster();}).subscribe();}
+        function subscribeLivePresence(){
+          if(!sb||!account)return;
+          if(livePresenceChannel){sb.removeChannel(livePresenceChannel).catch(()=>{});livePresenceChannel=null;}
+          livePresenceReady=false;
+          livePresenceIds=new Set();
+          const playerId=String(account.id), playerName=account.username;
+          const channel=sb.channel('limelet-online-presence',{config:{presence:{key:playerId}}});
+          livePresenceChannel=channel;
+          channel.on('presence',{event:'sync'},()=>{
+            const nextIds=new Set();
+            const state=channel.presenceState();
+            Object.values(state).flat().forEach(entry=>{
+              if(!entry?.id)return;
+              const id=String(entry.id);
+              nextIds.add(id);
+              globalOnline[id]={...globalOnline[id],...entry,id,name:entry.name||globalOnline[id]?.name||'Player',last:Date.now()};
+            });
+            livePresenceIds=nextIds;
+            livePresenceReady=true;
+            if(page==='chat')renderOnline();
+          });
+          channel.subscribe(async status=>{
+            if(status==='SUBSCRIBED'){
+              livePresenceReady=true;
+              try{await channel.track({id:playerId,name:playerName,connected_at:new Date().toISOString()});}
+              catch(error){console.warn('Could not publish live player status:',error?.message||error);livePresenceReady=false;}
+            }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+              livePresenceReady=false;
+              livePresenceIds.delete(playerId);
+              console.warn('Live player status is unavailable:',status);
+            }
+            if(page==='chat')renderOnline();
+          });
+        }
+        function clearLivePresence(){
+          const channel=livePresenceChannel;
+          livePresenceChannel=null;
+          livePresenceReady=false;
+          livePresenceIds=new Set();
+          if(channel&&sb)sb.removeChannel(channel).catch(error=>console.warn('Could not close live player status:',error?.message||error));
+        }
+                async function loadChatRoster(){if(!sb)return;try{let rows=[],from=0,batchSize=1000;while(true){const {data,error}=await sb.from('profiles').select('id,username,equipped_lime,name_color,chat_color,banner,custom_banner,unlocked_banners,is_lime_plus').order('username',{ascending:true}).range(from,from+batchSize-1);if(error)throw error;const batch=data||[];rows=rows.concat(batch);if(batch.length<batchSize)break;from+=batchSize;}chatRoster=rows.map(row=>{const cached=globalOnline[row.id]||{},look=profileLook(row);const current={...cached,...look,id:row.id,name:row.username||cached.name||'Player',last:cached.last};globalOnline[row.id]=current;return current;});if(page==='chat')renderOnline();}catch(error){console.warn('Could not load Chat player list:',error?.message||error);}}
 
       function subscribeGlobalEvents() {
        if (!sb || globalEventsChannel) return;
@@ -2300,8 +2343,10 @@
        const errorBox = $('#authError');
        if (!sb) { errorBox.textContent = 'Account service did not load. Please refresh and try again.'; return; }
        if (!username) { errorBox.textContent = 'Enter a username.'; return; }
-               const email = `${username.trim().toLowerCase().replace(/[^a-z0-9_]/g, '')}@limelet.game`;
-        if (email === '@limelet.game') { errorBox.textContent = 'Your username needs at least one letter, number, or underscore.'; return; }
+                               const authUsername = username.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+        const email = authUsername ? `${authUsername}@limelet.game` : '';
+         if (!email) { errorBox.textContent = 'Your username needs at least one letter, number, or underscore.'; return; }
+
        if (authMode === 'signup' && password !== form.get('confirm')) { errorBox.textContent = 'Your passwords do not match.'; return; }
                authNotice = '';
         errorBox.textContent = 'Connecting…';
@@ -2361,8 +2406,10 @@
         } catch (catalogError) {
           console.warn('Player signed in; shared catalog could not be loaded:',catalogError?.message || catalogError);
         }
-        await loadPlayerFromSupabase(user,profile);
-        page='stats'; render();
+                 await loadPlayerFromSupabase(user,profile);
+         subscribeLivePresence();
+         page='stats'; render();
+
      }
 
     function logout() {
@@ -2379,8 +2426,10 @@
       } catch (e) {
         live = false;
       }
-      delete globalOnline[signedOutAccount.id];
-      if (sb) sb.auth.signOut();
+             delete globalOnline[signedOutAccount.id];
+       clearLivePresence();
+       if (sb) sb.auth.signOut();
+
       account = null; playerProfile = null; data = freshData();
       authMode = 'login'; page = 'stats';
       render();
@@ -2892,7 +2941,8 @@ el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stat
           players.set(key, {...cached, ...publicLook(), id:account.id, name:account.username, last:cached.last});
         }
         const now = Date.now();
-       const sorted = [...players.values()].map(player => ({...player, online:String(player.id)===String(account?.id)||Number(player.last)>0&&now-Number(player.last)<60000})).sort((a,b) => Number(b.online)-Number(a.online)||String(a.name||'Player').localeCompare(String(b.name||'Player'),undefined,{sensitivity:'base'}));
+               const sorted = [...players.values()].map(player => ({...player, online:String(player.id)===String(account?.id)||(livePresenceReady?livePresenceIds.has(String(player.id)):Number(player.last)>0&&now-Number(player.last)<60000)})).sort((a,b) => Number(b.online)-Number(a.online)||String(a.name||'Player').localeCompare(String(b.name||'Player'),undefined,{sensitivity:'base'}));
+
        $('#onlineCount').textContent = sorted.length;
                                list.innerHTML = sorted.length ? sorted.map(player => {const banner=player.banner||'Sunshine Starter';return `<div class="player" style="${esc(bannerBackground(player))}" title="${esc(player.online?'Online':'Offline')} · ${esc(banner)}"><i class="online-dot ${player.online?'':'offline'}" aria-label="${player.online?'Online':'Offline'}"></i>${customAvatar(player,36)}<span class="player-info"><span class="player-name" style="color:${esc(player.name_color||'#fff')}">${esc(player.name||'Player')}${String(player.id)===String(account?.id)?' (you)':''}</span><span class="player-banner-label">${esc(banner)}</span></span></div>`}).join('') : '<div class="muted">No players found</div>';
 
@@ -3632,11 +3682,12 @@ el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stat
      function renderViewedStats(profile){const look=profile?.id===account?.id?publicLook():profileLook(profile);const custom=profile.customizations||{};if(profile.custom_banner&&!custom.bannerAsset)custom.bannerAsset=profile.custom_banner;return `<section class="panel" style="margin-bottom:14px">${panelHead('PLAYER PROFILE')}<div class="profile-head"><div class="profile-lime">${customAvatar(look,80)}</div><div><div class="banner" style="${bannerBackground({...profile,customizations:custom})}"><h2 style="color:${esc(profile.name_color||'inherit')}" >${esc(profile.username)}${profile.is_lime_plus?plusBadgeHtml():''}</h2><p>${esc(profile.banner||`Level ${Number(profile.level)||1} · Limelet player`)}</p>${profile.banner==='Custom Banner'?bannerAttachment(custom):''}</div><div class="small-grid"><div class="mini-stat">TOKENS<strong>${Number(profile.tokens)||0}</strong></div><div class="mini-stat">LEVEL<strong>${Number(profile.level)||1}</strong></div><div class="mini-stat">PACKS OPENED<strong>${Number(profile.packs_opened)||0}</strong></div><div class="mini-stat">MESSAGES SENT<strong>${Number(profile.messages_sent)||0}</strong></div><div class="mini-stat">LIMES UNLOCKED<strong>${profile.limes_unlocked||0}</strong></div></div><div class="profile-card-actions"><button class="btn green small" onclick="sendFriendRequest('${esc(profile.id)}')">Add Friend</button><button class="btn small trade-btn" onclick="startTradeById('${esc(profile.id)}')">Trade</button><button class="btn small alt" onclick="profileGiftTab='stats';render()">Stats</button><button class="btn small" onclick="profileGiftTab='gift';render()">GIFT</button><button class="btn small alt" onclick="profileView=null;go('stats')">Back to My Stats</button></div>${profileGiftTab==='gift'?`<div class="admin-section" style="margin-top:12px"><b>Send a gift to ${esc(profile.username)}</b><p>Choose tokens, a Lime from your collection, or Limelet Plus.</p><label>Gift type<select id="profileGiftType" onchange="updateProfileGiftFields()"><option value="lime">Blook</option><option value="tokens">Tokens</option><option value="plus">Limelet Plus</option></select></label><div id="profileGiftFields"><label>Your Blook<select id="profileGiftLime">${Object.entries(data.inventory||{}).filter(([,qty])=>Number(qty)>0).map(([id,qty])=>`<option value="${esc(id)}">${esc(limeLabel(limeById(id)))} · owned ${qty}</option>`).join('')}</select></label><label>Quantity<input id="profileGiftQuantity" type="number" min="1" max="999" value="1"></label></div><p class="muted">${playerProfile?.is_lime_plus?'Limelet Plus gifts can only be sent by a Plus member.':'Limelet Plus gifting requires the sender to have Plus.'}</p><button class="btn green small" onclick="sendProfileGift('${esc(profile.id)}')">Send gift</button></div>`:''}</div></div></section>`;}
     function renderPlayerProfile(el){el.innerHTML=`${profileView?renderViewedStats(profileView):''}<button class="btn small alt" onclick="go('stats')">Back to My Stats</button>`;}
 
-         async function sendFriendRequest(friendId){ if(friendId===account.id)return toast('You cannot add yourself.'); const {error}=await sb.from('friends').insert({requester_id:account.id,addressee_id:friendId,status:'pending'}); if(error)toast(error.message);else toast('Friend request sent.'); }
-    async function loadFriendsPreview(){const node=$('#statsFriendsPreview');if(!node||!sb)return; const {data:rows,error}=await sb.from('friends').select('*').or(`requester_id.eq.${account.id},addressee_id.eq.${account.id}`).eq('status','accepted'); if(error){node.textContent='Could not load friends.';return;}node.innerHTML=rows?.length?rows.map(r=>`<button class="username-link" onclick="openPlayerProfile('${esc(r.requester_id===account.id?r.addressee_username:r.requester_username)}')">${esc(r.requester_id===account.id?r.addressee_username:r.requester_username)}</button>`).join(' · '):'<span class="muted">No friends yet. Find players in chat or leaderboard.</span>';}
-                   async function renderFriends(el){el.innerHTML=`${title('My Friends','Keep up with the Limelet community.')}<section class="panel">${panelHead('FRIENDS & REQUESTS')}<div id="friendsList" class="social-panel">Loading friends…</div></section>`;const {data:rows,error}=await sb.from('friends').select('*').or(`requester_id.eq.${account.id},addressee_id.eq.${account.id}`).order('created_at',{ascending:false});const box=$('#friendsList');if(!box)return;if(error){box.textContent=error.message;return;}const friendIds=(rows||[]).map(r=>r.requester_id===account.id?r.addressee_id:r.requester_id);await loadProfileLooks(friendIds);if(!box.isConnected)return;box.innerHTML=(rows||[]).map(r=>{let incoming=r.addressee_id===account.id&&r.status==='pending',otherId=r.requester_id===account.id?r.addressee_id:r.requester_id,other=r.requester_id===account.id?r.addressee_username:r.requester_username,look=globalOnline[otherId]||{};return `<div class="social-row"><span>${customAvatar(look,34)} <button class="username-link" style="color:${esc(look.name_color||'inherit')}" onclick="openPlayerProfile('${esc(other||'Player')}')">${esc(other||'Player')}${r.status==='accepted'?' · Friend':' · Request'}</button><div class="banner" style="${bannerBackground(look)};min-height:24px;padding:4px 8px;margin-top:5px"><small>${esc(look.banner||'Sunshine Starter')}</small></div></span>${incoming?`<span><button class="btn green small" onclick="answerFriend('${esc(r.id)}','accepted')">Accept</button> <button class="btn red small" onclick="answerFriend('${esc(r.id)}','declined')">Decline</button></span>`:''}</div>`}).join('')||'<p class="muted">No friends or pending requests yet.</p>';}
-
-    async function answerFriend(id,status){const {error}=await sb.from('friends').update({status}).eq('id',id).eq('addressee_id',account.id);if(error)toast(error.message);else render();}
+              function friendRequestError(error){const code=String(error?.code||''),message=String(error?.message||'');if(code==='42P01'||code==='PGRST205'||/relation .*friends.* does not exist|table .*friends.* not found/i.test(message))return 'Friend requests are not set up yet: the public.friends table is missing.';if(code==='42501'||/row.level security|permission denied|not allowed/i.test(message))return 'Supabase blocked this friend action. Check the public.friends RLS policies: signed-in players must be able to read their own requests, create requests as themselves, and recipients must be able to accept or decline.';if(code==='23505')return 'A friend request or friendship already exists.';return `Friend action failed: ${message||'database request failed'}`;}
+     async function friendProfiles(rows){const ids=[...new Set((rows||[]).flatMap(r=>[r.requester_id,r.addressee_id]).filter(id=>id&&id!==account.id))];if(!ids.length)return{};const {data,error}=await sb.from('profiles').select('id,username').in('id',ids);if(error)throw error;return Object.fromEntries((data||[]).map(p=>[p.id,p.username]));}
+     async function sendFriendRequest(friendId){if(!sb||!account)return toast('Sign in to add friends.');friendId=String(friendId||'');if(!friendId||friendId===String(account.id))return toast('You cannot add yourself.');try{const {data:existing,error:lookupError}=await sb.from('friends').select('*').or(`requester_id.eq.${account.id},addressee_id.eq.${account.id}`).or(`requester_id.eq.${friendId},addressee_id.eq.${friendId}`);if(lookupError)throw lookupError;const relation=(existing||[]).find(r=>(r.requester_id===account.id&&r.addressee_id===friendId)||(r.requester_id===friendId&&r.addressee_id===account.id));if(relation?.status==='accepted')return toast('You are already friends.');if(relation?.status==='pending'){if(relation.addressee_id===account.id){const {error}=await sb.from('friends').update({status:'accepted'}).eq('id',relation.id).eq('addressee_id',account.id);if(error)throw error;toast('Friend request accepted.');render();}else toast('Your friend request is already pending.');return;}if(relation)return toast('A previous request exists. Ask the other player to send you a new request.');const {error}=await sb.from('friends').insert({requester_id:account.id,addressee_id:friendId,status:'pending'});if(error)throw error;toast('Friend request sent.');}catch(error){console.error('Could not send friend request:',error);toast(friendRequestError(error));}}
+     async function loadFriendsPreview(){const node=$('#statsFriendsPreview');if(!node||!sb||!account)return;const {data:rows,error}=await sb.from('friends').select('*').or(`requester_id.eq.${account.id},addressee_id.eq.${account.id}`).eq('status','accepted');if(error){node.textContent=friendRequestError(error);return;}try{const names=await friendProfiles(rows);node.innerHTML=rows?.length?rows.map(r=>{const id=r.requester_id===account.id?r.addressee_id:r.requester_id,name=names[id]||globalOnline[id]?.name||'Player';return `<button class="username-link" onclick="openPlayerProfile('${esc(name)}')">${esc(name)}</button>`}).join(' · '):'<span class="muted">No friends yet. Find players in chat or leaderboard.</span>';}catch(error){node.textContent=friendRequestError(error);}}
+     async function renderFriends(el){el.innerHTML=`${title('My Friends','Keep up with the Limelet community.')}<section class="panel">${panelHead('FRIENDS & REQUESTS')}<div id="friendsList" class="social-panel">Loading friends…</div></section>`;if(!sb||!account)return;const {data:rows,error}=await sb.from('friends').select('*').or(`requester_id.eq.${account.id},addressee_id.eq.${account.id}`).order('created_at',{ascending:false});const box=$('#friendsList');if(!box)return;if(error){box.textContent=friendRequestError(error);return;}const friendIds=(rows||[]).map(r=>r.requester_id===account.id?r.addressee_id:r.requester_id);await loadProfileLooks(friendIds);let names={};try{names=await friendProfiles(rows);}catch(error){console.warn('Could not load friend usernames:',error?.message||error);}if(!box.isConnected)return;box.innerHTML=(rows||[]).map(r=>{const incoming=r.addressee_id===account.id&&r.status==='pending',otherId=r.requester_id===account.id?r.addressee_id:r.requester_id,other=names[otherId]||globalOnline[otherId]?.name||'Player',look=globalOnline[otherId]||{};return `<div class="social-row"><span>${customAvatar(look,34)} <button class="username-link" style="color:${esc(look.name_color||'inherit')}" onclick="openPlayerProfile('${esc(other)}')">${esc(other)}${r.status==='accepted'?' · Friend':r.status==='pending'?' · Request':' · Declined'}</button><div class="banner" style="${bannerBackground(look)};min-height:24px;padding:4px 8px;margin-top:5px"><small>${esc(look.banner||'Sunshine Starter')}</small></div></span>${incoming?`<span><button class="btn green small" onclick="answerFriend('${esc(r.id)}','accepted')">Accept</button> <button class="btn red small" onclick="answerFriend('${esc(r.id)}','declined')">Decline</button></span>`:''}</div>`}).join('')||'<p class="muted">No friends or pending requests yet.</p>';}
+     async function answerFriend(id,status){if(!sb||!account)return toast('Sign in to manage friend requests.');if(!['accepted','declined'].includes(status))return;const {error}=await sb.from('friends').update({status}).eq('id',id).eq('addressee_id',account.id);if(error)toast(friendRequestError(error));else render();}
 
     async function renderLeaderboard(el){el.innerHTML=`${title('Leaderboard','Top Limelet players.',`<select onchange="leaderboardSort=this.value;go('leaderboard')"><option value="tokens" ${leaderboardSort==='tokens'?'selected':''}>Most Tokens</option><option value="level" ${leaderboardSort==='level'?'selected':''}>Highest Level</option><option value="packs_opened" ${leaderboardSort==='packs_opened'?'selected':''}>Packs Opened</option></select>`)}<section class="panel">${panelHead('TOP 25 PLAYERS')}<div id="leaderboardRows">Loading leaderboard…</div></section>`;const {data:players,error}=await sb.from('profiles').select('*').order(leaderboardSort,{ascending:false}).limit(25);const rows=$('#leaderboardRows');if(!rows)return;if(error){rows.textContent=error.message;return;}rows.innerHTML=(players||[]).map((p,i)=>{const look=profileLook(p);globalOnline[p.id]={...globalOnline[p.id],...look};return `<div class="leader-row ${p.id===account.id?'current':''}"><span class="leader-rank">#${i+1}</span>${customAvatar(look,30)}<button class="username-link" style="color:${esc(p.name_color||'inherit')}" onclick="openPlayerProfile('${esc(p.username)}')">${esc(p.username)}${p.is_lime_plus?plusBadgeHtml():''}</button><span>${Number(p.tokens)||0} tokens</span><span>Lv ${Number(p.level)||1}</span><span>${Number(p.packs_opened)||0} packs</span><div class="banner" style="${bannerBackground(p)};min-height:24px;padding:4px 8px"><small>${esc(p.banner||'Sunshine Starter')}</small></div></div>`}).join('')||'<p class="muted">No ranked players found.</p>';}
 
