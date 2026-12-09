@@ -235,10 +235,35 @@
       box-shadow: 0 6px 0 rgba(36, 87, 43, .3)
     }
 
-    .stats-page .section-head {
-      background: #ffb52e;
-      border-bottom-color: #24572b
-    }
+         .stats-page .section-head {
+       background: #ffb52e;
+       border-bottom-color: #24572b
+     }
+           .stats-page{min-height:100%;padding:2px 0 18px;background:var(--stats-page-bg,#a8e63a);color:var(--stats-text,#183d23);border-radius:16px}
+      .stats-page .panel{background:var(--stats-surface,#69b943);border-color:var(--stats-accent,#24572b);color:var(--stats-text,#183d23);box-shadow:0 6px 0 color-mix(in srgb,var(--stats-accent,#24572b) 35%,transparent)}
+      .stats-page .section-head{background:var(--stats-accent,#ffb52e);color:var(--stats-accent-contrast,#183d23);border-color:var(--stats-accent,#24572b)}
+      .stats-page .page-title h1,.stats-page .muted,.stats-page .profile-head,.stats-page .history-item,.stats-page .lime-tile{color:var(--stats-text,#183d23)}
+      .stats-page .banner{background:var(--stats-banner,#ffbe40)!important;color:var(--stats-text,#183d23)!important;border-color:var(--stats-accent,#24572b)}
+      .stats-page .banner h2,.stats-page .banner p{color:var(--stats-text,#183d23)!important}
+      .stats-page .mini-stat,.stats-page .lime-tile,.stats-page .history-item{background:color-mix(in srgb,var(--stats-surface,#69b943) 78%,var(--stats-page-bg,#a8e63a));border:1px solid color-mix(in srgb,var(--stats-accent,#24572b) 55%,transparent)}
+      .stats-page .mini-stat strong{color:var(--stats-accent-contrast,#183d23)}
+      .stats-page .btn{background:var(--stats-button,#83c933);color:var(--stats-button-text,#183d23);border-color:var(--stats-accent,#24572b);box-shadow:0 4px 0 var(--stats-accent,#24572b)}
+      .stats-page .btn:hover{filter:brightness(1.08)}
+      .settings-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.settings-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:2px solid #ffffff55;border-radius:14px;background:#ffffff18;margin:8px 0}.settings-choice strong{display:block;font-size:13px}.settings-choice small{display:block;opacity:.8;margin-top:3px;font:11px system-ui,sans-serif}.theme-swatch{width:44px;height:32px;border-radius:9px;border:2px solid #ffffff80;flex:none}.stats-theme-preview{padding:14px;border-radius:14px;margin-top:10px;background:var(--stats-surface);color:var(--stats-text);border:2px solid var(--stats-accent)}.stats-theme-preview b{display:inline-block;padding:6px 10px;border-radius:8px;background:var(--stats-accent);color:var(--stats-accent-contrast)}
+      body.dark-theme{--cyan:#244b31;--cyan2:#2d5b3b;--purple:#173b27;--deep:#102b1d;--orange:#6fba48;--yellow:#c9f66b;--white:#31583b;--ink:#eff9e7;--mint:#9bdc69;background-color:#244b31;background-image:linear-gradient(45deg,#2b5738 25%,transparent 25%),linear-gradient(-45deg,#2b5738 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#2b5738 75%),linear-gradient(-45deg,transparent 75%,#2b5738 75%)}
+      body.dark-theme .topbar{background:#173b27;border-color:#102b1d;box-shadow:0 4px 0 #102b1d}
+      body.dark-theme .sidebar{background:#173b27;border-color:#102b1d}
+      body.dark-theme .main,body.dark-theme .panel,body.dark-theme .modal,body.dark-theme .auth-card{background-color:#31583b;color:#eff9e7;border-color:#527a50}
+      body.dark-theme .panel{box-shadow:0 5px 0 rgba(16,43,29,.45)}
+      body.dark-theme .section-head{background:#427348;color:#f3ffe9;border-color:#62945a}
+      body.dark-theme input,body.dark-theme textarea,body.dark-theme select{background:#24452f!important;color:#efffe9!important;border-color:#62855a!important}
+      body.dark-theme .nav-item.active{background:#c9f66b;color:#173b27}
+      body.dark-theme .btn{background:#69ad45;color:#f7ffed;border-color:#173b27;box-shadow:0 4px 0 #102b1d}
+      body.dark-theme .btn.alt,body.dark-theme .btn.green{background:#c9f66b;color:#173b27}
+      body.dark-theme .mini-stat{background:#427348;color:#f3ffe9}
+      body.dark-theme .muted{color:#d3e8c8}
+      @media(max-width:700px){.settings-layout{grid-template-columns:1fr}}
+
 
     .wheel-modal {
       text-align: center;
@@ -1811,8 +1836,22 @@
       value: [4, 7, 12, 25, 50, 5, 8, 14, 25, 60][i % 10],
       bg: ''
     }));
-    let account = null;
-    let playerProfile = null;
+         let account = null;
+     let playerProfile = null;
+     let userSettings = {theme:'light'};
+     let statsThemeDraft = null;
+           const defaultStatsTheme = {pageBg:'#a8e63a',surface:'#69b943',accent:'#ffb52e',text:'#183d23',accentContrast:'#183d23',banner:'#ffbe40',button:'#83c933',buttonText:'#183d23'};
+
+     function userSettingsKey(){return `limelet_settings_${account?.id||'guest'}`;}
+     function loadUserSettings(){try{userSettings={theme:'light',...JSON.parse(localStorage.getItem(userSettingsKey())||'{}')};}catch{userSettings={theme:'light'};}applyUserTheme();}
+     function saveUserSettings(){try{localStorage.setItem(userSettingsKey(),JSON.stringify(userSettings));}catch(error){console.warn('Could not save settings:',error);}applyUserTheme();}
+     function applyUserTheme(){document.body?.classList.toggle('dark-theme',userSettings.theme==='dark');}
+     function validColor(value,fallback){return /^#[0-9a-f]{6}$/i.test(String(value||''))?value:fallback;}
+           function statsThemeStyle(theme={}){const t={...defaultStatsTheme,...theme};return `--stats-page-bg:${validColor(t.pageBg,defaultStatsTheme.pageBg)};--stats-surface:${validColor(t.surface,defaultStatsTheme.surface)};--stats-accent:${validColor(t.accent,defaultStatsTheme.accent)};--stats-text:${validColor(t.text,defaultStatsTheme.text)};--stats-accent-contrast:${validColor(t.accentContrast,defaultStatsTheme.accentContrast)};--stats-banner:${validColor(t.banner,defaultStatsTheme.banner)};--stats-button:${validColor(t.button,defaultStatsTheme.button)};--stats-button-text:${validColor(t.buttonText,defaultStatsTheme.buttonText)}`;}
+
+     function currentStatsTheme(){return {...defaultStatsTheme,...(data?.statsTheme||{})};}
+     function publishStatsTheme(){if(!account)return;publishPlayerLook();}
+
     let authNotice = '';
     let activeEvent = null;
     let data = null;
@@ -1967,7 +2006,7 @@
      }
 
          function limeById(id) {
-       return [...(globalLimes || allLimes), ...data.customLimes, ...allLimes].find(x => x.id === id) || allLimes[0]
+               return [...(globalLimes || allLimes), ...(profileView?.customLimes || []), ...(data.customLimes || []), ...allLimes].find(x => String(x.id) === String(id)) || allLimes[0]
      };
 
            function isLimeletPlusLime(lime, id = '') {
@@ -2022,7 +2061,7 @@
                                                       function publicLook() {
            const lime=limeById(data?.equipped||'lime_0');
            const isPlus=!!playerProfile?.is_lime_plus, custom=data?.customizations||{};
-           return {id:account?.id,name:account?.username,equipped:data?.equipped||'lime_0',equipped_lime:data?.equipped||'lime_0',banner:data?.banner||'Sunshine Starter',custom_banner:custom.bannerAsset||'',name_color:isPlus?(custom.fontColorA||'#274a20'):'#274a20',chat_color:isPlus?(custom.chatColorA||'#274a20'):'#274a20',unlocked_banners:data?.bannersOwned||[],is_lime_plus:isPlus,avatar:lime?{id:lime.id,name:limeLabel(lime),color:data?.limeColors?.[lime.id]||lime.color,asset:lime.asset||'',assetType:lime.assetType||'',assetName:lime.assetName||''}:null,customizations:isPlus?custom:{}};
+                       return {id:account?.id,name:account?.username,equipped:data?.equipped||'lime_0',equipped_lime:data?.equipped||'lime_0',banner:data?.banner||'Sunshine Starter',custom_banner:custom.bannerAsset||'',name_color:isPlus?(custom.fontColorA||'#274a20'):'#274a20',chat_color:isPlus?(custom.chatColorA||'#274a20'):'#274a20',unlocked_banners:data?.bannersOwned||[],is_lime_plus:isPlus,avatar:lime?{id:lime.id,name:limeLabel(lime),color:data?.limeColors?.[lime.id]||lime.color,asset:lime.asset||'',assetType:lime.assetType||'',assetName:lime.assetName||''}:null,customizations:isPlus?custom:{},statsTheme:isPlus?currentStatsTheme():null,inventory:{...(data?.inventory||{})},customLimes:(data?.customLimes||[]).map(l=>({...l}))};
          }
        function profileLook(profile={}){const id=profile.id,equipped=profile.equipped_lime||profile.equipped||'lime_0',lime=limeById(equipped);return {...profile,id,name:profile.username||profile.name,equipped,equipped_lime:equipped,banner:profile.banner||'Sunshine Starter',avatar:profile.avatar||(lime?{id:lime.id,name:limeLabel(lime),color:lime.color,asset:lime.asset||'',assetType:lime.assetType||'',assetName:lime.assetName||''}:null),name_color:profile.name_color||'#274a20',chat_color:profile.chat_color||'#274a20',custom_banner:profile.custom_banner||'',customizations:profile.customizations||{}};}
                function bannerBackground(profile={}){const banner=profile.banner||'Sunshine Starter',custom=profile.customizations||{};if(banner==='Custom Banner'&&profile.custom_banner)return `background-image:url('${esc(profile.custom_banner)}');background-size:cover;background-position:center`;const colors=banner==='Mint Meadow'?'#a8f2ad,#61cdbc':banner==='Star Sailor'?'#7f7fe5,#e477d8':banner==='Custom Banner'?`${custom.bannerColorA||'#ffbe40'},${custom.bannerColorB||'#ff813c'}`:'#ffbe40,#ff813c';return `background:linear-gradient(120deg,${colors});background-size:cover;background-position:center`;}
@@ -2070,8 +2109,11 @@
          async function loadPlayerFromSupabase(user, profile) {
        playerProfile = profile;
        account = {id:user.id,username:profile.username,email:user.email||''};
-      data = freshData();
-      data.tokens = Number(profile.tokens ?? 250);
+             data = freshData();
+       loadUserSettings();
+       try{data.statsTheme={...defaultStatsTheme,...JSON.parse(localStorage.getItem(`limelet_stats_theme_${user.id}`)||'{}')};}catch{data.statsTheme={...defaultStatsTheme};}
+       if(user.user_metadata?.limelet_stats_theme&&typeof user.user_metadata.limelet_stats_theme==='object')data.statsTheme={...defaultStatsTheme,...user.user_metadata.limelet_stats_theme};
+       data.tokens = Number(profile.tokens ?? 250);
       data.xp = Number(profile.xp || 0); data.level = Number(profile.level || 1);
               data.equipped = profile.equipped_lime || 'lime_0';
        data.packsOpened = Number(profile.packs_opened || 0);
@@ -2301,20 +2343,22 @@
              el.innerHTML = `${activeEvent?`<span class="live-badge event-banner">${esc(activeEvent.event_name||'2x Weekend')} · ${activeEvent.token_multiplier||2}× rewards</span>`:''}<span class="live-badge" style="background:#ffe174">${data.tokens} tokens</span>${customAvatar(publicLook(),30)}<button class="username-link" onclick="openPlayerProfile('${esc(account.username)}')">${esc(account.username)}${playerProfile?.is_lime_plus?plusBadgeHtml():''}</button><button class="btn small" onclick="logout()" aria-label="Log out">Log out</button>`;
     }
 
-         function render() {
-       applyCustomFont();
-       setTop();
+              function render() {
+        applyUserTheme();
+        applyCustomFont();
+        setTop();
       if (!account) {
         renderAuth();
         return
       }
-             const navigation = [['stats','Stats'],['collection','My Limes'],['market','Market'],['chat','Chat'],['leaderboard','Leaderboard'],...(playerProfile?.is_admin===true?[['admin','Admin Panel']]:[])];
+                           const navigation = [['stats','Stats'],['collection','My Limes'],['market','Market'],['chat','Chat'],['leaderboard','Leaderboard'],['settings','Settings'],...(playerProfile?.is_admin===true?[['admin','Admin Panel']]:[])];
                $('#app').innerHTML = `<div class="shell"><aside class="sidebar"><div class="logo-mark">L</div><button class="play-button" onclick="go('market')">${icon('star')}<br>QUICK<br>OPEN</button><button class="daily-wheel-button" id="sidebarDailyWheel" onclick="dailyWheelModal()" aria-label="Spin the daily Lime Rind wheel">${wheelSvg(38)}<span>DAILY SPIN</span></button><nav class="nav-list">${navigation.map(([id,label])=>`<button class="nav-item ${page===id?'active':''}'" onclick="go('${id}')">${icon(id)}<span>${label}</span></button>`).join('')}</nav><div class="side-spacer"></div><div class="utility-grid"><button class="utility" title="Activity" onclick="go('stats')">${icon('activity')}</button><button class="utility" title="Info" onclick="showInfo()">${icon('info')}</button><button class="utility" title="Settings" onclick="settingsModal()">${icon('settings')}</button><button class="utility" title="Logout" onclick="logout()">${icon('logout')}</button></div></aside><main class="main" id="mainContent"></main></div>`;
 
       let root = $('#mainContent');
       ({
-                 stats: renderStats,
-         collection: renderCollection,
+                                   stats: renderStats,
+          settings: renderSettings,
+          collection: renderCollection,
          market: renderMarket,
          chat: renderChat,
          leaderboard: renderLeaderboard,
@@ -2327,16 +2371,20 @@
       setTop()
     }
 
-                   function go(p) {
-        if (p === 'market' && sb) loadGlobalCatalogs().then(() => { if (page === 'market') render(); }).catch(error => console.warn('Market refresh failed:',error.message));
-        if (p === 'admin' && (!account || playerProfile?.is_admin !== true)) {
-         page = 'stats';
-         render();
-         return
-       }
-       page = p;
-       render()
-     }
+                                       function go(p) {
+         if (p === 'market' && sb) loadGlobalCatalogs().then(() => { if (page === 'market') render(); }).catch(error => console.warn('Market refresh failed:',error.message));
+         if (p === 'admin' && (!account || playerProfile?.is_admin !== true)) {
+          page = 'stats';
+          render();
+          return
+        }
+        page = p;
+        render()
+      }
+      // The preview runs the app script in an isolated document scope, so expose
+      // the handler explicitly for inline navigation buttons.
+      window.go = go;
+
 
 
     function renderAuth() {
@@ -2460,7 +2508,7 @@
       let equip = limeById(data.equipped),
         owned = Object.keys(data.inventory).filter(k => data.inventory[k] > 0).length,
         total = Object.values(data.inventory).reduce((a, b) => a + b, 0);
-el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stats-page">${title('Your Limelet stats','A little snapshot of your collection and adventures.',`<button class="btn small view-stats-btn" onclick="openPlayerSearch()">View Stats</button> <button class="btn small trade-btn" onclick="go('trade')">Trade</button>`)}<section class="panel">${panelHead('PLAYER PROFILE',`<span>Level ${data.level}</span>`)}<div class="profile-head"><div class="profile-lime">${customAvatar(publicLook(),80)}</div><div><div class="banner" style="background:${data.banner==='Custom Banner'?`linear-gradient(120deg,${data.customizations.bannerColorA},${data.customizations.bannerColorB})`:(data.banner==='Mint Meadow'?'linear-gradient(120deg,#a8f2ad,#61cdbc)':data.banner==='Star Sailor'?'linear-gradient(120deg,#7f7fe5,#e477d8)':'linear-gradient(120deg,#ffbe40,#ff813c)')};${data.banner==='Custom Banner'&&data.customizations.bannerAsset&&data.customizations.bannerAssetType?.startsWith('image/')?`background-image:url('${esc(data.customizations.bannerAsset)}');background-size:cover;background-position:center`:''}" onclick="bannerShop()"><h2>${esc(account.username)}</h2><p>${esc(data.banner)}</p>${data.banner==='Custom Banner'?bannerAttachment(data.customizations):''}</div><p class="muted" style="margin:6px 0 0">Lime Enthusiast</p><div class="level-wrap"><div class="level-label"><span>LEVEL ${data.level}</span><span>${data.xp}/100 XP</span></div><div class="progress"><span style="width:${data.xp}%"></span></div></div><div class="profile-actions"><button class="btn small alt" onclick="bannerShop()">Banners Shop</button><button class="btn small" onclick="chooseEquip()">Change Equipped Lime</button><button class="btn small view-stats-btn" onclick="openPlayerSearch()">View Stats</button><button class="btn small trade-btn" onclick="go('trade')">Trade</button><button class="btn small" onclick="go('friends')">My Friends</button></div></div></div></section><section class="panel" style="margin-top:14px">${panelHead('LIME PASS · SEASON 1','<span>Keep collecting to level up</span>')}<div class="pass-track">${[1,2,3,4,5,6,7].map(lv=>`<div class="pass-step ${data.level>=lv?'claimed':''}"><strong>${data.level>=lv?'✓':'L'+lv}</strong><strong>${['25 tokens','Mystery Lime','50 tokens','Mint banner','75 tokens','Rare Lime','100 tokens'][lv-1]}</strong></div>`).join('')}</div></section><div class="columns" style="margin-top:14px"><div class="col"><section class="panel">${panelHead('LIME USAGE')}<div>${Object.entries(data.usage).length?Object.entries(data.usage).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,v])=>`<div class="chart-row"><span>${esc(n)}</span><div class="chart-track"><i style="width:${Math.min(100,v*18)}%"></i><b>${v}</b></div></div>`).join(''):'<p class="muted">Open packs to see your favorite Limes here.</p>'}</div></section><section class="panel" style="margin-top:14px">${panelHead('HISTORY')}<div class="history-list">${data.history.map(h=>`<div class="history-item">${esc(h)}</div>`).join('')}</div></section></div><div class="col"><section class="panel">${panelHead('CUSTOM LIMES',`<span><button class="btn small alt" onclick="customizationModal()">Personal style</button> <button class="btn small" onclick="newCustomLime()">${icon('plus')} New Lime</button></span>`)}<div class="lime-grid">${data.customLimes.length?data.customLimes.slice(0,3).map(l=>`<div class="lime-tile" onclick="equipCustomLime('${esc(l.id)}')">${limeSvg(l,48)}<b>${esc(l.name)}</b><small>${data.equipped===l.id?'Equipped':'Click to equip'}</small></div>`).join(''):`<div class="lime-tile" onclick="newCustomLime()">${icon('plus')}<b>Make a Lime</b></div><div class="lime-tile" style="opacity:.6">${icon('plus')}<b>Open slot</b></div><div class="lime-tile" style="opacity:.6">${icon('plus')}<b>Open slot</b></div>`}</div></section><section class="panel" style="margin-top:14px">${panelHead('STATS')}<div class="small-grid"><div class="mini-stat">TOTAL TOKENS<strong>${data.tokens}</strong></div><div class="mini-stat">LIMES UNLOCKED<strong>${owned}</strong></div><div class="mini-stat">LIMES OWNED<strong>${total}</strong></div><div class="mini-stat">PACKS OPENED<strong>${data.packsOpened||0}</strong></div><div class="mini-stat">CHAT MESSAGES<strong>${data.messagesSent||0}</strong></div></div></section></div></div></div>`;
+ el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stats-page" style="${statsThemeStyle(currentStatsTheme())}">${title('Your Limelet stats','A little snapshot of your collection and adventures.',`<button class="btn small view-stats-btn" onclick="openPlayerSearch()">View Stats</button> <button class="btn small trade-btn" onclick="go('trade')">Trade</button>`)}<section class="panel">${panelHead('PLAYER PROFILE',`<span>Level ${data.level}</span>`)}<div class="profile-head"><div class="profile-lime">${customAvatar(publicLook(),80)}</div><div><div class="banner" style="background:${data.banner==='Custom Banner'?`linear-gradient(120deg,${data.customizations.bannerColorA},${data.customizations.bannerColorB})`:(data.banner==='Mint Meadow'?'linear-gradient(120deg,#a8f2ad,#61cdbc)':data.banner==='Star Sailor'?'linear-gradient(120deg,#7f7fe5,#e477d8)':'linear-gradient(120deg,#ffbe40,#ff813c)')};${data.banner==='Custom Banner'&&data.customizations.bannerAsset&&data.customizations.bannerAssetType?.startsWith('image/')?`background-image:url('${esc(data.customizations.bannerAsset)}');background-size:cover;background-position:center`:''}" onclick="bannerShop()"><h2>${esc(account.username)}</h2><p>${esc(data.banner)}</p>${data.banner==='Custom Banner'?bannerAttachment(data.customizations):''}</div><p class="muted" style="margin:6px 0 0">Lime Enthusiast</p><div class="level-wrap"><div class="level-label"><span>LEVEL ${data.level}</span><span>${data.xp}/100 XP</span></div><div class="progress"><span style="width:${data.xp}%"></span></div></div><div class="profile-actions"><button class="btn small alt" onclick="bannerShop()">Banners Shop</button><button class="btn small" onclick="chooseEquip()">Change Equipped Lime</button><button class="btn small view-stats-btn" onclick="openPlayerSearch()">View Stats</button><button class="btn small trade-btn" onclick="go('trade')">Trade</button><button class="btn small" onclick="go('friends')">My Friends</button></div></div></div></section><section class="panel" style="margin-top:14px">${panelHead('LIME PASS · SEASON 1','<span>Keep collecting to level up</span>')}<div class="pass-track">${[1,2,3,4,5,6,7].map(lv=>`<div class="pass-step ${data.level>=lv?'claimed':''}"><strong>${data.level>=lv?'✓':'L'+lv}</strong><strong>${['25 tokens','Mystery Lime','50 tokens','Mint banner','75 tokens','Rare Lime','100 tokens'][lv-1]}</strong></div>`).join('')}</div></section><div class="columns" style="margin-top:14px"><div class="col"><section class="panel">${panelHead('LIME USAGE')}<div>${Object.entries(data.usage).length?Object.entries(data.usage).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,v])=>`<div class="chart-row"><span>${esc(n)}</span><div class="chart-track"><i style="width:${Math.min(100,v*18)}%"></i><b>${v}</b></div></div>`).join(''):'<p class="muted">Open packs to see your favorite Limes here.</p>'}</div></section><section class="panel" style="margin-top:14px">${panelHead('HISTORY')}<div class="history-list">${data.history.map(h=>`<div class="history-item">${esc(h)}</div>`).join('')}</div></section></div><div class="col"><section class="panel">${panelHead('CUSTOM LIMES',`<span><button class="btn small alt" onclick="customizationModal()">Personal style</button> <button class="btn small" onclick="newCustomLime()">${icon('plus')} New Lime</button></span>`)}<div class="lime-grid">${data.customLimes.length?data.customLimes.slice(0,3).map(l=>`<div class="lime-tile" onclick="equipCustomLime('${esc(l.id)}')">${limeSvg(l,48)}<b>${esc(l.name)}</b><small>${data.equipped===l.id?'Equipped':'Click to equip'}</small></div>`).join(''):`<div class="lime-tile" onclick="newCustomLime()">${icon('plus')}<b>Make a Lime</b></div><div class="lime-tile" style="opacity:.6">${icon('plus')}<b>Open slot</b></div><div class="lime-tile" style="opacity:.6">${icon('plus')}<b>Open slot</b></div>`}</div></section><section class="panel" style="margin-top:14px">${panelHead('STATS')}<div class="small-grid"><div class="mini-stat">TOTAL TOKENS<strong>${data.tokens}</strong></div><div class="mini-stat">LIMES UNLOCKED<strong>${owned}</strong></div><div class="mini-stat">LIMES OWNED<strong>${total}</strong></div><div class="mini-stat">PACKS OPENED<strong>${data.packsOpened||0}</strong></div><div class="mini-stat">CHAT MESSAGES<strong>${data.messagesSent||0}</strong></div></div></section></div></div></div>`;
 
     }
 
@@ -2956,14 +3004,23 @@ el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stat
                  const now = Date.now();
          // Use either live Supabase presence or the existing Gun heartbeat. Some
          // players may only be visible through one of these live-status channels.
-         const sorted = [...players.values()].map(player => {
-           const id = String(player.id);
-           const freshHeartbeat = Number(player.last) > 0 && now - Number(player.last) < 60000;
-           return {...player, online:id===String(account?.id) || livePresenceIds.has(id) || freshHeartbeat};
-         }).sort((a,b) => Number(b.online)-Number(a.online)||String(a.name||'Player').localeCompare(String(b.name||'Player'),undefined,{sensitivity:'base'}));
-
-       $('#onlineCount').textContent = sorted.length;
-                               list.innerHTML = sorted.length ? sorted.map(player => {const banner=player.banner||'Sunshine Starter';return `<div class="player" style="${esc(bannerBackground(player))}" title="${esc(player.online?'Online':'Offline')} · ${esc(banner)}"><i class="online-dot ${player.online?'':'offline'}" aria-label="${player.online?'Online':'Offline'}"></i>${customAvatar(player,36)}<span class="player-info"><span class="player-name" style="color:${esc(player.name_color||'#fff')}">${esc(player.name||'Player')}${String(player.id)===String(account?.id)?' (you)':''}${roleBadgesHtml(player.id)}</span><span class="player-banner-label">${esc(banner)}</span></span></div>`}).join('') : '<div class="muted">No players found</div>';
+                   const sorted = [...players.values()].map(player => {
+            const id = String(player.id);
+            const freshHeartbeat = Number(player.last) > 0 && now - Number(player.last) < 60000;
+            return {...player, online:id===String(account?.id) || livePresenceIds.has(id) || freshHeartbeat};
+          }).sort((a,b) => Number(b.online)-Number(a.online)||String(a.name||'Player').localeCompare(String(b.name||'Player'),undefined,{sensitivity:'base'}));
+         // Presence and saved profiles can represent the same account under different IDs.
+         // Keep one visible row per real username, preferring the online profile above.
+         const uniquePlayers = new Map();
+         sorted.forEach(player => {
+           const name = String(player.name || '').normalize('NFKC').trim().toLocaleLowerCase();
+           const key = name && name !== 'player' ? `name:${name}` : `id:${player.id}`;
+           if (!uniquePlayers.has(key)) uniquePlayers.set(key, player);
+         });
+         const visiblePlayers = [...uniquePlayers.values()];
+ 
+        $('#onlineCount').textContent = visiblePlayers.length;
+                                list.innerHTML = visiblePlayers.length ? visiblePlayers.map(player => {const banner=player.banner||'Sunshine Starter';return `<div class="player" style="${esc(bannerBackground(player))}" title="${esc(player.online?'Online':'Offline')} · ${esc(banner)}"><i class="online-dot ${player.online?'':'offline'}" aria-label="${player.online?'Online':'Offline'}"></i>${customAvatar(player,36)}<span class="player-info"><span class="player-name" style="color:${esc(player.name_color||'#fff')}">${esc(player.name||'Player')}${String(player.id)===String(account?.id)?' (you)':''}${roleBadgesHtml(player.id)}</span><span class="player-banner-label">${esc(banner)}</span></span></div>`}).join('') : '<div class="muted">No players found</div>';
 
      }
 
@@ -3152,16 +3209,27 @@ el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stat
       modal(`<h2>Welcome to Limelet</h2><p>Collect cheerful little Limes, open packs, and share your finds with the community.</p><p>Tokens are earned from daily rewards, chatting, and selling duplicate Limes. Pack contents are for collecting only.</p><div class="modal-actions"><button class="btn" onclick="closeModal()">Got it</button></div>`)
     }
 
-    function settingsModal() {
-      modal(`<h2>Settings & Admin PIN</h2><p>Set a local PIN to add a confirmation step when opening the Admin Panel.</p><label>Admin PIN<input id="pinInput" type="password" maxlength="12" placeholder="Leave blank to disable"></label><div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn" onclick="savePin()">Save PIN</button></div>`)
-    }
+               function renderSettings(el){
+        const theme=userSettings.theme||'light',plus=!!playerProfile?.is_lime_plus,t=currentStatsTheme();
+        const themeFields=[['statsPageBg','Background','pageBg'],['statsSurface','Panels','surface'],['statsAccent','Section headers','accent'],['statsText','Main text','text'],['statsAccentContrast','Header text','accentContrast'],['statsBanner','Profile banner','banner'],['statsButton','Buttons','button'],['statsButtonText','Button text','buttonText']];
+        el.innerHTML=`${title('Limelet Settings','Make Limelet feel like yours. Your display theme only changes what you see.')}<div class="settings-layout"><section class="panel">${panelHead('DISPLAY THEME')}<p class="muted">Choose a look for your Limelet. This setting is private to your account.</p><button class="settings-choice" onclick="setDisplayTheme('light')" aria-pressed="${theme==='light'}"><span><strong>☀️ Light</strong><small>The classic bright Limelet look</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#a8e63a 50%,#4f9c38 50%)"></span>${theme==='light'?'✓':''}</button><button class="settings-choice" onclick="setDisplayTheme('dark')" aria-pressed="${theme==='dark'}"><span><strong>🌿 Dark green</strong><small>Deep leafy greens with bright lime highlights</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#244b31 50%,#c9f66b 50%)"></span>${theme==='dark'?'✓':''}</button></section><section class="panel">${panelHead('STATS PAGE CUSTOMIZER',plus?'<span class="lime-plus-badge">PLUS</span>':'<span class="lime-plus-badge">PLUS ONLY</span>')}<p class="muted">Personalize the whole Stats page: its background, cards, headings, profile banner, text, and buttons. Only your Stats page changes, and other players will see your saved design.</p>${plus?`<div class="customizer-grid" style="margin-top:12px">${themeFields.map(([id,label,key])=>`<label>${label}<input id="${id}" type="color" value="${esc(t[key])}"></label>`).join('')}</div><div class="stats-theme-preview" id="statsThemePreview" style="${statsThemeStyle(t)}"><b>Stats preview</b><p style="margin-top:9px">Your profile, collection, progress, and buttons will follow this design.</p><button class="btn small" style="margin-top:8px">Preview button</button></div><div class="profile-card-actions" style="margin-top:12px"><button class="btn green" onclick="saveStatsTheme()">Save Stats design</button><button class="btn alt" onclick="resetStatsTheme()">Reset colors</button></div>`:`<div class="settings-choice"><span><strong>🔒 Limelet Plus feature</strong><small>Join Limelet Plus to customize your own Stats page. Your theme is always personal.</small></span></div>`}</section></div><section class="panel" style="margin-top:14px;max-width:560px">${panelHead('ACCOUNT OPTIONS')}<p class="muted">Admin security settings</p><label>Admin PIN<input id="pinInput" type="password" maxlength="12" placeholder="Leave blank to disable" value="${esc(data.settings.pin||'')}"></label><button class="btn small" style="margin-top:9px" onclick="savePin()">Save PIN</button></section>`;
+        if(plus){themeFields.forEach(([id])=>$(id)?.addEventListener('input',previewStatsTheme));}
+      }
+      function setDisplayTheme(theme){userSettings.theme=theme==='dark'?'dark':'light';saveUserSettings();render();}
+      function readStatsThemeDraft(){return {pageBg:$('#statsPageBg')?.value,surface:$('#statsSurface')?.value,accent:$('#statsAccent')?.value,text:$('#statsText')?.value,accentContrast:$('#statsAccentContrast')?.value,banner:$('#statsBanner')?.value,button:$('#statsButton')?.value,buttonText:$('#statsButtonText')?.value};}
+      function previewStatsTheme(){const preview=$('#statsThemePreview');if(preview)preview.setAttribute('style',statsThemeStyle(readStatsThemeDraft()));}
+      async function saveStatsTheme(){if(!playerProfile?.is_lime_plus)return toast('Stats page customization is a Limelet Plus feature.');const t={...defaultStatsTheme,...Object.fromEntries(Object.entries(readStatsThemeDraft()).map(([key,value])=>[key,validColor(value,defaultStatsTheme[key])]))};data.statsTheme=t;try{localStorage.setItem(`limelet_stats_theme_${account.id}`,JSON.stringify(t));if(sb?.auth) {const {error}=await sb.auth.updateUser({data:{limelet_stats_theme:t}});if(error)throw error;}publishPlayerLook();render();toast('Your complete Stats design is saved and shared on your profile.');}catch(error){console.warn('Could not sync Stats theme:',error);publishPlayerLook();render();toast('Saved on this device; sharing will retry next time.');}}
+     function resetStatsTheme(){if(!playerProfile?.is_lime_plus)return;data.statsTheme={...defaultStatsTheme};saveStatsThemeFromState();}
+     async function saveStatsThemeFromState(){try{localStorage.setItem(`limelet_stats_theme_${account.id}`,JSON.stringify(defaultStatsTheme));if(sb?.auth)await sb.auth.updateUser({data:{limelet_stats_theme:defaultStatsTheme}});publishPlayerLook();render();toast('Stats colors reset.');}catch(error){console.warn(error);}}
+     function settingsModal(){go('settings');}
 
-    function savePin() {
-      data.settings.pin = $('#pinInput').value;
-      save();
-      closeModal();
-      toast('Settings saved.')
-    }
+
+         function savePin() {
+       data.settings.pin = $('#pinInput')?.value||'';
+       save();
+       toast('Admin PIN saved.')
+     }
+
 
          function renderAdmin(el) {
                  if (!account || playerProfile?.is_admin !== true) {
@@ -3683,7 +3751,7 @@ el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stat
          // Session and player state are always restored from Supabase; no local account snapshot is trusted.
      async       function openPlayerSearch(){ modal(`<h2>View player stats</h2><p>Search Limelet by username.</p><input id="playerSearchInput" placeholder="Player username" autocomplete="off"><div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn view-stats-btn" onclick="openPlayerProfile(document.querySelector('#playerSearchInput').value)">Search</button></div>`); }
          async function openPlayerProfile(username){
-       username=String(username||'').trim();if(!username)return toast('Enter a username to search.');closeModal();const {data:profile,error}=await sb.from('profiles').select('*').ilike('username',username).maybeSingle();if(error||!profile){toast(error?.message||'Player not found.');return;}const {count}=await sb.from('user_limes').select('*',{count:'exact',head:true}).eq('user_id',profile.id);let shared={};if(globalNode)await new Promise(resolve=>{let done=false;const timer=setTimeout(()=>{if(!done){done=true;resolve();}},700);globalNode.get('cosmetics').get(profile.id).once(value=>{if(!done){shared=value||{};done=true;clearTimeout(timer);resolve();}});});profileView={...profile,...shared,limes_unlocked:count||0};page='player';render();
+               username=String(username||'').trim();if(!username)return toast('Enter a username to search.');closeModal();const {data:profile,error}=await sb.from('profiles').select('*').ilike('username',username).maybeSingle();if(error||!profile){toast(error?.message||'Player not found.');return;}const {data:owned,error:ownedError}=await sb.from('user_limes').select('lime_id,quantity').eq('user_id',profile.id);if(ownedError)console.warn('Could not load player blooks:',ownedError.message);const inventory=Object.fromEntries((owned||[]).filter(row=>Number(row.quantity)>0).map(row=>[String(row.lime_id),Number(row.quantity)]));let shared={};if(globalNode)await new Promise(resolve=>{let done=false;const timer=setTimeout(()=>{if(!done){done=true;resolve();}},700);globalNode.get('cosmetics').get(profile.id).once(value=>{if(!done){shared=value||{};done=true;clearTimeout(timer);resolve();}});});profileView={...profile,...shared,statsTheme:shared.statsTheme||profile.statsTheme||defaultStatsTheme,inventory:{...inventory,...(shared.inventory||{})},customLimes:Array.isArray(shared.customLimes)?shared.customLimes:[],limes_unlocked:Object.keys(inventory).length};page='player';render();
      }
            let profileGiftTab='stats';
      function updateProfileGiftFields(){const kind=$('#profileGiftType')?.value,box=$('#profileGiftFields');if(!box)return;box.innerHTML=kind==='lime'?`<label>Your Blook<select id="profileGiftLime">${Object.entries(data.inventory||{}).filter(([,qty])=>Number(qty)>0).map(([id,qty])=>`<option value="${esc(id)}">${esc(limeLabel(limeById(id)))} · owned ${qty}</option>`).join('')}</select></label><label>Quantity<input id="profileGiftQuantity" type="number" min="1" max="999" value="1"></label>`:kind==='tokens'?'<label>Tokens to send<input id="profileGiftTokenAmount" type="number" min="1" max="1000000" value="50"></label>':'<p>This gifts Limelet Plus membership to the selected player. Your own membership stays active.</p>';}
@@ -3707,7 +3775,7 @@ el.innerHTML = `${profileView?renderViewedStats(profileView):''}<div class="stat
          save();profileView={...profileView,...(kind==='plus'?{is_lime_plus:true}:{}),...(kind==='tokens'?{tokens:(Number(target.tokens)||0)+Math.floor(Number($('#profileGiftTokenAmount')?.value)||0)}:{})};toast(`Gift sent to ${target.username}!`);render();
        }catch(error){console.error('Player gift failed:',error);toast(`Gift could not be sent: ${error.message||'database request failed'}`);}
      }
-     function renderViewedStats(profile){const look=profile?.id===account?.id?publicLook():profileLook(profile);const custom=profile.customizations||{};if(profile.custom_banner&&!custom.bannerAsset)custom.bannerAsset=profile.custom_banner;return `<section class="panel" style="margin-bottom:14px">${panelHead('PLAYER PROFILE')}<div class="profile-head"><div class="profile-lime">${customAvatar(look,80)}</div><div><div class="banner" style="${bannerBackground({...profile,customizations:custom})}"><h2 style="color:${esc(profile.name_color||'inherit')}" >${esc(profile.username)}${profile.is_lime_plus?plusBadgeHtml():''}</h2><p>${esc(profile.banner||`Level ${Number(profile.level)||1} · Limelet player`)}</p>${profile.banner==='Custom Banner'?bannerAttachment(custom):''}</div><div class="small-grid"><div class="mini-stat">TOKENS<strong>${Number(profile.tokens)||0}</strong></div><div class="mini-stat">LEVEL<strong>${Number(profile.level)||1}</strong></div><div class="mini-stat">PACKS OPENED<strong>${Number(profile.packs_opened)||0}</strong></div><div class="mini-stat">MESSAGES SENT<strong>${Number(profile.messages_sent)||0}</strong></div><div class="mini-stat">LIMES UNLOCKED<strong>${profile.limes_unlocked||0}</strong></div></div><div class="profile-card-actions"><button class="btn green small" onclick="sendFriendRequest('${esc(profile.id)}')">Add Friend</button><button class="btn small trade-btn" onclick="startTradeById('${esc(profile.id)}')">Trade</button><button class="btn small alt" onclick="profileGiftTab='stats';render()">Stats</button><button class="btn small" onclick="profileGiftTab='gift';render()">GIFT</button><button class="btn small alt" onclick="profileView=null;go('stats')">Back to My Stats</button></div>${profileGiftTab==='gift'?`<div class="admin-section" style="margin-top:12px"><b>Send a gift to ${esc(profile.username)}</b><p>Choose tokens, a Lime from your collection, or Limelet Plus.</p><label>Gift type<select id="profileGiftType" onchange="updateProfileGiftFields()"><option value="lime">Blook</option><option value="tokens">Tokens</option><option value="plus">Limelet Plus</option></select></label><div id="profileGiftFields"><label>Your Blook<select id="profileGiftLime">${Object.entries(data.inventory||{}).filter(([,qty])=>Number(qty)>0).map(([id,qty])=>`<option value="${esc(id)}">${esc(limeLabel(limeById(id)))} · owned ${qty}</option>`).join('')}</select></label><label>Quantity<input id="profileGiftQuantity" type="number" min="1" max="999" value="1"></label></div><p class="muted">${playerProfile?.is_lime_plus?'Limelet Plus gifts can only be sent by a Plus member.':'Limelet Plus gifting requires the sender to have Plus.'}</p><button class="btn green small" onclick="sendProfileGift('${esc(profile.id)}')">Send gift</button></div>`:''}</div></div></section>`;}
+           function renderViewedStats(profile){const look=profile?.id===account?.id?publicLook():profileLook(profile);const custom={...(profile.customizations||{})};const viewedStatsTheme=profile.statsTheme||profile.limelet_stats_theme||custom.statsTheme||defaultStatsTheme;if(profile.custom_banner&&!custom.bannerAsset)custom.bannerAsset=profile.custom_banner;const inventory=profile.inventory||{},ownedIds=Object.keys(inventory).filter(id=>Number(inventory[id])>0),ownedLimes=ownedIds.map(id=>({lime:limeById(id),quantity:Number(inventory[id])})).filter(item=>item.lime);const customBlooks=(profile.customLimes||[]).filter(lime=>lime&&lime.id);const collection=[...ownedLimes];customBlooks.forEach(lime=>{if(!collection.some(item=>String(item.lime.id)===String(lime.id)))collection.push({lime,quantity:Number(inventory[lime.id])||0,custom:true});});const collectionHtml=collection.length?collection.map(({lime,quantity,custom:isCustom})=>`<div class="lime-tile">${limeSvg(lime,48)}<b>${esc(lime.name||'Custom Blook')}</b><small>${isCustom?'Custom file · ':''}${quantity?`Owned ×${quantity}`:'Custom blook'}</small></div>`).join(''):'<p class="muted">This player’s blooks are not available to display yet.</p>';return `<section class="stats-page" style="${statsThemeStyle(viewedStatsTheme)}"><section class="panel" style="margin-bottom:14px">${panelHead('PLAYER PROFILE')}<div class="profile-head"><div class="profile-lime">${customAvatar(look,80)}</div><div><div class="banner" style="${bannerBackground({...profile,customizations:custom})}"><h2 style="color:${esc(profile.name_color||'inherit')}" >${esc(profile.username)}${profile.is_lime_plus?plusBadgeHtml():''}</h2><p>${esc(profile.banner||`Level ${Number(profile.level)||1} · Limelet player`)}</p>${profile.banner==='Custom Banner'?bannerAttachment(custom):''}</div><div class="small-grid"><div class="mini-stat">TOKENS<strong>${Number(profile.tokens)||0}</strong></div><div class="mini-stat">LEVEL<strong>${Number(profile.level)||1}</strong></div><div class="mini-stat">PACKS OPENED<strong>${Number(profile.packs_opened)||0}</strong></div><div class="mini-stat">MESSAGES SENT<strong>${Number(profile.messages_sent)||0}</strong></div><div class="mini-stat">LIMES UNLOCKED<strong>${ownedIds.length||profile.limes_unlocked||0}</strong></div></div><div class="profile-card-actions"><button class="btn green small" onclick="sendFriendRequest('${esc(profile.id)}')">Add Friend</button><button class="btn small trade-btn" onclick="startTradeById('${esc(profile.id)}')">Trade</button><button class="btn small alt" onclick="profileGiftTab='stats';render()">Stats</button><button class="btn small" onclick="profileGiftTab='gift';render()">GIFT</button><button class="btn small alt" onclick="profileView=null;go('stats')">Back to My Stats</button></div>${profileGiftTab==='gift'?`<div class="admin-section" style="margin-top:12px"><b>Send a gift to ${esc(profile.username)}</b><p>Choose tokens, a Lime from your collection, or Limelet Plus.</p><label>Gift type<select id="profileGiftType" onchange="updateProfileGiftFields()"><option value="lime">Blook</option><option value="tokens">Tokens</option><option value="plus">Limelet Plus</option></select></label><div id="profileGiftFields"><label>Your Blook<select id="profileGiftLime">${Object.entries(data.inventory||{}).filter(([,qty])=>Number(qty)>0).map(([id,qty])=>`<option value="${esc(id)}">${esc(limeLabel(limeById(id)))} · owned ${qty}</option>`).join('')}</select></label><label>Quantity<input id="profileGiftQuantity" type="number" min="1" max="999" value="1"></label></div><p class="muted">${playerProfile?.is_lime_plus?'Limelet Plus gifts can only be sent by a Plus member.':'Limelet Plus gifting requires the sender to have Plus.'}</p><button class="btn green small" onclick="sendProfileGift('${esc(profile.id)}')">Send gift</button></div>`:''}</div></div><section class="panel" style="margin-top:14px">${panelHead('ALL PLAYERS · BLOOKS',`<span>${ownedIds.length} owned</span>`)}<div class="lime-grid">${collectionHtml}</div></section></section></section>`;}
     function renderPlayerProfile(el){el.innerHTML=`${profileView?renderViewedStats(profileView):''}<button class="btn small alt" onclick="go('stats')">Back to My Stats</button>`;}
 
               function friendRequestError(error){const code=String(error?.code||''),message=String(error?.message||'');if(code==='42P01'||code==='PGRST205'||/relation .*friends.* does not exist|table .*friends.* not found/i.test(message))return 'Friend requests are not set up yet: the public.friends table is missing.';if(code==='42501'||/row.level security|permission denied|not allowed/i.test(message))return 'Supabase blocked this friend action. Check the public.friends RLS policies: signed-in players must be able to read their own requests, create requests as themselves, and recipients must be able to accept or decline.';if(code==='23505')return 'A friend request or friendship already exists.';return `Friend action failed: ${message||'database request failed'}`;}
