@@ -243,8 +243,7 @@
       .stats-page .panel{background:var(--stats-surface,#69b943);border-color:var(--stats-accent,#24572b);color:var(--stats-text,#183d23);box-shadow:0 6px 0 color-mix(in srgb,var(--stats-accent,#24572b) 35%,transparent)}
       .stats-page .section-head{background:var(--stats-accent,#ffb52e);color:var(--stats-accent-contrast,#183d23);border-color:var(--stats-accent,#24572b)}
       .stats-page .page-title h1,.stats-page .muted,.stats-page .profile-head,.stats-page .history-item,.stats-page .lime-tile{color:var(--stats-text,#183d23)}
-      .stats-page .banner{background:var(--stats-banner,#ffbe40)!important;color:var(--stats-text,#183d23)!important;border-color:var(--stats-accent,#24572b)}
-      .stats-page .banner h2,.stats-page .banner p{color:var(--stats-text,#183d23)!important}
+      
       .stats-page .mini-stat,.stats-page .lime-tile,.stats-page .history-item{background:color-mix(in srgb,var(--stats-surface,#69b943) 78%,var(--stats-page-bg,#a8e63a));border:1px solid color-mix(in srgb,var(--stats-accent,#24572b) 55%,transparent)}
       .stats-page .mini-stat strong{color:var(--stats-accent-contrast,#183d23)}
       .stats-page .btn{background:var(--stats-button,#83c933);color:var(--stats-button-text,#183d23);border-color:var(--stats-accent,#24572b);box-shadow:0 4px 0 var(--stats-accent,#24572b)}
@@ -1840,14 +1839,14 @@
      let playerProfile = null;
      let userSettings = {theme:'light'};
      let statsThemeDraft = null;
-           const defaultStatsTheme = {pageBg:'#a8e63a',surface:'#69b943',accent:'#ffb52e',text:'#183d23',accentContrast:'#183d23',banner:'#ffbe40',button:'#83c933',buttonText:'#183d23'};
+                       const defaultStatsTheme = {pageBg:'#a8e63a',surface:'#69b943',accent:'#ffb52e',text:'#183d23',accentContrast:'#183d23',button:'#83c933',buttonText:'#183d23'};
 
      function userSettingsKey(){return `limelet_settings_${account?.id||'guest'}`;}
      function loadUserSettings(){try{userSettings={theme:'light',...JSON.parse(localStorage.getItem(userSettingsKey())||'{}')};}catch{userSettings={theme:'light'};}applyUserTheme();}
      function saveUserSettings(){try{localStorage.setItem(userSettingsKey(),JSON.stringify(userSettings));}catch(error){console.warn('Could not save settings:',error);}applyUserTheme();}
      function applyUserTheme(){document.body?.classList.toggle('dark-theme',userSettings.theme==='dark');}
      function validColor(value,fallback){return /^#[0-9a-f]{6}$/i.test(String(value||''))?value:fallback;}
-           function statsThemeStyle(theme={}){const t={...defaultStatsTheme,...theme};return `--stats-page-bg:${validColor(t.pageBg,defaultStatsTheme.pageBg)};--stats-surface:${validColor(t.surface,defaultStatsTheme.surface)};--stats-accent:${validColor(t.accent,defaultStatsTheme.accent)};--stats-text:${validColor(t.text,defaultStatsTheme.text)};--stats-accent-contrast:${validColor(t.accentContrast,defaultStatsTheme.accentContrast)};--stats-banner:${validColor(t.banner,defaultStatsTheme.banner)};--stats-button:${validColor(t.button,defaultStatsTheme.button)};--stats-button-text:${validColor(t.buttonText,defaultStatsTheme.buttonText)}`;}
+                       function statsThemeStyle(theme={}){const t={...defaultStatsTheme,...theme};return `--stats-page-bg:${validColor(t.pageBg,defaultStatsTheme.pageBg)};--stats-surface:${validColor(t.surface,defaultStatsTheme.surface)};--stats-accent:${validColor(t.accent,defaultStatsTheme.accent)};--stats-text:${validColor(t.text,defaultStatsTheme.text)};--stats-accent-contrast:${validColor(t.accentContrast,defaultStatsTheme.accentContrast)};--stats-button:${validColor(t.button,defaultStatsTheme.button)};--stats-button-text:${validColor(t.buttonText,defaultStatsTheme.buttonText)}`;}
 
      function currentStatsTheme(){return {...defaultStatsTheme,...(data?.statsTheme||{})};}
      function publishStatsTheme(){if(!account)return;publishPlayerLook();}
@@ -1900,8 +1899,10 @@
         globalLimes = [],
       emojiOpen = false,
             adminPinOK = false,
-       chatRoles = {roles:[], assignments:{}},
-       rolePlayerProfiles = [];
+               chatRoles = {roles:[], assignments:{}, updatedAt:0},
+        rolePlayerProfiles = [],
+        moderatedDeletedIds = new Set(),
+        chatBans = {};
      const $ = s => document.querySelector(s);
                    const SUPABASE_URL = ['https://', 'nlzzocouzyapnqyvyblu', '.supabase.co'].join('');
             const SUPABASE_ANON_KEY = 'sb_publishable_J0tWDwkYus4QIRWLNX01Mw_Hq9M82Gb';
@@ -2272,15 +2273,37 @@
         peers: ['https://gun-manhattan.herokuapp.com/gun', 'https://relay.peer.ooo/gun', 'https://peer.wallie.io/gun']
       });
             globalNode = gun.get('limelet_global_v1');
-       globalNode.get('roles').get('config').on(doc => {
-         if (!doc?.json) return;
-         try {
-           const parsed = JSON.parse(doc.json);
-           chatRoles = {roles:Array.isArray(parsed.roles)?parsed.roles.slice(0,30):[],assignments:parsed.assignments&&typeof parsed.assignments==='object'?parsed.assignments:{}};
-           if (page === 'chat') { renderOnline(); renderChatMessages(); }
-           if (page === 'admin') renderRoleManager();
-         } catch (error) { console.warn('Could not read shared player roles:',error); }
-       });
+               try {
+          const cachedRoles=JSON.parse(localStorage.getItem('limelet_chat_roles')||'null');
+          if(cachedRoles&&typeof cachedRoles==='object')chatRoles={roles:Array.isArray(cachedRoles.roles)?cachedRoles.roles.slice(0,30):[],assignments:cachedRoles.assignments&&typeof cachedRoles.assignments==='object'?cachedRoles.assignments:{},updatedAt:Number(cachedRoles.updatedAt)||0};
+        } catch {}
+                const applyChatRoleSnapshot = raw => {
+          if (!raw) return;
+          try {
+            const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+            const updatedAt = Number(parsed?.updatedAt) || 0;
+            if (!Array.isArray(parsed?.roles) || updatedAt <= (Number(chatRoles.updatedAt) || 0)) return;
+            chatRoles = {roles:parsed.roles.slice(0,30),assignments:parsed.assignments&&typeof parsed.assignments==='object'?parsed.assignments:{},updatedAt};
+            try{localStorage.setItem('limelet_chat_roles',JSON.stringify(chatRoles));}catch{}
+            if (page === 'chat') { renderOnline(); renderChatMessages(); updateChatBanUI(); }
+            if (page === 'admin') renderRoleManager();
+          } catch (error) { console.warn('Could not read shared player roles:',error); }
+        };
+        // Read the legacy record and immutable revisions. Revisions prevent a delayed
+        // stale write from replacing a newer role list on another device.
+        globalNode.get('roles').get('config').on(doc => applyChatRoleSnapshot(doc?.json));
+        globalNode.get('roles').get('revisions').map().on(record => applyChatRoleSnapshot(record?.json));
+        globalNode.get('moderation').get('deleted').map().on(record=>{
+          if(!record?.id)return;
+          moderatedDeletedIds.add(String(record.id));
+          chatMessages=chatMessages.filter(message=>String(message.id)!==String(record.id));
+          if(page==='chat')renderChatMessages();
+        });
+        globalNode.get('moderation').get('bans').map().on(record=>{
+          if(!record?.user_id)return;
+          chatBans[String(record.user_id)]=record;
+          if(page==='chat')updateChatBanUI();
+        });
  
        globalNode.get('chat').map().on(v => {
         if (v && v.id && !chatMessages.some(m => m.id === v.id)) {
@@ -2920,10 +2943,11 @@
      }
 
          function renderChat(el) {
-       el.innerHTML = `${title('Global Chat','Meet Limelet players from everywhere.',`<span id="liveBadge" class="live-badge ${live?'':'offline'}">${live?'Live':'Offline'}</span>`)}<div class="chat-layout"><section class="panel chat-main">${panelHead('LIMELET LOUNGE',`<button class="btn small" onclick="dailyClaim()">Daily +250</button>`)}<div class="chat-top"><div class="channel-tabs">${['general','pack-flex','lounge'].map(c=>`<button class="channel-tab ${data.channel===c?'active':''}" onclick="switchChannel('${c}')">#${c}</button>`).join('')}</div><span class="muted" style="font-size:9px">Be kind. Have fun.</span></div><div class="messages" id="messages"></div><div class="chat-compose-wrap"><div class="emoji-pop ${emojiOpen?'':'hidden'}" id="emojiPicker">${['😀','😎','🥳','😂','😍','🤩','🌟','🍋','🍊','💚','🎉','👏','🔥','✨','💜','🐸','🍀','🌈'].map(x=>`<button type="button" onclick="insertEmoji('${x}')">${x}</button>`).join('')}</div><form class="chat-compose" onsubmit="sendChatFromForm(event)"><button class="btn alt" type="button" onclick="emojiOpen=!emojiOpen;render()">☺</button><input id="chatInput" maxlength="250" placeholder="Write a message..." autocomplete="off"><button class="btn" type="submit">Send</button><button class="btn green" type="button" onclick="flexOwned()">Flex Lime</button></form></div></section><aside class="panel chat-side">${panelHead('ALL PLAYERS',`<span id="onlineCount">0</span>`)}<div class="player-list" id="playersList"></div></aside></div>`;
-       renderChatMessages();
-       renderOnline();
-       loadChatRoster();
+               el.innerHTML = `${title('Global Chat','Meet Limelet players from everywhere.',`<span id="liveBadge" class="live-badge ${live?'':'offline'}">${live?'Live':'Offline'}</span>`)}<div class="chat-layout"><section class="panel chat-main">${panelHead('LIMELET LOUNGE',`<button class="btn small" onclick="dailyClaim()">Daily +250</button>`)}<div class="chat-top"><div class="channel-tabs">${['general','pack-flex','lounge'].map(c=>`<button class="channel-tab ${data.channel===c?'active':''}" onclick="switchChannel('${c}')">#${c}</button>`).join('')}</div><span class="muted" style="font-size:9px">Be kind. Have fun.</span></div><div class="messages" id="messages"></div><div id="chatModerationNotice" class="muted" style="padding:0 12px 8px;font-size:11px"></div><div class="chat-compose-wrap"><div class="emoji-pop ${emojiOpen?'':'hidden'}" id="emojiPicker">${['😀','😎','🥳','😂','😍','🤩','🌟','🍋','🍊','💚','🎉','👏','🔥','✨','💜','🐸','🍀','🌈'].map(x=>`<button type="button" onclick="insertEmoji('${x}')">${x}</button>`).join('')}</div><form class="chat-compose" onsubmit="sendChatFromForm(event)"><button class="btn alt" type="button" onclick="emojiOpen=!emojiOpen;render()">☺</button><input id="chatInput" maxlength="250" placeholder="Write a message..." autocomplete="off"><button class="btn" id="chatSendButton" type="submit">Send</button><button class="btn green" id="chatFlexButton" type="button" onclick="flexOwned()">Flex Lime</button></form></div></section><aside class="panel chat-side">${panelHead('ALL PLAYERS',`<span id="onlineCount">0</span>`)}<div class="player-list" id="playersList"></div></aside></div>`;
+               renderChatMessages();
+        renderOnline();
+        updateChatBanUI();
+        loadChatRoster();
        subscribeGlobalChat();
       syncBadge()
     }
@@ -2937,43 +2961,46 @@
 
     async function sendChatFromForm(e) {
       e.preventDefault();
-      const input = $('#chatInput'), text = input.value.trim(); if (!text) return;
-      await sendChat(text); input.value=''; emojiOpen=false;
-      data.chatMessages++; data.xp += 5;
+             const input = $('#chatInput'), text = input.value.trim(); if (!input||!text) return;
+       const sent=await sendChat(text); if(!sent)return; input.value=''; emojiOpen=false;
+       data.chatMessages++; data.xp += 5;
       if (data.xp >= 100) { data.level++; data.xp -= 100; data.tokens += Math.round(50*earnedMultiplier()); }
       save(); setTop(); renderChatMessages();
     }
 
-    async function sendChat(text, flex = null) {
-      if (!account || !sb) return;
-                           const look=publicLook();
+         async function sendChat(text, flex = null) {
+       if (!account || !sb) return false;
+       if(isChatBanned(account.id)){toast(`You are temporarily banned from chat for ${banTimeLeft(account.id)}.`);updateChatBanUI();return false;}
+                            const look=publicLook();
        const msg = {user_id:account.id,username:account.username,channel:data.channel,message:String(text).slice(0,250),flex,created_at:new Date().toISOString(),name_color:look.name_color,chat_color:look.chat_color,equipped_lime:look.equipped_lime,banner:look.banner,look};
        const {data:inserted,error} = await sb.from('chat_messages').insert(msg).select().single();
-       if (error) { toast('Chat could not send: '+error.message); return; }
-                            const normalized = {id:inserted.id,user_id:account.id,name:inserted.username,channel:inserted.channel,text:inserted.message,time:inserted.created_at,flex:inserted.flex,look:inserted.look||msg.look};
-      if (!chatMessages.some(item=>String(item.id)===String(normalized.id))) chatMessages.push(normalized);
-      chatMessages=chatMessages.slice(-100); renderChatMessages();
-    }
+              if (error) { toast('Chat could not send: '+error.message); return false; }
+                             const normalized = {id:inserted.id,user_id:account.id,name:inserted.username,channel:inserted.channel,text:inserted.message,time:inserted.created_at,flex:inserted.flex,look:inserted.look||msg.look};
+       if (!chatMessages.some(item=>String(item.id)===String(normalized.id))) chatMessages.push(normalized);
+       chatMessages=chatMessages.slice(-100); renderChatMessages();
+       return true;
+     }
 
     async function loadChatMessages() {
       if (!sb) return;
       const {data:rows,error} = await sb.from('chat_messages').select('*').order('created_at',{ascending:false}).limit(100);
-      if (!error && rows) { chatMessages=rows.reverse().map(row=>({id:row.id,user_id:row.user_id,name:row.username,channel:row.channel,text:row.message,time:row.created_at,flex:row.flex,look:row.look})); if(page==='chat')renderChatMessages(); }
+             if (!error && rows) { chatMessages=rows.reverse().filter(row=>!moderatedDeletedIds.has(String(row.id))).map(row=>({id:row.id,user_id:row.user_id,name:row.username,channel:row.channel,text:row.message,time:row.created_at,flex:row.flex,look:row.look})); if(page==='chat')renderChatMessages(); }
     }
 
     function subscribeGlobalChat() {
       if (!sb || chatSubscription) return;
       chatSubscription=sb.channel('limelet-global-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},payload=>{
-        const row=payload.new, msg={id:row.id,user_id:row.user_id,name:row.username,channel:row.channel,text:row.message,time:row.created_at,flex:row.flex,look:row.look};
-        if (!chatMessages.some(item=>String(item.id)===String(msg.id))) chatMessages.push(msg);
+                 const row=payload.new, msg={id:row.id,user_id:row.user_id,name:row.username,channel:row.channel,text:row.message,time:row.created_at,flex:row.flex,look:row.look};
+         if(moderatedDeletedIds.has(String(msg.id)))return;
+         if (!chatMessages.some(item=>String(item.id)===String(msg.id))) chatMessages.push(msg);
         chatMessages=chatMessages.slice(-100); if(page==='chat')renderChatMessages();
       }).subscribe();
     }
 
                                        function renderChatMessages() {
-         let box=$('#messages');if(!box)return;let visible=chatMessages.filter(m=>m.channel===data.channel);
+                   let box=$('#messages');if(!box)return;let visible=chatMessages.filter(m=>m.channel===data.channel&&!moderatedDeletedIds.has(String(m.id)));
          const basic={fontFamily:'Titan One',fontColorA:'#274a20',fontColorB:'#69b943',chatColorA:'#274a20',chatColorB:'#69b943'};
-                   box.innerHTML=visible.length?visible.map(m=>{const ownMessage=!!account&&(String(m.user_id)===String(account.id)||(!m.user_id&&m.name===account.username));const cached=globalOnline[m.user_id]||Object.values(globalOnline).find(p=>String(p.id)===String(m.user_id)||p.name===m.name)||{};const saved=m.look||{};const look=ownMessage?publicLook():profileLook({...cached,...saved,equipped_lime:m.equipped_lime||saved.equipped_lime||cached.equipped_lime,banner:m.banner||saved.banner||cached.banner,name_color:m.name_color||saved.name_color||cached.name_color,chat_color:m.chat_color||saved.chat_color||cached.chat_color});const isPlus=ownMessage?!!playerProfile?.is_lime_plus:!!(saved.is_lime_plus??cached.is_lime_plus);const style=isPlus?(look.customizations||cached.customizations||{}):{};const colors=isPlus?{...basic,...style}:basic;const nameColor=isPlus?`linear-gradient(90deg,${colors.fontColorA},${colors.fontColorB})`:look.name_color||'#274a20';const chatColor=isPlus?`linear-gradient(90deg,${colors.chatColorA},${colors.chatColorB})`:look.chat_color||'#69b943';const font=esc(`${JSON.stringify(isPlus?playerFontName(colors):'Titan One')},system-ui,sans-serif`);const nameStyle=`background:${esc(nameColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent`;return `<div class="message ${ownMessage?'mine':''}"><div class="message-head">${customAvatar(look,32)}<button class="username-link" style="${nameStyle}" onclick="openPlayerProfile('${esc(m.name)}')"><b>${esc(m.name)}</b>${isPlus?plusBadgeHtml():''}</button>${roleBadgesHtml(m.user_id)}<span>${new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></div><div class="message-text" style="background:${esc(chatColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:${font}">${esc(m.text)}</div>${m.flex?`<div class="flex-card">${limeSvg(m.flex,45)}<div><b>${esc(m.flex.name)}</b><div class="rarity-${String(m.flex.rarity).toLowerCase()}" style="font-size:9px">${esc(m.flex.rarity)} Lime</div></div></div>`:''}</div>`}).join(''):'<div class="muted" style="text-align:center;padding:35px 5px">No messages yet. Start the conversation.</div>';box.scrollTop=box.scrollHeight
+                   box.innerHTML=visible.length?visible.map(m=>{const ownMessage=!!account&&(String(m.user_id)===String(account.id)||(!m.user_id&&m.name===account.username));const cached=globalOnline[m.user_id]||Object.values(globalOnline).find(p=>String(p.id)===String(m.user_id)||p.name===m.name)||{};const saved=m.look||{};const look=ownMessage?publicLook():profileLook({...cached,...saved,equipped_lime:m.equipped_lime||saved.equipped_lime||cached.equipped_lime,banner:m.banner||saved.banner||cached.banner,name_color:m.name_color||saved.name_color||cached.name_color,chat_color:m.chat_color||saved.chat_color||cached.chat_color});const isPlus=ownMessage?!!playerProfile?.is_lime_plus:!!(saved.is_lime_plus??cached.is_lime_plus);const style=isPlus?(look.customizations||cached.customizations||{}):{};const colors=isPlus?{...basic,...style}:basic;const nameColor=isPlus?`linear-gradient(90deg,${colors.fontColorA},${colors.fontColorB})`:look.name_color||'#274a20';const chatColor=isPlus?`linear-gradient(90deg,${colors.chatColorA},${colors.chatColorB})`:look.chat_color||'#69b943';const font=esc(`${JSON.stringify(isPlus?playerFontName(colors):'Titan One')},system-ui,sans-serif`);const nameStyle=`background:${esc(nameColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent`;return `<div class="message ${ownMessage?'mine':''}"><div class="message-head">${customAvatar(look,32)}<button class="username-link" style="${nameStyle}" onclick="openPlayerProfile('${esc(m.name)}')"><b>${esc(m.name)}</b>${isPlus?plusBadgeHtml():''}</button>${roleBadgesHtml(m.user_id)}<span>${new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>${canModerateChat()&&m.id?`<span style="margin-left:auto;display:flex;gap:4px"><button class="btn red small" onclick="moderateDeleteMessage('${esc(m.id)}')" title="Delete message">Delete</button>${!ownMessage&&m.user_id?`<button class="btn small" onclick="moderateBanPlayer('${esc(m.user_id)}')" title="Ban from chat for 10 minutes">Ban 10m</button>`:''}</span>`:''}</div><div class="message-text" style="background:${esc(chatColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:${font}">${esc(m.text)}</div>${m.flex?`<div class="flex-card">${limeSvg(m.flex,45)}<div><b>${esc(m.flex.name)}</b><div class="rarity-${String(m.flex.rarity).toLowerCase()}" style="font-size:9px">${esc(m.flex.rarity)} Lime</div></div></div>`:''}</div>`}).join(''):'<div class="muted" style="text-align:center;padding:35px 5px">No messages yet. Start the conversation.</div>';box.scrollTop=box.scrollHeight
        }
 
          function renderOnline() {
@@ -3026,14 +3053,23 @@
 
          function safeRoleColor(color){return /^#[0-9a-f]{6}$/i.test(String(color||''))?String(color):'#6979e8';}
      function roleBadgesHtml(playerId){const assigned=chatRoles.assignments?.[String(playerId)]||[];return assigned.map(id=>{const role=chatRoles.roles.find(item=>item.id===id);return role?`<span class="chat-role-badge" style="--role-color:${safeRoleColor(role.color)}">${esc(role.name)}</span>`:''}).join('');}
-     function saveChatRoles(){if(!playerProfile?.is_admin||!globalNode)return toast('Admin access is required to manage roles.');globalNode.get('roles').get('config').put({json:JSON.stringify(chatRoles),updated_at:Date.now()});if(page==='chat'){renderOnline();renderChatMessages();}renderRoleManager();}
+                       function saveChatRoles(){if(!playerProfile?.is_admin||!globalNode)return toast('Admin access is required to manage roles.');chatRoles.updatedAt=Math.max(Date.now(),(Number(chatRoles.updatedAt)||0)+1);const snapshot=JSON.stringify(chatRoles);try{localStorage.setItem('limelet_chat_roles',snapshot);}catch(error){console.warn('Could not cache chat roles:',error);}const revision=`${chatRoles.updatedAt}_${Math.random().toString(36).slice(2,8)}`;try{globalNode.get('roles').get('revisions').get(revision).put({json:snapshot},ack=>{if(ack?.err)console.warn('Chat role revision sync failed:',ack.err);});globalNode.get('roles').get('config').put({json:snapshot},ack=>{if(ack?.err)console.warn('Chat role sync failed:',ack.err);});}catch(error){console.warn('Could not sync chat roles:',error);}if(page==='chat'){renderOnline();renderChatMessages();}renderRoleManager();return true;}
      async function createChatRole(){if(!playerProfile?.is_admin)return toast('Admin access is required.');const name=$('#newRoleName')?.value.trim();if(!name)return toast('Enter a role name.');if(chatRoles.roles.length>=30)return toast('You can create up to 30 roles.');if(chatRoles.roles.some(role=>role.name.toLowerCase()===name.toLowerCase()))return toast('A role with that name already exists.');chatRoles.roles.push({id:crypto.randomUUID?crypto.randomUUID():`role_${Date.now()}_${Math.random().toString(36).slice(2,8)}`,name:name.slice(0,24),color:safeRoleColor($('#newRoleColor')?.value)});saveChatRoles();toast(`Created the ${name} role.`);}
      function deleteChatRole(roleId){if(!playerProfile?.is_admin)return toast('Admin access is required.');const role=chatRoles.roles.find(item=>item.id===roleId);if(!role)return;chatRoles.roles=chatRoles.roles.filter(item=>item.id!==roleId);for(const [playerId,assigned] of Object.entries(chatRoles.assignments))chatRoles.assignments[playerId]=assigned.filter(id=>id!==roleId);saveChatRoles();toast(`Deleted the ${role.name} role.`);}
      async function assignChatRole(){if(!playerProfile?.is_admin)return toast('Admin access is required.');const playerId=$('#rolePlayerSelect')?.value,roleId=$('#roleSelect')?.value;if(!playerId||!roleId)return toast('Choose a player and a role.');const current=chatRoles.assignments[String(playerId)]||[];if(current.includes(roleId))return toast('That player already has this role.');chatRoles.assignments[String(playerId)]=[...current,roleId];saveChatRoles();const name=rolePlayerProfiles.find(profile=>String(profile.id)===String(playerId))?.username||'player';toast(`Role assigned to ${name}.`);}
      function removePlayerRole(playerId,roleId){if(!playerProfile?.is_admin)return toast('Admin access is required.');chatRoles.assignments[String(playerId)]=(chatRoles.assignments[String(playerId)]||[]).filter(id=>id!==roleId);saveChatRoles();toast('Role removed from player.');}
      async function renderRoleManager(){const host=$('#roleManagerContent');if(!host||!playerProfile?.is_admin)return;try{if(!rolePlayerProfiles.length){const {data,error}=await sb.from('profiles').select('id,username').order('username',{ascending:true}).limit(1000);if(error)throw error;rolePlayerProfiles=data||[];}const roleOptions=chatRoles.roles.map(role=>`<option value="${esc(role.id)}">${esc(role.name)}</option>`).join('');const playerOptions=rolePlayerProfiles.map(profile=>`<option value="${esc(profile.id)}">${esc(profile.username||'Player')} · ${esc(String(profile.id).slice(0,8))}</option>`).join('');host.innerHTML=`<div class="admin-controls"><input id="newRoleName" maxlength="24" placeholder="New role name"><label>Badge color <input id="newRoleColor" type="color" value="#6979e8"></label><button class="btn green" onclick="createChatRole()">+ Add role</button></div><p class="muted" style="margin:8px 0">Roles are chat labels. Choose a player and role to assign; a player can have multiple roles.</p><div class="admin-controls" style="margin:10px 0"><select id="rolePlayerSelect"><option value="">Choose player</option>${playerOptions}</select><select id="roleSelect"><option value="">Choose role</option>${roleOptions}</select><button class="btn" onclick="assignChatRole()" ${chatRoles.roles.length?'':'disabled'}>Assign role</button></div><div class="role-admin-list">${chatRoles.roles.length?chatRoles.roles.map(role=>{const assigned=Object.entries(chatRoles.assignments).filter(([,ids])=>ids.includes(role.id));return `<div class="role-admin-card"><div class="role-admin-heading"><span class="chat-role-badge" style="--role-color:${safeRoleColor(role.color)}">${esc(role.name)}</span><button class="btn red small" onclick="deleteChatRole('${esc(role.id)}')">Delete role</button></div><div class="role-assigned-list">${assigned.length?assigned.map(([id])=>{const player=rolePlayerProfiles.find(item=>String(item.id)===String(id));return `<span class="role-assigned-player">${esc(player?.username||`Player ${String(id).slice(0,8)}`)} <button type="button" aria-label="Remove role from player" onclick="removePlayerRole('${esc(id)}','${esc(role.id)}')">×</button></span>`}).join(''):'<span class="muted">No players assigned yet.</span>'}</div></div>`}).join(''):'<div class="muted">No roles yet. Create your first role above.</div>'}</div>`;}catch(error){host.innerHTML=`<p class="muted">Could not load players for role management: ${esc(error.message||'Please try again.')}</p>`;}}
 
-     function insertEmoji(x) {
+           function hasChatRole(userId){return (chatRoles.assignments?.[String(userId)]||[]).some(id=>{const name=chatRoles.roles.find(role=>role.id===id)?.name?.trim().toLowerCase();return name==='moderator'||name==='mod';});}
+      function canModerateChat(){return !!account&&(playerProfile?.is_admin===true||hasChatRole(account.id));}
+      function isChatBanned(userId){const until=Number(chatBans[String(userId)]?.banned_until)||0;return until>Date.now();}
+      function banTimeLeft(userId){const ms=Math.max(0,(Number(chatBans[String(userId)]?.banned_until)||0)-Date.now());return `${Math.ceil(ms/60000)} minute${Math.ceil(ms/60000)===1?'':'s'}`;}
+      function updateChatBanUI(){const notice=$('#chatModerationNotice'),input=$('#chatInput'),send=$('#chatSendButton'),flex=$('#chatFlexButton');if(!account)return;const banned=isChatBanned(account.id);if(notice)notice.innerHTML=banned?`<span style="color:#c43c32;font-weight:700">Chat access is paused for ${esc(banTimeLeft(account.id))}.</span>`:'';if(input){input.disabled=banned;input.placeholder=banned?'Chat is temporarily unavailable':'Write a message...';}if(send)send.disabled=banned;if(flex)flex.disabled=banned;}
+      async function moderateDeleteMessage(messageId){if(!canModerateChat())return toast('Moderator or Mod role required.');const message=chatMessages.find(item=>String(item.id)===String(messageId));if(!message)return toast('That message is no longer here.');if(!confirm(`Delete ${message.name||'this player'}’s message?`))return;moderatedDeletedIds.add(String(messageId));chatMessages=chatMessages.filter(item=>String(item.id)!==String(messageId));try{if(globalNode)globalNode.get('moderation').get('deleted').get(String(messageId)).put({id:String(messageId),by:account.id,at:Date.now()});const {error}=await sb.from('chat_messages').delete().eq('id',messageId);if(error)console.warn('Message hidden for players but database delete was rejected:',error.message);}catch(error){console.warn('Could not sync chat deletion:',error);}renderChatMessages();toast('Message removed from chat.');}
+      async function moderateBanPlayer(userId){if(!canModerateChat())return toast('Moderator or Mod role required.');if(String(userId)===String(account?.id))return toast('You cannot ban yourself.');const target=chatMessages.find(item=>String(item.user_id)===String(userId));const until=Date.now()+10*60*1000;if(!confirm(`Ban ${target?.name||'this player'} from chat for 10 minutes?`))return;const ban={user_id:String(userId),username:target?.name||'Player',banned_until:until,by:account.id,updated_at:Date.now()};chatBans[String(userId)]=ban;try{if(!globalNode)throw new Error('Chat moderation sync is unavailable.');globalNode.get('moderation').get('bans').get(String(userId)).put(ban);updateChatBanUI();toast(`${ban.username} is banned from chat for 10 minutes.`);}catch(error){delete chatBans[String(userId)];toast(error.message||'Could not sync the ban.');}}
+      window.moderateDeleteMessage=moderateDeleteMessage;window.moderateBanPlayer=moderateBanPlayer;
+
+      function insertEmoji(x) {
       let input = $('#chatInput');
       if (input) {
         input.value += x;
@@ -3211,12 +3247,12 @@
 
                function renderSettings(el){
         const theme=userSettings.theme||'light',plus=!!playerProfile?.is_lime_plus,t=currentStatsTheme();
-        const themeFields=[['statsPageBg','Background','pageBg'],['statsSurface','Panels','surface'],['statsAccent','Section headers','accent'],['statsText','Main text','text'],['statsAccentContrast','Header text','accentContrast'],['statsBanner','Profile banner','banner'],['statsButton','Buttons','button'],['statsButtonText','Button text','buttonText']];
-        el.innerHTML=`${title('Limelet Settings','Make Limelet feel like yours. Your display theme only changes what you see.')}<div class="settings-layout"><section class="panel">${panelHead('DISPLAY THEME')}<p class="muted">Choose a look for your Limelet. This setting is private to your account.</p><button class="settings-choice" onclick="setDisplayTheme('light')" aria-pressed="${theme==='light'}"><span><strong>️ Light</strong><small>The classic Limelet look</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#a8e63a 50%,#4f9c38 50%)"></span>${theme==='light'?'✓':''}</button><button class="settings-choice" onclick="setDisplayTheme('dark')" aria-pressed="${theme==='dark'}"><span><strong> Dark green</strong><small>Dark Lime Theme</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#244b31 50%,#c9f66b 50%)"></span>${theme==='dark'?'✓':''}</button></section><section class="panel">${panelHead('STATS PAGE CUSTOMIZER',plus?'<span class="lime-plus-badge">PLUS</span>':'<span class="lime-plus-badge">PLUS ONLY</span>')}<p class="muted">Personalize the whole Stats page: its background, cards, headings, profile banner, text, and buttons. Only your Stats page changes, and other players will see your saved design.</p>${plus?`<div class="customizer-grid" style="margin-top:12px">${themeFields.map(([id,label,key])=>`<label>${label}<input id="${id}" type="color" value="${esc(t[key])}"></label>`).join('')}</div><div class="stats-theme-preview" id="statsThemePreview" style="${statsThemeStyle(t)}"><b>Stats preview</b><p style="margin-top:9px">Your profile, collection, progress, and buttons will follow this design.</p><button class="btn small" style="margin-top:8px">Preview button</button></div><div class="profile-card-actions" style="margin-top:12px"><button class="btn green" onclick="saveStatsTheme()">Save Stats design</button><button class="btn alt" onclick="resetStatsTheme()">Reset colors</button></div>`:`<div class="settings-choice"><span><strong>🔒 Limelet Plus feature</strong><small>Join Limelet Plus to customize your own Stats page. Your theme is always personal.</small></span></div>`}</section></div><section class="panel" style="margin-top:14px;max-width:560px">${panelHead('ACCOUNT OPTIONS')}<p class="muted">Admin security settings</p><label>Admin PIN<input id="pinInput" type="password" maxlength="12" placeholder="Leave blank to disable" value="${esc(data.settings.pin||'')}"></label><button class="btn small" style="margin-top:9px" onclick="savePin()">Save PIN</button></section>`;
+                 const themeFields=[['statsPageBg','Stats background','pageBg'],['statsSurface','Stats panels','surface'],['statsAccent','Panel headings & borders','accent'],['statsText','Stats text','text'],['statsAccentContrast','Heading text','accentContrast'],['statsButton','Stats buttons','button'],['statsButtonText','Button text','buttonText']];
+        el.innerHTML=`${title('Limelet Settings','Make Limelet feel like yours. Your display theme only changes what you see.')}<div class="settings-layout"><section class="panel">${panelHead('DISPLAY THEME')}<p class="muted">Choose a look for your Limelet. This setting is private to your account.</p><button class="settings-choice" onclick="setDisplayTheme('light')" aria-pressed="${theme==='light'}"><span><strong>️ Light</strong><small>The classic Limelet look</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#a8e63a 50%,#4f9c38 50%)"></span>${theme==='light'?'✓':''}</button><button class="settings-choice" onclick="setDisplayTheme('dark')" aria-pressed="${theme==='dark'}"><span><strong> Dark green</strong><small>Dark Lime Theme</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#244b31 50%,#c9f66b 50%)"></span>${theme==='dark'?'✓':''}</button></section><section class="panel">${panelHead('STATS PAGE CUSTOMIZER',plus?'<span class="lime-plus-badge">PLUS</span>':'<span class="lime-plus-badge">PLUS ONLY</span>')}<p class="muted">Personalize the Stats page background, panels, headings, text, and buttons. Your player banner keeps its own appearance. Only your Stats page changes, and other players will see your saved design.</p>${plus?`<div class="customizer-grid" style="margin-top:12px">${themeFields.map(([id,label,key])=>`<label>${label}<input id="${id}" type="color" value="${esc(t[key])}"></label>`).join('')}</div><div class="stats-theme-preview" id="statsThemePreview" style="${statsThemeStyle(t)}"><b>Stats preview</b><p style="margin-top:9px">Your profile, collection, progress, and buttons will follow this design.</p><button class="btn small" style="margin-top:8px">Preview button</button></div><div class="profile-card-actions" style="margin-top:12px"><button class="btn green" onclick="saveStatsTheme()">Save Stats design</button><button class="btn alt" onclick="resetStatsTheme()">Reset colors</button></div>`:`<div class="settings-choice"><span><strong>🔒 Limelet Plus feature</strong><small>Join Limelet Plus to customize your own Stats page. Your theme is always personal.</small></span></div>`}</section></div><section class="panel" style="margin-top:14px;max-width:560px">${panelHead('ACCOUNT OPTIONS')}<p class="muted">Admin security settings</p><label>Admin PIN<input id="pinInput" type="password" maxlength="12" placeholder="Leave blank to disable" value="${esc(data.settings.pin||'')}"></label><button class="btn small" style="margin-top:9px" onclick="savePin()">Save PIN</button></section>`;
         if(plus){themeFields.forEach(([id])=>$(id)?.addEventListener('input',previewStatsTheme));}
       }
       function setDisplayTheme(theme){userSettings.theme=theme==='dark'?'dark':'light';saveUserSettings();render();}
-      function readStatsThemeDraft(){return {pageBg:$('#statsPageBg')?.value,surface:$('#statsSurface')?.value,accent:$('#statsAccent')?.value,text:$('#statsText')?.value,accentContrast:$('#statsAccentContrast')?.value,banner:$('#statsBanner')?.value,button:$('#statsButton')?.value,buttonText:$('#statsButtonText')?.value};}
+             function readStatsThemeDraft(){return {pageBg:$('#statsPageBg')?.value,surface:$('#statsSurface')?.value,accent:$('#statsAccent')?.value,text:$('#statsText')?.value,accentContrast:$('#statsAccentContrast')?.value,button:$('#statsButton')?.value,buttonText:$('#statsButtonText')?.value};}
       function previewStatsTheme(){const preview=$('#statsThemePreview');if(preview)preview.setAttribute('style',statsThemeStyle(readStatsThemeDraft()));}
       async function saveStatsTheme(){if(!playerProfile?.is_lime_plus)return toast('Stats page customization is a Limelet Plus feature.');const t={...defaultStatsTheme,...Object.fromEntries(Object.entries(readStatsThemeDraft()).map(([key,value])=>[key,validColor(value,defaultStatsTheme[key])]))};data.statsTheme=t;try{localStorage.setItem(`limelet_stats_theme_${account.id}`,JSON.stringify(t));if(sb?.auth) {const {error}=await sb.auth.updateUser({data:{limelet_stats_theme:t}});if(error)throw error;}publishPlayerLook();render();toast('Your complete Stats design is saved and shared on your profile.');}catch(error){console.warn('Could not sync Stats theme:',error);publishPlayerLook();render();toast('Saved on this device; sharing will retry next time.');}}
      function resetStatsTheme(){if(!playerProfile?.is_lime_plus)return;data.statsTheme={...defaultStatsTheme};saveStatsThemeFromState();}
@@ -3256,7 +3292,7 @@
         </section>
                  <aside class="panel studio-panel">${panelHead('PACK PREVIEW')}<div id="studioPreview" class="studio-preview-card"><img class="studio-cover-image" id="studioPreviewCoverImg" hidden alt="Pack cover preview"><div class="studio-preview-tint" id="studioPreviewTint"></div><div class="studio-preview-copy" id="studioPreviewCopy"><b id="studioPreviewTag">PACK PREVIEW</b><div style="font-size:54px;color:#fff;text-shadow:0 3px #24572b">${icon('star')}</div><strong id="studioPreviewName">Your Pack</strong><span class="studio-preview-price" id="studioPreviewCost">25 Tokens · Click to Open</span><span class="studio-preview-count" id="studioPreviewCount">1 Lime in this pack</span></div><a id="studioCoverDownload" hidden class="studio-preview-price" download>Download cover file</a><a id="studioBackgroundDownload" hidden class="studio-preview-price" download>Download Blook Background file</a></div></aside>
       </div>
-                           <section class="panel" style="margin:14px 0">${panelHead('GRANT A BLOOK')}<p>Grant a Lime directly to a player’s collection.</p><div class="admin-controls"><input id="grantBlookUsername" placeholder="Player username"><select id="grantBlookId">${limelist().concat(data.customLimes).map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${esc(l.rarity||'Common')}</option>`).join('')}</select><input id="grantBlookQuantity" type="number" min="1" max="999" value="1" aria-label="Quantity"><button class="btn green" onclick="adminGrantBlook()">Grant Blook</button></div></section><div class="columns"><section class="panel">${panelHead('SHARED PACKS')}<p>Choose a pack to load its details and Lime contents into Custom Pack Studio.</p><div class="admin-list">${marketPacks().map(p=>{const i=packs().indexOf(p);return `<div class="admin-chip" style="display:flex;align-items:center;gap:7px"><span>${esc(p.name)} · ${p.price} tokens</span><button class="btn green small" onclick="editStudioPack(${i})">Edit</button><button class="btn red small" onclick="deletePackIndex(${i})">Remove</button></div>`}).join('') || '<p>No illustrated shared packs yet.</p>'}</div><div class="admin-section pack-appearance-editor"><b>Replace Pack Artwork</b><p>Upload a complete pack image to replace the pack design everywhere. Your image is used as-is—no Limelet name, tint, frame, or extra artwork is added on top. Animated images stay animated.</p><label>Pack to customize<select id="appearancePack" onchange="loadPackAppearance(this.value)">${marketPacks().map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label class="studio-upload">Upload complete pack artwork<input id="appearanceFile" type="file" accept="image/*"><span id="appearanceFileName">Choose an image · up to 2 MB</span></label><label>Or use image URL<input id="appearanceUrl" placeholder="https://..." oninput="updatePackAppearancePreview()"></label><div class="appearance-preview-wrap"><small>FULL ARTWORK PREVIEW</small><div id="appearancePreview" class="pack-appearance-preview"></div></div><div class="studio-actions"><button class="btn small" onclick="savePackAppearance()">Save pack artwork</button><button class="btn alt small" onclick="clearPackAppearanceCover()">Restore default pack</button></div></div></section><section class="panel">${panelHead('LIMES')}<div class="admin-list">${limelist().concat(data.customLimes).map(l=>`<button class="admin-chip" onclick="deleteLime('${esc(l.id)}')">${esc(l.name)} · remove</button>`).join('')}</div><div class="admin-section"><b>Add a Lime</b><div class="modal-grid"><label>Name<input id="adminLimeName" placeholder="Lime name"></label><label>Pack<select id="adminLimePack">${packs().map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label>Rarity<select id="adminLimeRarity">${['Common','Uncommon','Rare','Epic','Legendary','Chroma','Unique','Mythical','Sour'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Color<input id="adminLimeColor" type="color" value="#a8e63a"></label><label class="studio-upload">Lime artwork<input id="adminLimeArtFile" type="file" accept="image/*" onchange="readPreview(this.files[0],'adminLimeArtPreview')"><span>Optional · image up to 2 MB</span></label><div id="adminLimeArtPreview"></div></div><button class="btn small" onclick="adminAddLime()">Add Lime to draft</button></div><div class="admin-section"><b>Custom Lime background</b><label>Choose image<input id="limeFile" type="file" accept="image/*"></label><label>Or paste image URL<input id="limeUrl" placeholder="https://..."></label><label>Apply to Lime<select id="backgroundLime">${limelist().concat(data.customLimes).map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}</select></label><button class="btn small" onclick="applyLimeBackground()">Apply background</button></div></section></div>`;
+                           <section class="panel" style="margin:14px 0">${panelHead('GRANT A BLOOK')}<p>Grant a Lime directly to a player’s collection.</p><div class="admin-controls"><input id="grantBlookUsername" placeholder="Player username"><select id="grantBlookId">${limelist().concat(data.customLimes).map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${esc(l.rarity||'Common')}</option>`).join('')}</select><input id="grantBlookQuantity" type="number" min="1" max="999" value="1" aria-label="Quantity"><button class="btn green" onclick="adminGrantBlook()">Grant Blook</button></div></section><div class="columns"><section class="panel">${panelHead('SHARED PACKS')}<p>Choose a pack to load its details and Lime contents into Custom Pack Studio.</p><div class="admin-list">${packs().map(p=>{const i=packs().indexOf(p);return `<div class="admin-chip" style="display:flex;align-items:center;gap:7px"><span>${esc(p.name)} · ${p.price||25} tokens</span><button class="btn green small" onclick="editStudioPack(${i})">Edit</button><button class="btn red small" onclick="deletePackIndex(${i})">Remove</button></div>`}).join('') || '<p>No shared packs yet.</p>'}</div><div class="admin-section pack-appearance-editor"><b>Replace Pack Artwork</b><p>Upload a complete pack image to replace the pack design everywhere. Your image is used as-is—no Limelet name, tint, frame, or extra artwork is added on top. Animated images stay animated.</p><label>Pack to customize<select id="appearancePack" onchange="loadPackAppearance(this.value)">${packs().map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label class="studio-upload">Upload complete pack artwork<input id="appearanceFile" type="file" accept="image/*"><span id="appearanceFileName">Choose an image · up to 2 MB</span></label><label>Or use image URL<input id="appearanceUrl" placeholder="https://..." oninput="updatePackAppearancePreview()"></label><div class="appearance-preview-wrap"><small>FULL ARTWORK PREVIEW</small><div id="appearancePreview" class="pack-appearance-preview"></div></div><div class="studio-actions"><button class="btn small" onclick="savePackAppearance()">Save pack artwork</button><button class="btn alt small" onclick="clearPackAppearanceCover()">Restore default pack</button></div></div></section><section class="panel">${panelHead('LIMES')}<div class="admin-list">${limelist().concat(data.customLimes).map(l=>`<button class="admin-chip" onclick="deleteLime('${esc(l.id)}')">${esc(l.name)} · remove</button>`).join('')}</div><div class="admin-section"><b>Add a Lime</b><div class="modal-grid"><label>Name<input id="adminLimeName" placeholder="Lime name"></label><label>Pack<select id="adminLimePack">${packs().map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label>Rarity<select id="adminLimeRarity">${['Common','Uncommon','Rare','Epic','Legendary','Chroma','Unique','Mythical','Sour'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Color<input id="adminLimeColor" type="color" value="#a8e63a"></label><label class="studio-upload">Lime artwork<input id="adminLimeArtFile" type="file" accept="image/*" onchange="readPreview(this.files[0],'adminLimeArtPreview')"><span>Optional · image up to 2 MB</span></label><div id="adminLimeArtPreview"></div></div><button class="btn small" onclick="adminAddLime()">Add Lime to draft</button></div><div class="admin-section"><b>Custom Lime background</b><label>Choose image<input id="limeFile" type="file" accept="image/*"></label><label>Or paste image URL<input id="limeUrl" placeholder="https://..."></label><label>Apply to Lime<select id="backgroundLime">${limelist().concat(data.customLimes).map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}</select></label><button class="btn small" onclick="applyLimeBackground()">Apply background</button></div></section></div>`;
                 addStudioRow();
         renderSupabaseAdmin($('#mainContent'));
         
@@ -3505,10 +3541,14 @@
 
               const deletedPackIds = new Set();
       const deletedLimeIds = new Set();
-      function markAdminCatalogDraft() {
-        localStorage.setItem('limelet_global_packs',JSON.stringify(packs()));
-        localStorage.setItem('limelet_global_limes',JSON.stringify(limelist()));
-        const status=$('#studioStatus');
+             function markAdminCatalogDraft() {
+         try {
+           localStorage.setItem('limelet_global_packs',JSON.stringify(packs()));
+           localStorage.setItem('limelet_global_limes',JSON.stringify(limelist()));
+         } catch (error) {
+           console.warn('Admin draft is too large for local browser storage; it will still publish to the catalog.', error);
+         }
+         const status=$('#studioStatus');
         if(status) status.textContent='Unsaved Admin Studio changes. Select “Save changes everywhere” to publish artwork and catalog updates to Supabase.';
         const button=$('#saveAdminCatalog');
         if(button) button.textContent='Save changes everywhere';
@@ -3527,9 +3567,12 @@
          const contentType=blob.type||value.type||'application/octet-stream';
          const extension=({ 'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','image/svg+xml':'svg','image/avif':'avif','image/apng':'apng' })[contentType.toLowerCase()]||'';
          const safePath=`${account?.id||'admin'}/${path}-${Date.now()}-${Math.random().toString(36).slice(2,8)}${extension?'.'+extension:''}`;
-         const {error}=await sb.storage.from('limelet-assets').upload(safePath,blob,{upsert:true,contentType,cacheControl:'3600'});
-         if(error) throw new Error(`Artwork upload failed: ${error.message}. Check the public limelet-assets bucket and upload policy.`);
-         return sb.storage.from('limelet-assets').getPublicUrl(safePath).data.publicUrl;
+                   const {error}=await sb.storage.from('limelet-assets').upload(safePath,blob,{upsert:true,contentType,cacheControl:'3600'});
+          if(error) {
+            console.warn('Artwork storage upload failed; keeping the image data in the catalog row instead:',error.message);
+            return source;
+          }
+          return sb.storage.from('limelet-assets').getPublicUrl(safePath).data.publicUrl;
        }
 
             function catalogArtwork(lime, item = {}) {
@@ -3571,10 +3614,11 @@
              lime.asset=image;lime.image=image;lime.bg=background;
              limeRows.push({id:String(lime.id),name:lime.name,pack_id:String(lime.pack_id||packs().find(p=>p.name===lime.pack)?.id||lime.pack||'Custom'),rarity:lime.rarity||'Common',chance:Number(lime.chance)||100,image});
            }
-          if(packRows.length){const {error}=await sb.from('packs').upsert(packRows,{onConflict:'id'});if(error)throw error;}
-          if(limeRows.length){const {error}=await sb.from('custom_limes').upsert(limeRows,{onConflict:'id'});if(error)throw error;}
-          if(deletedPackIds.size){const {error}=await sb.from('packs').delete().in('id',[...deletedPackIds]);if(error)throw error;}
-          if(deletedLimeIds.size){const {error}=await sb.from('custom_limes').delete().in('id',[...deletedLimeIds]);if(error)throw error;}
+                     if(packRows.length){const {error}=await sb.from('packs').upsert(packRows,{onConflict:'id'});if(error)throw error;}
+           if(limeRows.length){const {error}=await sb.from('custom_limes').upsert(limeRows,{onConflict:'id'});if(error)throw error;}
+           // Remove child Lime rows before their parent pack rows to satisfy database foreign keys.
+           if(deletedLimeIds.size){const {error}=await sb.from('custom_limes').delete().in('id',[...deletedLimeIds]);if(error)throw error;}
+           if(deletedPackIds.size){const {error}=await sb.from('packs').delete().in('id',[...deletedPackIds]);if(error)throw error;}
           deletedPackIds.clear();deletedLimeIds.clear();
           await loadGlobalCatalogs();
           if(button){button.disabled=false;button.textContent='Saved everywhere ✓';}
@@ -3586,17 +3630,7 @@
         }
       }
 
-      function syncLimes() {
-       const items = [...new Map(limelist().concat(data.customLimes).map(l=>[String(l.id),l])).values()];
-       const updatedAt = Date.now();
-       localStorage.setItem('limelet_global_limes', JSON.stringify(items));
-       localStorage.setItem('limelet_global_limes_updated', String(updatedAt));
-       pushGlobal('limes', { items, updatedAt });
-       if (sb && playerProfile?.is_admin) {
-                   const rows = items.map(l=>({id:String(l.id),name:l.name,pack_id:l.pack_id || l.pack || 'Custom',rarity:l.rarity || 'Common',chance:Number(l.chance)||100,image:catalogArtwork(l)}));
-         sb.from('custom_limes').upsert(rows,{onConflict:'id'}).then(({error})=>{if(error)console.warn('Could not sync custom_limes table:',error.message)});
-       }
-     }
+             function syncLimes() { markAdminCatalogDraft(); }
 
     function addPack() {
       let name = $('#newPackName').value.trim();
@@ -3845,7 +3879,28 @@
         if(grantInput)grantInput.value='';
         toast(`Granted ${Math.floor(amount).toLocaleString()} tokens to ${updated.username}.`);
      }
-    async function togglePlayerPlus(){const name=$('#grantUsername').value.trim();const {data:p,error}=await sb.from('profiles').select('id,is_lime_plus').ilike('username',name).maybeSingle();if(error||!p)return toast(error?.message||'Player not found.');const {error:updateError}=await sb.from('profiles').update({is_lime_plus:!p.is_lime_plus}).eq('id',p.id);toast(updateError?.message||`Lime Plus ${p.is_lime_plus?'removed':'enabled'}.`);}
+         async function togglePlayerPlus(){
+       if(!playerProfile?.is_admin||!sb)return toast('Admin sign-in is required.');
+       const input=$('#grantUsername'),name=input?.value.trim();
+       if(!name)return toast('Enter the player username first.');
+       const {data:matches,error:lookupError}=await sb.from('profiles').select('id,username,is_lime_plus').ilike('username',name).limit(2);
+       if(lookupError)return toast(`Could not look up player: ${lookupError.message}`);
+       if(!matches?.length)return toast('Player not found. Check the username and try again.');
+       if(matches.length>1)return toast('More than one matching username was found. Enter the exact username.');
+       const target=matches[0],grant=!target.is_lime_plus;
+       const {data:updated,error:updateError}=await sb.from('profiles').update({is_lime_plus:grant}).eq('id',target.id).select('id,username,is_lime_plus').maybeSingle();
+       if(updateError){console.error('Limelet Plus update failed:',updateError);return toast(`Could not save Limelet Plus: ${updateError.message}`);}
+       let saved=updated;
+       if(!saved){const {data:check,error:checkError}=await sb.from('profiles').select('id,username,is_lime_plus').eq('id',target.id).maybeSingle();if(checkError)return toast(`Could not verify Limelet Plus was saved: ${checkError.message}`);saved=check;}
+       if(!saved||!!saved.is_lime_plus!==grant)return toast('Limelet Plus was not saved. Check that the admin role can update player profiles.');
+       globalOnline[target.id]={...globalOnline[target.id],...saved};
+       if(profileView?.id===target.id)profileView={...profileView,...saved};
+       if(target.id===account?.id){playerProfile={...playerProfile,...saved};publishPlayerLook();}
+       const button=$('#grantUsername');if(button)button.value='';
+       if(page==='stats'||page==='player'||page==='leaderboard'||page==='friends')render();
+       toast(`Limelet Plus ${grant?'granted to':'removed from'} ${saved.username}.`);
+     }
+
 
          async function bootSupabase() {
         setTop(); render();
