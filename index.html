@@ -1763,7 +1763,7 @@
     }
           .username-link{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0;text-align:left}
                                        .lime-plus-badge{display:inline-flex;vertical-align:middle;margin-left:5px;padding:2px 7px;align-items:center;justify-content:center;background:#ffd84d;border:1px solid #e7ad22;border-radius:5px;color:#684600;font:800 10px/1.2 system-ui,sans-serif;letter-spacing:.45px;white-space:nowrap;box-shadow:0 1px 2px #25491c40}
-     .chat-role-badge{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 3px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--role-color) 24%,white);border:1px solid color-mix(in srgb,var(--role-color) 48%,white);color:var(--role-color);font:800 9px/1.3 system-ui,sans-serif;white-space:nowrap}.role-admin-list{display:grid;gap:8px;margin-top:12px}.role-admin-card{padding:10px;border:1px solid #ffffff50;border-radius:10px;background:#ffffff12}.role-admin-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.role-assigned-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.role-assigned-player{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:8px;background:#ffffff24;font-size:10px}.role-assigned-player button{font-size:15px;line-height:1;color:#b43d31}
+           .chat-role-badge{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 3px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--role-color) 24%,white);border:1px solid color-mix(in srgb,var(--role-color) 48%,white);color:var(--role-color);font:800 9px/1.3 system-ui,sans-serif;white-space:nowrap}.role-admin-list{display:grid;gap:8px;margin-top:12px}.role-admin-card{padding:10px;border:1px solid #ffffff50;border-radius:10px;background:#ffffff12}.role-admin-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.role-assigned-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.role-assigned-player{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:8px;background:#ffffff24;font-size:10px}.role-assigned-player button{font-size:15px;line-height:1;color:#b43d31}.chat-file-card{max-width:390px;margin:8px 0;padding:9px;border:1px solid #477a3545;border-radius:12px;background:#ffffffb8;color:#274a20;overflow:hidden}.chat-file-details{display:flex;align-items:center;gap:9px;min-width:0}.chat-file-details>span:first-child{font-size:22px}.chat-file-details>span:nth-child(2){display:grid;min-width:0;flex:1;overflow-wrap:anywhere}.chat-file-details small{font:10px system-ui,sans-serif;opacity:.72}.chat-file-card .btn{flex:none}.chat-compose input[type=file]{display:none}
 
     .event-banner{background:linear-gradient(110deg,#fff08b,#ffb52e);color:#713d00}
     .view-stats-btn{background:#ff9e32;color:#fff}.trade-btn{background:#32ad68;color:#fff}
@@ -1994,11 +1994,13 @@
      }
 
 
-                   function limeSvg(lime, size = 80, previewColor = '') {
-        let color = previewColor || data?.limeColors?.[lime?.id] || lime?.color || '#d8ff43';
-        let label = limeLabel(lime);
-        if (lime?.id === 'limelet_plus_blook') return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${esc(label)}"><rect width="100" height="100" rx="22" fill="#b7f477"/><path d="M0 72h100v6c0 12-10 22-22 22H22C10 100 0 90 0 78Z" fill="#a6e364"/><ellipse cx="72" cy="5" rx="22" ry="3" fill="#e1ffad" opacity=".65"/><path d="M4 47C5 22 24 6 49 6h25c-5 11-16 20-27 26C34 41 19 49 4 47Z" fill="#d5ff9c" opacity=".45"/><path d="M30 20c0-5 6-8 12-8h7v59h17c6 0 8 3 8 8s-2 9-8 9H38c-5 0-8-3-8-8Z" fill="#fff"/><path d="M76 35c0-5 4-8 9-8s8 3 8 8v9h8c5 0 8 4 8 9s-3 8-8 8h-8v9c0 5-3 8-8 8s-9-3-9-8v-9h-8c-5 0-8-3-8-8s3-9 8-9h8Z" fill="#ffd46c" stroke="#e8b64d" stroke-width="2"/><path d="M75 37c2-4 5-5 9-5h12c4 0 7 2 8 5-5 2-11 2-16 2-5 0-9 2-13 4Z" fill="#fff0b9" opacity=".7"/></svg>`;
-                        if (lime?.asset && (lime?.assetType?.startsWith('image/') || /^data:image\//i.test(lime.asset))) return `<img class="lime-art-image" src="${esc(lime.asset)}" width="${size}" height="${size}" alt="${esc(label)}" title="${esc(label)}">`;
+                                       function limeSvg(lime, size = 80, previewColor = '') {
+         let color = previewColor || data?.limeColors?.[lime?.id] || lime?.color || '#d8ff43';
+         let label = limeLabel(lime);
+         if (lime?.id === 'limelet_plus_blook') return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${esc(label)}"><rect width="100" height="100" rx="22" fill="#b7f477"/><path d="M0 72h100v6c0 12-10 22-22 22H22C10 100 0 90 0 78Z" fill="#a6e364"/><ellipse cx="72" cy="5" rx="22" ry="3" fill="#e1ffad" opacity=".65"/><path d="M4 47C5 22 24 6 49 6h25c-5 11-16 20-27 26C34 41 19 49 4 47Z" fill="#d5ff9c" opacity=".45"/><path d="M30 20c0-5 6-8 12-8h7v59h17c6 0 8 3 8 8s-2 9-8 9H38c-5 0-8-3-8-8Z" fill="#fff"/><path d="M76 35c0-5 4-8 9-8s8 3 8 8v9h8c5 0 8 4 8 9s-3 8-8 8h-8v9c0 5-3 8-8 8s-9-3-9-8v-9h-8c-5 0-8-3-8-8s3-9 8-9h8Z" fill="#ffd46c" stroke="#e8b64d" stroke-width="2"/><path d="M75 37c2-4 5-5 9-5h12c4 0 7 2 8 5-5 2-11 2-16 2-5 0-9 2-13 4Z" fill="#fff0b9" opacity=".7"/></svg>`;
+                         const asset = lime?.asset || lime?.image || lime?.artwork || '';
+         const isImage = /^image\//i.test(lime?.assetType || '') || /^data:image\//i.test(asset) || /^https?:\/\//i.test(asset) || /^blob:/i.test(asset);
+         if (asset && isImage) return `<img class="lime-art-image" src="${esc(asset)}" width="${size}" height="${size}" alt="${esc(label)}" title="${esc(label)}" loading="lazy" onerror="this.hidden=true">`; 
         if(lime?.asset&&lime.assetType?.startsWith('video/'))return `<video src="${esc(lime.asset)}" width="${size}" height="${size}" muted autoplay loop playsinline title="${esc(label)}"></video>`;
         if(lime?.asset&&lime.assetType?.startsWith('audio/'))return `<span class="lime-avatar-file" title="${esc(lime.assetName||label)}">🎵</span>`;
         if(lime?.asset)return `<a class="lime-avatar-file" href="${esc(lime.asset)}" download="${esc(lime.assetName||label)}" title="Download ${esc(lime.assetName||label)}">📎</a>`;
@@ -2038,13 +2040,13 @@
         }
       }
 
-         function packs() {
-       return Array.isArray(globalPacks) ? globalPacks : []
-     }
- 
-           function marketPacks() {
-        // Only published Supabase packs with real artwork belong in the public catalog.
-        return packs().filter(pack => pack.is_active !== false && String(pack.cover || pack.image || '').trim().length > 0)
+               function packs() {
+        return Array.isArray(globalPacks) ? globalPacks : []
+      }
+  
+      function marketPacks() {
+        // Packs without custom artwork still have a colored, illustrated card and belong in the Market.
+        return packs().filter(pack => pack.is_active !== false)
       }
  
      function limelist() {
@@ -2221,7 +2223,8 @@
            const pack = rows.find(p => String(p.id)===String(row.pack_id) || p.name===row.pack_id);
            const details = pack?.limes?.find?.(item=>String(item.limeId||item.id)===String(row.id)) || {};
            const artwork = row.image || row.asset || row.artwork || details.artwork || details.asset || details.image || '';
-           return {...row,id:String(row.id),name:row.name,pack:pack?.name||row.pack_id,pack_id:row.pack_id,rarity:row.rarity,chance:Number(row.chance)||100,asset:artwork,bg:details.background||row.background||''};
+                       const assetType=row.assetType||details.assetType||details.type||(artwork&&(/^data:image\//i.test(artwork)||/^https?:\/\//i.test(artwork))?'image/*':'');
+            return {...row,id:String(row.id),name:row.name,pack:pack?.name||row.pack_id,pack_id:row.pack_id,rarity:row.rarity,chance:Number(row.chance)||100,asset:artwork,assetType,bg:details.background||row.background||''};
          });
         localStorage.setItem('limelet_global_packs',JSON.stringify(globalPacks));
         localStorage.setItem('limelet_global_limes',JSON.stringify(globalLimes));
@@ -2943,7 +2946,7 @@
      }
 
          function renderChat(el) {
-               el.innerHTML = `${title('Global Chat','Meet Limelet players from everywhere.',`<span id="liveBadge" class="live-badge ${live?'':'offline'}">${live?'Live':'Offline'}</span>`)}<div class="chat-layout"><section class="panel chat-main">${panelHead('LIMELET LOUNGE',`<button class="btn small" onclick="dailyClaim()">Daily +250</button>`)}<div class="chat-top"><div class="channel-tabs">${['general','pack-flex','lounge'].map(c=>`<button class="channel-tab ${data.channel===c?'active':''}" onclick="switchChannel('${c}')">#${c}</button>`).join('')}</div><span class="muted" style="font-size:9px">Be kind. Have fun.</span></div><div class="messages" id="messages"></div><div id="chatModerationNotice" class="muted" style="padding:0 12px 8px;font-size:11px"></div><div class="chat-compose-wrap"><div class="emoji-pop ${emojiOpen?'':'hidden'}" id="emojiPicker">${['😀','😎','🥳','😂','😍','🤩','🌟','🍋','🍊','💚','🎉','👏','🔥','✨','💜','🐸','🍀','🌈'].map(x=>`<button type="button" onclick="insertEmoji('${x}')">${x}</button>`).join('')}</div><form class="chat-compose" onsubmit="sendChatFromForm(event)"><button class="btn alt" type="button" onclick="emojiOpen=!emojiOpen;render()">☺</button><input id="chatInput" maxlength="250" placeholder="Write a message..." autocomplete="off"><button class="btn" id="chatSendButton" type="submit">Send</button><button class="btn green" id="chatFlexButton" type="button" onclick="flexOwned()">Flex Lime</button></form></div></section><aside class="panel chat-side">${panelHead('ALL PLAYERS',`<span id="onlineCount">0</span>`)}<div class="player-list" id="playersList"></div></aside></div>`;
+               el.innerHTML = `${title('Global Chat','Meet Limelet players from everywhere.',`<span id="liveBadge" class="live-badge ${live?'':'offline'}">${live?'Live':'Offline'}</span>`)}<div class="chat-layout"><section class="panel chat-main">${panelHead('LIMELET LOUNGE',`<button class="btn small" onclick="dailyClaim()">Daily +250</button>`)}<div class="chat-top"><div class="channel-tabs">${['general','pack-flex','lounge'].map(c=>`<button class="channel-tab ${data.channel===c?'active':''}" onclick="switchChannel('${c}')">#${c}</button>`).join('')}</div><span class="muted" style="font-size:9px">Be kind. Have fun.</span></div><div class="messages" id="messages"></div><div id="chatModerationNotice" class="muted" style="padding:0 12px 8px;font-size:11px"></div><div class="chat-compose-wrap"><div class="emoji-pop ${emojiOpen?'':'hidden'}" id="emojiPicker">${['😀','😎','🥳','😂','😍','🤩','🌟','🍋','🍊','💚','🎉','👏','🔥','✨','💜','🐸','🍀','🌈'].map(x=>`<button type="button" onclick="insertEmoji('${x}')">${x}</button>`).join('')}</div><form class="chat-compose" onsubmit="sendChatFromForm(event)"><button class="btn alt" type="button" onclick="emojiOpen=!emojiOpen;render()">☺</button><input id="chatInput" maxlength="250" placeholder="Write a message..." autocomplete="off"><button class="btn alt" id="chatFileButton" type="button" onclick="document.getElementById('chatFileInput').click()" title="Share a file" ${canUploadChatFiles()?'':'disabled'}>📎</button><input id="chatFileInput" type="file" hidden onchange="uploadChatFile(event)" ${canUploadChatFiles()?'':'disabled'}><button class="btn" id="chatSendButton" type="submit">Send</button><button class="btn green" id="chatFlexButton" type="button" onclick="flexOwned()">Flex Lime</button></form></div></section><aside class="panel chat-side">${panelHead('ALL PLAYERS',`<span id="onlineCount">0</span>`)}<div class="player-list" id="playersList"></div></aside></div>`;
                renderChatMessages();
         renderOnline();
         updateChatBanUI();
@@ -2976,12 +2979,71 @@
        const {data:inserted,error} = await sb.from('chat_messages').insert(msg).select().single();
               if (error) { toast('Chat could not send: '+error.message); return false; }
                              const normalized = {id:inserted.id,user_id:account.id,name:inserted.username,channel:inserted.channel,text:inserted.message,time:inserted.created_at,flex:inserted.flex,look:inserted.look||msg.look};
-       if (!chatMessages.some(item=>String(item.id)===String(normalized.id))) chatMessages.push(normalized);
-       chatMessages=chatMessages.slice(-100); renderChatMessages();
-       return true;
+               if (!chatMessages.some(item=>String(item.id)===String(normalized.id))) chatMessages.push(normalized);
+        chatMessages=chatMessages.slice(-100); renderChatMessages();
+        return true;
+      }
+
+     const CHAT_FILE_PREFIX='__LIMELET_FILE__:';
+     function canUploadChatFiles(userId=account?.id){
+       if(!userId)return false;
+       if(String(userId)===String(account?.id)&&playerProfile?.is_admin===true)return true;
+       return (chatRoles.assignments?.[String(userId)]||[]).some(id=>{
+         const name=chatRoles.roles.find(role=>role.id===id)?.name?.trim().toLowerCase();
+         return ['artist','verified','owner'].includes(name);
+       });
+     }
+           function attachmentFromMessage(message){
+        if(typeof message!=='string'||!message.startsWith(CHAT_FILE_PREFIX))return null;
+        try{
+          const file=JSON.parse(message.slice(CHAT_FILE_PREFIX.length));
+          if(file&&typeof file.url==='string')return file;
+          const path=String(file?.p||file?.path||'');
+          if(!path)return null;
+          const url=sb?.storage?.from('limelet-assets')?.getPublicUrl(path)?.data?.publicUrl;
+          if(!url)return null;
+          const leaf=path.split('/').pop()||'shared-file';
+          const name=leaf.replace(/^\d+-[a-z0-9]+-/i,'')||leaf;
+          return {url,name,type:String(file.t||''),size:Number(file.s)||0};
+        }catch{return null;}
+      }
+     async function uploadChatFile(event){
+       const input=event?.target,file=input?.files?.[0];if(!file)return;
+       if(!account||!sb||!canUploadChatFiles()){toast('Only players with Artist, Verified, or Owner access can share files.');if(input)input.value='';return;}
+       if(isChatBanned(account.id)){toast(`You are temporarily banned from chat for ${banTimeLeft(account.id)}.`);if(input)input.value='';return;}
+       if(file.size>25*1024*1024){toast('Files must be 25 MB or smaller.');if(input)input.value='';return;}
+       const button=$('#chatFileButton');if(button){button.disabled=true;button.textContent='…';}
+       try{
+                   const cleanName=String(file.name||'file').replace(/[\\/\\\\]/g,'_').replace(/[^a-zA-Z0-9._() -]/g,'_').slice(0,64)||'file';
+                   // Storage policies commonly scope each player's files to a top-level user-id folder.
+          // Keep chat uploads in that same permitted namespace as pack artwork.
+          const path=`${account.id}/chat/${Date.now()}-${Math.random().toString(36).slice(2,9)}-${cleanName}`;
+          const store=sb.storage.from('limelet-assets');
+         const {error}=await store.upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream',cacheControl:'3600'});
+         if(error)throw error;
+         const url=store.getPublicUrl(path)?.data?.publicUrl;
+         if(!url)throw new Error('The file uploaded, but no public link was returned. Check the limelet-assets bucket permissions.');
+                   // Store a compact storage path in chat: a full public URL and metadata can exceed the chat message field length.
+          const attachment={p:path,t:String(file.type||'').slice(0,40),s:file.size};
+          const {data:inserted,error:insertError}=await sb.from('chat_messages').insert({user_id:account.id,username:account.username,channel:data.channel,message:CHAT_FILE_PREFIX+JSON.stringify(attachment),flex:null,created_at:new Date().toISOString(),look:publicLook()}).select().single();
+          if(insertError){try{await store.remove([path]);}catch{}throw insertError;}
+         const normalized={id:inserted.id,user_id:account.id,name:inserted.username,channel:inserted.channel,text:inserted.message,time:inserted.created_at,look:inserted.look};
+         if(!chatMessages.some(item=>String(item.id)===String(normalized.id)))chatMessages.push(normalized);
+         chatMessages=chatMessages.slice(-100);renderChatMessages();toast(`${cleanName} shared in chat.`);
+       }catch(error){console.error('Chat file upload failed:',error);toast(`File could not be shared: ${error.message||'upload failed'}`);}
+       finally{if(input)input.value='';if(button){button.disabled=!canUploadChatFiles()||isChatBanned(account.id);button.textContent='📎';}}
+     }
+     function renderChatAttachment(file){
+       const url=esc(file.url),name=esc(file.name||'Shared file'),type=String(file.type||'').toLowerCase(),size=Number(file.size)||0;
+       const sizeLabel=size<1024*1024?`${Math.max(1,Math.round(size/1024))} KB`:`${(size/1024/1024).toFixed(1)} MB`;
+       let preview='';
+       if(type.startsWith('image/'))preview=`<a href="${url}" target="_blank" rel="noopener noreferrer"><img src="${url}" alt="${name}" loading="lazy" style="max-width:260px;max-height:220px;object-fit:contain;border-radius:10px;margin:8px 0"></a>`;
+       else if(type.startsWith('video/'))preview=`<video controls preload="metadata" style="max-width:300px;max-height:220px;border-radius:10px;margin:8px 0"><source src="${url}" type="${esc(type)}"></video>`;
+       else if(type.startsWith('audio/'))preview=`<audio controls preload="metadata" style="max-width:300px;margin:8px 0"><source src="${url}" type="${esc(type)}"></audio>`;
+       return `<div class="chat-file-card">${preview}<div class="chat-file-details"><span aria-hidden="true">📄</span><span><b>${name}</b><small>${esc(type||'file')} · ${sizeLabel}</small></span><a class="btn small" href="${url}" target="_blank" rel="noopener noreferrer" download="${name}">Open / download</a></div></div>`;
      }
 
-    async function loadChatMessages() {
+     async function loadChatMessages() {
       if (!sb) return;
       const {data:rows,error} = await sb.from('chat_messages').select('*').order('created_at',{ascending:false}).limit(100);
              if (!error && rows) { chatMessages=rows.reverse().filter(row=>!moderatedDeletedIds.has(String(row.id))).map(row=>({id:row.id,user_id:row.user_id,name:row.username,channel:row.channel,text:row.message,time:row.created_at,flex:row.flex,look:row.look})); if(page==='chat')renderChatMessages(); }
@@ -3000,7 +3062,7 @@
                                        function renderChatMessages() {
                    let box=$('#messages');if(!box)return;let visible=chatMessages.filter(m=>m.channel===data.channel&&!moderatedDeletedIds.has(String(m.id)));
          const basic={fontFamily:'Titan One',fontColorA:'#274a20',fontColorB:'#69b943',chatColorA:'#274a20',chatColorB:'#69b943'};
-                   box.innerHTML=visible.length?visible.map(m=>{const ownMessage=!!account&&(String(m.user_id)===String(account.id)||(!m.user_id&&m.name===account.username));const cached=globalOnline[m.user_id]||Object.values(globalOnline).find(p=>String(p.id)===String(m.user_id)||p.name===m.name)||{};const saved=m.look||{};const look=ownMessage?publicLook():profileLook({...cached,...saved,equipped_lime:m.equipped_lime||saved.equipped_lime||cached.equipped_lime,banner:m.banner||saved.banner||cached.banner,name_color:m.name_color||saved.name_color||cached.name_color,chat_color:m.chat_color||saved.chat_color||cached.chat_color});const isPlus=ownMessage?!!playerProfile?.is_lime_plus:!!(saved.is_lime_plus??cached.is_lime_plus);const style=isPlus?(look.customizations||cached.customizations||{}):{};const colors=isPlus?{...basic,...style}:basic;const nameColor=isPlus?`linear-gradient(90deg,${colors.fontColorA},${colors.fontColorB})`:look.name_color||'#274a20';const chatColor=isPlus?`linear-gradient(90deg,${colors.chatColorA},${colors.chatColorB})`:look.chat_color||'#69b943';const font=esc(`${JSON.stringify(isPlus?playerFontName(colors):'Titan One')},system-ui,sans-serif`);const nameStyle=`background:${esc(nameColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent`;return `<div class="message ${ownMessage?'mine':''}"><div class="message-head">${customAvatar(look,32)}<button class="username-link" style="${nameStyle}" onclick="openPlayerProfile('${esc(m.name)}')"><b>${esc(m.name)}</b>${isPlus?plusBadgeHtml():''}</button>${roleBadgesHtml(m.user_id)}<span>${new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>${canModerateChat()&&m.id?`<span style="margin-left:auto;display:flex;gap:4px"><button class="btn red small" onclick="moderateDeleteMessage('${esc(m.id)}')" title="Delete message">Delete</button>${!ownMessage&&m.user_id?`<button class="btn small" onclick="moderateBanPlayer('${esc(m.user_id)}')" title="Ban from chat for 10 minutes">Ban 10m</button>`:''}</span>`:''}</div><div class="message-text" style="background:${esc(chatColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:${font}">${esc(m.text)}</div>${m.flex?`<div class="flex-card">${limeSvg(m.flex,45)}<div><b>${esc(m.flex.name)}</b><div class="rarity-${String(m.flex.rarity).toLowerCase()}" style="font-size:9px">${esc(m.flex.rarity)} Lime</div></div></div>`:''}</div>`}).join(''):'<div class="muted" style="text-align:center;padding:35px 5px">No messages yet. Start the conversation.</div>';box.scrollTop=box.scrollHeight
+                   box.innerHTML=visible.length?visible.map(m=>{const ownMessage=!!account&&(String(m.user_id)===String(account.id)||(!m.user_id&&m.name===account.username));const cached=globalOnline[m.user_id]||Object.values(globalOnline).find(p=>String(p.id)===String(m.user_id)||p.name===m.name)||{};const saved=m.look||{};const look=ownMessage?publicLook():profileLook({...cached,...saved,equipped_lime:m.equipped_lime||saved.equipped_lime||cached.equipped_lime,banner:m.banner||saved.banner||cached.banner,name_color:m.name_color||saved.name_color||cached.name_color,chat_color:m.chat_color||saved.chat_color||cached.chat_color});const isPlus=ownMessage?!!playerProfile?.is_lime_plus:!!(saved.is_lime_plus??cached.is_lime_plus);const style=isPlus?(look.customizations||cached.customizations||{}):{};const colors=isPlus?{...basic,...style}:basic;const nameColor=isPlus?`linear-gradient(90deg,${colors.fontColorA},${colors.fontColorB})`:look.name_color||'#274a20';const chatColor=isPlus?`linear-gradient(90deg,${colors.chatColorA},${colors.chatColorB})`:look.chat_color||'#69b943';const font=esc(`${JSON.stringify(isPlus?playerFontName(colors):'Titan One')},system-ui,sans-serif`);const nameStyle=`background:${esc(nameColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent`;const attachment=attachmentFromMessage(m.text);return `<div class="message ${ownMessage?'mine':''}"><div class="message-head">${customAvatar(look,32)}<button class="username-link" style="${nameStyle}" onclick="openPlayerProfile('${esc(m.name)}')"><b>${esc(m.name)}</b>${isPlus?plusBadgeHtml():''}</button>${roleBadgesHtml(m.user_id)}<span>${new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>${canModerateChat()&&m.id?`<span style="margin-left:auto;display:flex;gap:4px"><button class="btn red small" onclick="moderateDeleteMessage('${esc(m.id)}')" title="Delete message">Delete</button>${!ownMessage&&m.user_id?`<button class="btn small" onclick="moderateBanPlayer('${esc(m.user_id)}')" title="Ban from chat for 10 minutes">Ban 10m</button>`:''}</span>`:''}</div>${attachment?renderChatAttachment(attachment):`<div class="message-text" style="background:${esc(chatColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:${font}">${esc(m.text)}</div>`}${m.flex?`<div class="flex-card">${limeSvg(m.flex,45)}<div><b>${esc(m.flex.name)}</b><div class="rarity-${String(m.flex.rarity).toLowerCase()}" style="font-size:9px">${esc(m.flex.rarity)} Lime</div></div></div>`:''}</div>`}).join(''):'<div class="muted" style="text-align:center;padding:35px 5px">No messages yet. Start the conversation.</div>';box.scrollTop=box.scrollHeight
        }
 
          function renderOnline() {
@@ -3064,7 +3126,7 @@
       function canModerateChat(){return !!account&&(playerProfile?.is_admin===true||hasChatRole(account.id));}
       function isChatBanned(userId){const until=Number(chatBans[String(userId)]?.banned_until)||0;return until>Date.now();}
       function banTimeLeft(userId){const ms=Math.max(0,(Number(chatBans[String(userId)]?.banned_until)||0)-Date.now());return `${Math.ceil(ms/60000)} minute${Math.ceil(ms/60000)===1?'':'s'}`;}
-      function updateChatBanUI(){const notice=$('#chatModerationNotice'),input=$('#chatInput'),send=$('#chatSendButton'),flex=$('#chatFlexButton');if(!account)return;const banned=isChatBanned(account.id);if(notice)notice.innerHTML=banned?`<span style="color:#c43c32;font-weight:700">Chat access is paused for ${esc(banTimeLeft(account.id))}.</span>`:'';if(input){input.disabled=banned;input.placeholder=banned?'Chat is temporarily unavailable':'Write a message...';}if(send)send.disabled=banned;if(flex)flex.disabled=banned;}
+      function updateChatBanUI(){const notice=$('#chatModerationNotice'),input=$('#chatInput'),send=$('#chatSendButton'),flex=$('#chatFlexButton'),fileButton=$('#chatFileButton'),fileInput=$('#chatFileInput');if(!account)return;const banned=isChatBanned(account.id);if(notice)notice.innerHTML=banned?`<span style="color:#c43c32;font-weight:700">Chat access is paused for ${esc(banTimeLeft(account.id))}.</span>`:'';if(input){input.disabled=banned;input.placeholder=banned?'Chat is temporarily unavailable':'Write a message...';}if(send)send.disabled=banned;if(flex)flex.disabled=banned;if(fileButton)fileButton.disabled=banned||!canUploadChatFiles();if(fileInput)fileInput.disabled=banned||!canUploadChatFiles();}
       async function moderateDeleteMessage(messageId){if(!canModerateChat())return toast('Moderator or Mod role required.');const message=chatMessages.find(item=>String(item.id)===String(messageId));if(!message)return toast('That message is no longer here.');if(!confirm(`Delete ${message.name||'this player'}’s message?`))return;moderatedDeletedIds.add(String(messageId));chatMessages=chatMessages.filter(item=>String(item.id)!==String(messageId));try{if(globalNode)globalNode.get('moderation').get('deleted').get(String(messageId)).put({id:String(messageId),by:account.id,at:Date.now()});const {error}=await sb.from('chat_messages').delete().eq('id',messageId);if(error)console.warn('Message hidden for players but database delete was rejected:',error.message);}catch(error){console.warn('Could not sync chat deletion:',error);}renderChatMessages();toast('Message removed from chat.');}
       async function moderateBanPlayer(userId){if(!canModerateChat())return toast('Moderator or Mod role required.');if(String(userId)===String(account?.id))return toast('You cannot ban yourself.');const target=chatMessages.find(item=>String(item.user_id)===String(userId));const until=Date.now()+10*60*1000;if(!confirm(`Ban ${target?.name||'this player'} from chat for 10 minutes?`))return;const ban={user_id:String(userId),username:target?.name||'Player',banned_until:until,by:account.id,updated_at:Date.now()};chatBans[String(userId)]=ban;try{if(!globalNode)throw new Error('Chat moderation sync is unavailable.');globalNode.get('moderation').get('bans').get(String(userId)).put(ban);updateChatBanUI();toast(`${ban.username} is banned from chat for 10 minutes.`);}catch(error){delete chatBans[String(userId)];toast(error.message||'Could not sync the ban.');}}
       window.moderateDeleteMessage=moderateDeleteMessage;window.moderateBanPlayer=moderateBanPlayer;
@@ -3452,8 +3514,9 @@
          asset: row.dataset.asset ? {name:row.dataset.assetName,type:row.dataset.assetType,data:row.dataset.asset} : null
        }));
        if (!contents.length || contents.some(item => !item.name)) return toast('Give every Lime a name before saving.');
-       const oldPack = packs().find(p => p.name === studioEditingName) || {};
-               const pack = {...oldPack,name,price:Math.max(1,+$('#studioCost').value||25),color:$('#studioColor').value,coverColorEnabled:$('#studioShowColor').checked,coverWording:$('#studioShowWording').checked,cover:studioCover?.type?.startsWith('image/') ? studioCover.data : '',coverAsset:studioCover,background:studioBackground?.type?.startsWith('image/') ? studioBackground.data : '',backgroundAsset:studioBackground,contents:[]};
+               const oldPack = packs().find(p => p.name === studioEditingName) || {};
+        const newPackId = oldPack.id || `limepack_${name.toLowerCase().replace(/[^a-z0-9]+/g,'_')}_${Date.now()}`;
+        const pack = {...oldPack,id:newPackId,name,price:Math.max(1,+$('#studioCost').value||25),color:$('#studioColor').value,coverColorEnabled:$('#studioShowColor').checked,coverWording:$('#studioShowWording').checked,cover:studioCover?.type?.startsWith('image/') ? studioCover.data : '',coverAsset:studioCover,background:studioBackground?.type?.startsWith('image/') ? studioBackground.data : '',backgroundAsset:studioBackground,contents:[]};
        const stamp = Date.now();
        const created = contents.map((item,index) => ({id:item.id || `custom_${stamp}_${index}`,name:item.name,rarity:item.rarity,color:item.color,pack:name,value:25,bg:'',asset:item.asset?.data||'',assetName:item.asset?.name||'',assetType:item.asset?.type||''}));
        pack.contents = created.map((lime,index) => ({limeId:lime.id,chance:contents[index].chance}));
@@ -3515,7 +3578,8 @@
              const rarity = ['Common','Uncommon','Rare','Epic','Legendary','Chroma','Unique','Mythical','Sour'].includes(lime.rarity) ? lime.rarity : 'Common';
              const chance = Number(item.chance ?? item.weight ?? lime.chance ?? 100);
              const color = /^#[0-9a-f]{6}$/i.test(lime.color || '') ? lime.color : '#a8e63a';
-             addStudioRow(lime.name || lime.title || '', rarity, Number.isFinite(chance) && chance > 0 ? chance : 100, color, toAsset(item.asset || lime.asset), lime.id || item.limeId || '');
+                           const artwork=lime.asset||lime.image||lime.artwork||lime.imageUrl||lime.image_url||lime.img||lime.src||item.asset||item.image||item.artwork||item.imageUrl||item.image_url||item.img||item.src;
+              addStudioRow(lime.name || lime.title || '', rarity, Number.isFinite(chance) && chance > 0 ? chance : 100, color, toAsset(artwork), lime.id || item.limeId || '');
            });
                        if ($('#studioCoverFileName')) $('#studioCoverFileName').textContent = studioCover ? `${studioCover.name || 'Imported cover'} · ${studioCover.type || 'file'}` : 'Any file type · up to 2 MB';
             if ($('#studioBackgroundFileName')) $('#studioBackgroundFileName').textContent = studioBackground ? `${studioBackground.name || 'Imported background'} · ${studioBackground.type || 'file'}` : 'Any file type · up to 2 MB';
@@ -3558,25 +3622,50 @@
 
              
 
-             async function uploadCatalogAsset(value, path) {
-         if (!value) return '';
-         const source=typeof value==='string'?value:(value.data||value.url||'');
-         if (!source || !/^data:/i.test(source)) return source;
-         const response=await fetch(source);
-         const blob=await response.blob();
-         const contentType=blob.type||value.type||'application/octet-stream';
-         const extension=({ 'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','image/svg+xml':'svg','image/avif':'avif','image/apng':'apng' })[contentType.toLowerCase()]||'';
-         const safePath=`${account?.id||'admin'}/${path}-${Date.now()}-${Math.random().toString(36).slice(2,8)}${extension?'.'+extension:''}`;
-                   const {error}=await sb.storage.from('limelet-assets').upload(safePath,blob,{upsert:true,contentType,cacheControl:'3600'});
+                           async function uploadCatalogAsset(value, path) {
+          if (!value) return '';
+          const source=typeof value==='string'?value:(value.data||value.url||'');
+          if (!source || !/^data:/i.test(source)) return source;
+          const response=await fetch(source);
+          const blob=await response.blob();
+          const contentType=blob.type||value.type||'application/octet-stream';
+          const extension=({ 'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','image/svg+xml':'svg','image/avif':'avif','image/apng':'apng' })[contentType.toLowerCase()]||'';
+          const safePath=`${account?.id||'admin'}/${path}-${Date.now()}-${Math.random().toString(36).slice(2,8)}${extension?'.'+extension:''}`;
+          const store=sb.storage.from('limelet-assets');
+          const {error}=await store.upload(safePath,blob,{upsert:true,contentType,cacheControl:'3600'});
           if(error) {
-            console.warn('Artwork storage upload failed; keeping the image data in the catalog row instead:',error.message);
-            return source;
+            console.warn('Artwork storage upload failed; trying a compact inline image instead:',error.message);
+            if(source.length<=90000)return source;
+            try {
+              const objectUrl=URL.createObjectURL(blob);
+              try {
+                const image=new Image();
+                await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=objectUrl;});
+                for(const edge of [1200,960,720,540,400]) {
+                  const scale=Math.min(1,edge/Math.max(image.naturalWidth,image.naturalHeight));
+                  const canvas=document.createElement('canvas');
+                  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+                  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+                  canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+                  for(const quality of [.76,.58,.42,.28]) {
+                    const compact=canvas.toDataURL('image/webp',quality);
+                    if(compact.startsWith('data:image/webp')&&compact.length<=90000)return compact;
+                  }
+                }
+              } finally { URL.revokeObjectURL(objectUrl); }
+            } catch(compressError) { console.warn('Could not compress artwork for inline saving:',compressError); }
+            throw new Error(`Artwork could not be uploaded (${error.message}) or compacted enough to save. Check the limelet-assets storage bucket and try a smaller image.`);
           }
-          return sb.storage.from('limelet-assets').getPublicUrl(safePath).data.publicUrl;
-       }
+          const publicUrl=store.getPublicUrl(safePath)?.data?.publicUrl;
+          if(!publicUrl) {
+            if(source.length<=90000)return source;
+            throw new Error('The artwork uploaded, but no public image URL was returned. Check the limelet-assets bucket permissions.');
+          }
+          return publicUrl;
+        }
 
-            function catalogArtwork(lime, item = {}) {
-        for (const value of [lime?.asset,lime?.image,lime?.artwork,item?.asset,item?.image,item?.artwork]) {
+                   function catalogArtwork(lime, item = {}) {
+         for (const value of [lime?.asset,lime?.image,lime?.artwork,lime?.imageUrl,lime?.image_url,lime?.img,lime?.src,item?.asset,item?.image,item?.artwork,item?.imageUrl,item?.image_url,item?.img,item?.src]) {
           if (typeof value === 'string' && value.trim()) return value;
           if (value && typeof value === 'object') {
             const source = value.data || value.url;
@@ -3586,49 +3675,68 @@
         return '';
       }
 
-      async function saveAdminCatalog() {
-         if(!sb || !playerProfile?.is_admin) return toast('Admin sign-in is required to publish changes.');
-        const button=$('#saveAdminCatalog');
-        if(button){button.disabled=true;button.textContent='Uploading and saving…';}
-        try {
-          const packRows=[];
-          for(const [index,pack] of packs().entries()) {
-            const id=String(pack.id||`limepack_${String(pack.name||index).toLowerCase().replace(/[^a-z0-9]+/g,'_')}`);
-            const cover=await uploadCatalogAsset(pack.cover||pack.image,`pack-${id}`);
-            const background=await uploadCatalogAsset(pack.background||pack.backgroundAsset,`pack-bg-${id}`);
-            const contents=[];
-            for(const item of (pack.contents||[])) {
-                             const lime=limelist().find(l=>String(l.id)===String(item.limeId||item.id))||item;
+             async function saveAdminCatalog() {
+          if(!sb || !playerProfile?.is_admin) return toast('Admin sign-in is required to publish changes.');
+         const button=$('#saveAdminCatalog');
+         if(button){button.disabled=true;button.textContent='Uploading and saving…';}
+         try {
+           // Work from a stable snapshot so asynchronous image uploads cannot change the catalog mid-save.
+           const draftPacks=packs().map(pack=>({...pack,contents:[...(pack.contents||[])]}));
+           const draftLimes=limelist().map(lime=>({...lime}));
+           const packRows=[];
+           for(const [index,pack] of draftPacks.entries()) {
+             const slug=String(pack.name||index).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||`pack_${index}`;
+             const id=String(pack.id||`limepack_${slug}_${index}`);
+             pack.id=id;
+             const cover=await uploadCatalogAsset(pack.coverAsset||pack.cover||pack.image,`pack-${id}`);
+             const background=await uploadCatalogAsset(pack.backgroundAsset||pack.background,`pack-bg-${id}`);
+             const contents=[];
+             for(const item of (pack.contents||[])) {
+               const lime=draftLimes.find(l=>String(l.id)===String(item.limeId||item.id))||item;
                const limeArt=await uploadCatalogAsset(catalogArtwork(lime,item),`lime-${lime.id||item.limeId||'asset'}`);
                const limeBackground=await uploadCatalogAsset(lime.bg||item.background,`lime-bg-${lime.id||item.limeId||'asset'}`);
                contents.push({...item,limeId:String(item.limeId||item.id||lime.id||''),chance:Number(item.chance)||Number(lime.chance)||100,artwork:limeArt||item.artwork||item.asset||undefined,background:limeBackground||item.background||undefined,packBackground:background||undefined});
-            }
-                         pack.cover=cover;pack.image=cover;pack.background=background;pack.contents=contents;pack.id=id;
+             }
+             pack.cover=cover;pack.image=cover;pack.background=background;pack.contents=contents;pack.id=id;
              const catalogMeta={__limelet_catalog_meta:1,color:pack.color||'#a8e63a',coverFullArt:pack.coverFullArt===true,coverColorEnabled:pack.coverColorEnabled!==false,coverWording:pack.coverWording!==false};
              packRows.push({id,name:pack.name,cost:Number(pack.cost??pack.price)||25,image:cover,limes:[...contents,catalogMeta],is_active:pack.is_active!==false});
-          }
-          const limeRows=[];
-                     for(const lime of limelist()) {
+           }
+           const limeRows=[];
+           for(const lime of draftLimes) {
              const image=await uploadCatalogAsset(catalogArtwork(lime),`lime-${lime.id}`);
              const background=await uploadCatalogAsset(lime.bg,`lime-bg-${lime.id}`);
              lime.asset=image;lime.image=image;lime.bg=background;
-             limeRows.push({id:String(lime.id),name:lime.name,pack_id:String(lime.pack_id||packs().find(p=>p.name===lime.pack)?.id||lime.pack||'Custom'),rarity:lime.rarity||'Common',chance:Number(lime.chance)||100,image});
+             const limePack=draftPacks.find(p=>p.name===lime.pack||String(p.id)===String(lime.pack_id||''));
+             lime.pack_id=limePack?.id||lime.pack_id||lime.pack||'Custom';
+             limeRows.push({id:String(lime.id),name:lime.name,pack_id:String(lime.pack_id),rarity:lime.rarity||'Common',chance:Number(lime.chance)||100,image});
            }
-                     if(packRows.length){const {error}=await sb.from('packs').upsert(packRows,{onConflict:'id'});if(error)throw error;}
+           // Upsert first, then remove anything absent from the saved draft. This also clears
+           // abandoned/legacy generated records and handles an intentionally empty catalog.
+           if(packRows.length){const {error}=await sb.from('packs').upsert(packRows,{onConflict:'id'});if(error)throw error;}
            if(limeRows.length){const {error}=await sb.from('custom_limes').upsert(limeRows,{onConflict:'id'});if(error)throw error;}
-           // Remove child Lime rows before their parent pack rows to satisfy database foreign keys.
-           if(deletedLimeIds.size){const {error}=await sb.from('custom_limes').delete().in('id',[...deletedLimeIds]);if(error)throw error;}
-           if(deletedPackIds.size){const {error}=await sb.from('packs').delete().in('id',[...deletedPackIds]);if(error)throw error;}
-          deletedPackIds.clear();deletedLimeIds.clear();
-          await loadGlobalCatalogs();
-          if(button){button.disabled=false;button.textContent='Saved everywhere ✓';}
-          render();toast('Admin changes published to all Limelet players and HTML copies.');
-        } catch(error) {
-          console.error('Admin catalog save failed:',error);
-          if(button){button.disabled=false;button.textContent='Retry saving changes';}
-          toast(error.message||'Could not save all catalog changes. Your draft is still here.');
-        }
-      }
+           const [existingLimes,existingPacks]=await Promise.all([
+             sb.from('custom_limes').select('id'),sb.from('packs').select('id')
+           ]);
+           if(existingLimes.error)throw existingLimes.error;
+           if(existingPacks.error)throw existingPacks.error;
+           const keepLimes=new Set(limeRows.map(row=>String(row.id)));
+           const keepPacks=new Set(packRows.map(row=>String(row.id)));
+           const staleLimeIds=[...new Set([...(existingLimes.data||[]).map(row=>String(row.id)).filter(id=>!keepLimes.has(id)),...deletedLimeIds])];
+           const stalePackIds=[...new Set([...(existingPacks.data||[]).map(row=>String(row.id)).filter(id=>!keepPacks.has(id)),...deletedPackIds])];
+           for(let i=0;i<staleLimeIds.length;i+=200){const {error}=await sb.from('custom_limes').delete().in('id',staleLimeIds.slice(i,i+200));if(error)throw error;}
+           for(let i=0;i<stalePackIds.length;i+=200){const {error}=await sb.from('packs').delete().in('id',stalePackIds.slice(i,i+200));if(error)throw error;}
+           // Keep uploaded artwork URLs in the in-memory draft while the shared rows refresh.
+           globalPacks=draftPacks;globalLimes=draftLimes;
+           deletedPackIds.clear();deletedLimeIds.clear();
+           await loadGlobalCatalogs();
+           if(button){button.disabled=false;button.textContent='Saved everywhere ✓';}
+           render();toast(`Saved ${packRows.length} packs and ${limeRows.length} Limes everywhere.`);
+         } catch(error) {
+           console.error('Admin catalog save failed:',error);
+           if(button){button.disabled=false;button.textContent='Retry saving changes';}
+           toast(error.message||'Could not save all catalog changes. Your draft is still here.');
+         }
+       }
 
              function syncLimes() { markAdminCatalogDraft(); }
 
@@ -3636,11 +3744,12 @@
       let name = $('#newPackName').value.trim();
       if (!name) return toast('Enter a pack name.');
       if (packs().some(p => p.name.toLowerCase() === name.toLowerCase())) return toast('That pack already exists.');
-      let list = packs().concat({
-        name,
-        price: Math.max(1, +$('#newPackPrice').value || 25),
-        color: $('#newPackColor').value
-      });
+             let list = packs().concat({
+         id: `limepack_${name.toLowerCase().replace(/[^a-z0-9]+/g,'_')}_${Date.now()}`,
+         name,
+         price: Math.max(1, +$('#newPackPrice').value || 25),
+         color: $('#newPackColor').value
+       });
       globalPacks = list;
       syncPacks();
       render();
