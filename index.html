@@ -6,7 +6,7 @@
   <title>Limelet — collect, open, chat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Titan+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&amp;family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
            <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -28,11 +28,23 @@
       box-sizing: border-box
     }
 
-    * {
-      font-family: 'Titan One', system-ui, sans-serif
-    }
+     body {
+       font-family: 'Titan One', 'Nunito Sans', system-ui, sans-serif;
+       line-height: 1.45;
+       letter-spacing: normal;
+     }
 
-    body {
+     h1, h2, h3, h4, .brand, .section-head, .group-title {
+       font-family: 'Titan One', 'Nunito Sans', system-ui, sans-serif;
+       line-height: 1.15;
+       letter-spacing: 0
+     }
+
+     button, input, textarea, select {
+       line-height: 1.25
+     }
+
+     body {
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
@@ -377,12 +389,28 @@
       margin: 0 0 17px
     }
 
-    .page-title h1 {
-      font-size: 27px;
-      margin: 0;
-      color: white;
-      text-shadow: 2px 3px var(--deep)
-    }
+         .page-title h1 {
+       font-family: 'Titan One', 'Nunito Sans', system-ui, sans-serif;
+       font-size: clamp(23px, 2.2vw, 30px);
+       line-height: 1.12;
+       margin: 0;
+       color: white;
+       text-shadow: 0 2px 0 color-mix(in srgb, var(--deep) 45%, transparent)
+     }
+
+     .page-title p {
+       max-width: 62ch;
+       line-height: 1.5
+     }
+
+     .btn {
+       line-height: 1.2;
+       font-weight: 800
+     }
+
+     .section-head {
+       line-height: 1.25
+     }
 
     .page-title p {
       margin: 4px 0 0;
@@ -721,10 +749,11 @@
     }
 
     .collection-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
-      gap: 15px
-    }
+       display: grid;
+       grid-template-columns: minmax(0, 1fr) minmax(260px, 290px);
+       gap: 15px;
+       align-items: start
+     }
 
     .collection-list {
       max-height: 590px;
@@ -1069,15 +1098,27 @@
       margin-top: 9px
     }
 
-    .chat-compose input {
-      flex: 1;
-      min-width: 0;
-      padding: 10px;
-      border: 3px solid var(--deep);
-      border-radius: 12px;
-      background: white;
-      color: var(--deep)
-    }
+          .chat-compose input {
+       flex: 1;
+       min-width: 0;
+       padding: 10px;
+       border: 3px solid var(--deep);
+       border-radius: 12px;
+       background: white;
+       color: var(--deep)
+     }
+     .chat-poll-maker{display:none;margin-top:8px;padding:12px;border:2px solid var(--deep);border-radius:13px;background:#f4fae9;color:var(--deep)}
+     .chat-poll-maker.open{display:grid;gap:8px}
+     .chat-poll-maker input,.chat-poll-maker textarea{width:100%;padding:9px;border:2px solid #b5cf95;border-radius:9px;background:#fff;color:#243b20}
+     .chat-poll-maker textarea{min-height:76px;resize:vertical}
+     .chat-poll-maker small{font:11px/1.4 system-ui,sans-serif;color:#627255}
+     .chat-poll-image{display:block;width:min(100%,420px);max-height:240px;object-fit:cover;border-radius:12px;margin:8px 0}
+     .chat-poll-options{display:grid;gap:7px;margin-top:10px}
+     .chat-poll-option{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:42px;padding:9px 12px;border:1px solid #46783255;border-radius:10px;background:#ffffffd9;color:#274a20;text-align:left;overflow:hidden;font:600 12px/1.3 system-ui,sans-serif}
+     .chat-poll-option i{position:absolute;inset:0 auto 0 0;background:#a8e63a60;transition:width .25s}
+     .chat-poll-option span{position:relative;z-index:1}.chat-poll-option:disabled{cursor:default;opacity:1}
+     .chat-poll-foot{margin-top:7px;color:#627255;font:11px system-ui,sans-serif}
+     @media(max-width:600px){.chat-compose{flex-wrap:wrap}.chat-compose input#chatInput{flex:1 1 100%}.chat-compose .btn{flex:1}}
 
          .player-list {
         display: flex;
@@ -1303,13 +1344,13 @@
            .pack-modal{width:min(900px,100%);max-height:92vh;padding:0;background:#a04ab0;border-color:#71317d;overflow:auto}
       .pack-backdrop{background:#210c2d44;backdrop-filter:blur(1px);padding:clamp(10px,2vw,28px)}
       .pack-shop-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0;color:#fff}
-     .pack-shop-head h2{font-family:'Titan One',sans-serif;color:#fff;margin:0;font-size:25px}
+     .pack-shop-head h2{font-family:'Titan One','Nunito Sans',sans-serif;color:#fff;margin:0;font-size:25px}
      .pack-close{font-size:28px;line-height:1;color:#f4baf5;border:0;background:none}
      .pack-shop-body{display:grid;grid-template-columns:minmax(190px,.95fr) 1.05fr;gap:16px;padding:14px 18px 18px}
      .pack-preview-stage{min-height:265px;display:grid;place-items:center;position:relative;overflow:hidden;border:4px solid #df8aeb;border-radius:17px;background:linear-gradient(145deg,#54c6ef,#68aeea);box-shadow:inset 0 -9px 0 #287fa7}
      .pack-preview-stage:after{content:'✦';position:absolute;right:15px;bottom:5px;font-size:74px;color:#fff8;transform:rotate(-14deg)}
            .pack-preview-card{position:relative;z-index:1;width:155px;height:195px;transform:rotate(7deg);filter:drop-shadow(0 15px 12px #163d5266);transition:transform .25s;perspective:700px}
-      .pack-foil-face{position:absolute;inset:12px 0;display:grid;place-items:center;text-align:center;color:#fff;font-family:'Titan One',sans-serif;font-size:19px;text-shadow:0 2px 4px #153b48;background-size:cover;background-position:center;border-left:4px solid #e4e4e4;border-right:4px solid #aaa;box-shadow:inset 0 0 15px #ffffff66,inset 0 -8px 0 #1113;overflow:hidden;transition:transform .3s}
+      .pack-foil-face{position:absolute;inset:12px 0;display:grid;place-items:center;text-align:center;color:#fff;font-family:'Titan One','Nunito Sans',sans-serif;font-size:19px;text-shadow:0 2px 4px #153b48;background-size:cover;background-position:center;border-left:4px solid #e4e4e4;border-right:4px solid #aaa;box-shadow:inset 0 0 15px #ffffff66,inset 0 -8px 0 #1113;overflow:hidden;transition:transform .3s}
       .pack-foil-face:after{content:'';position:absolute;inset:0;background:linear-gradient(112deg,#fff4 0 12%,transparent 26% 57%,#fff2 68%,transparent 82%);pointer-events:none}
              .pack-foil-face b{position:relative;z-index:1;background:#172a2dcc;padding:4px 8px;border-radius:6px}
        .pack-foil-face.full-pack-art{inset:0;display:block;border:0;box-shadow:none;background:transparent;}
@@ -1371,7 +1412,7 @@
       @keyframes cinema-in{from{opacity:0}to{opacity:1}}@keyframes sun-spin{to{transform:rotate(360deg)}}@keyframes cinema-shake{0%,100%{transform:rotate(-5deg) translate(-3px,1px) scale(1)}25%{transform:rotate(5deg) translate(4px,-2px) scale(1.04)}50%{transform:rotate(-7deg) translate(2px,3px) scale(.98)}75%{transform:rotate(6deg) translate(-4px,-1px) scale(1.03)}}@keyframes particle-flash{to{filter:brightness(2.4);transform:scale(1.03)}}@keyframes rarity-flash{0%{background-position:0% 50%;filter:saturate(1.2) brightness(1)}50%{background-position:100% 50%;filter:saturate(2) brightness(1.55)}100%{background-position:0% 50%;filter:saturate(1.4) brightness(1.1)}}@keyframes screen-rumble{0%,100%{transform:translate(0)}25%{transform:translate(2px,-2px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}@keyframes tile-flash{to{filter:brightness(1.8);transform:translateY(-5px)}}@keyframes cinema-card-pop{from{opacity:0;transform:scale(.52) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
              @media(max-width:600px){.pack-shop-body{grid-template-columns:1fr;padding:12px}.pack-preview-stage{min-height:185px}.pack-preview-card{width:125px;height:150px}.pack-shop-head h2{font-size:21px}.cinema-pack{width:145px;height:180px}.cinema-tile-grid{grid-template-columns:repeat(5,1fr);gap:7px}.cinema-card{padding:13px 20px}.cinema-card img,.cinema-card svg{width:104px;height:104px}}
        .pack-qty-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:7px 0 14px}.pack-qty-row{justify-content:space-between}.pack-qty-row label{font-weight:900}.pack-qty-input{max-width:100px!important}.pack-qty-chip{cursor:pointer}.pack-buy-button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}.pack-balance-note{font-size:11px;margin:8px 0 0;opacity:.9}
-       .pack-wave-overlay{position:fixed;inset:0;z-index:120;overflow:hidden;background:#160d20;display:grid;place-items:center;color:#fff;isolation:isolate}.wave-grid{position:absolute;inset:-1px;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:5px;padding:7px;background:#261433}.wave-tile{border-radius:clamp(4px,1.1vw,14px);background:hsl(276 35% calc(15% + var(--shade)*1.1%));border:1px solid #ffffff0b;box-shadow:inset 0 1px 3px #ffffff12;transition:background .18s,filter .18s,transform .2s;transition-delay:calc(var(--col)*24ms)}.wave-running .wave-tile{background:linear-gradient(145deg,var(--rarity-a),var(--rarity-b));filter:brightness(calc(.8 + var(--shade)*.035));transform:translateY(-3px) scale(1.015);transition-delay:calc(var(--col)*24ms)}      .wave-running.chroma-wave .wave-tile{background:linear-gradient(135deg,var(--rarity-a),var(--rarity-b),var(--rarity-a));background-size:220% 220%;animation:tile-flash .24s ease-in-out infinite alternate;transition-delay:calc(var(--col)*20ms)}.wave-running:before{content:'';position:absolute;z-index:1;inset:-50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,#ffffff55 0deg 2deg,transparent 2deg 13deg);animation:sun-spin 5s linear infinite;mask-image:radial-gradient(circle,transparent 0 8%,#000 48%,transparent 75%)}.pack-wave-overlay.chroma-wave{animation:screen-rumble .12s linear infinite}.wave-counter,.wave-skip,.wave-status,.wave-pack-button,.wave-card-slot,.wave-next,.gem-confetti{position:absolute;z-index:3}.wave-counter{bottom:18px;left:20px;padding:8px 13px;border-radius:10px;background:#160d20d9;font-size:17px;font-weight:1000;box-shadow:0 3px 12px #0008}.wave-skip{top:18px;right:20px;border:2px solid #fff9;border-radius:10px;padding:10px 17px;background:#261433e8;color:#fff;font-weight:900;cursor:pointer}.wave-status{top:20px;left:50%;transform:translateX(-50%);font-size:clamp(15px,2vw,21px);font-weight:1000;text-shadow:0 2px 5px #000}.wave-pack-button{left:50%;top:50%;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 14px 24px #0009)}.wave-pack-button .pack-preview-card{width:clamp(140px,19vw,220px);height:clamp(170px,25vw,270px);transform:rotate(0)}.wave-pack-button.ripping{animation:pack-wobble .12s ease-in-out 3}.wave-pack-button.ripping .pack-crimp-top{animation:crimp-rip .65s cubic-bezier(.2,.75,.25,1) forwards}.wave-pack-button.ripping .pack-foil-face{animation:foil-open .7s .16s cubic-bezier(.2,.7,.25,1) forwards}.wave-card-slot{left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}.wave-reveal-card{position:relative;isolation:isolate;overflow:hidden;width:min(320px,88vw);aspect-ratio:.98;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;padding:14px 18px 13px;border:4px solid #fff;border-radius:13px;background:linear-gradient(145deg,var(--rarity-a),var(--rarity-b));box-shadow:0 0 35px var(--rarity-a),0 15px 50px #000a;animation:cinema-card-pop .38s cubic-bezier(.2,.8,.2,1) both}.wave-reveal-background{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover}.wave-reveal-card>b,.wave-reveal-card>span{position:relative;z-index:1;color:#fff;font-weight:1000;text-shadow:2px 2px #22172a,-2px -2px #22172a,0 4px 8px #000;letter-spacing:.02em}.wave-reveal-card>b{font-size:clamp(23px,4vw,36px);line-height:1.05}.wave-reveal-card>span{text-transform:uppercase;font-size:18px}.wave-reveal-art{position:relative;align-self:center;display:grid;place-items:center;width:100%;height:100%;min-height:0;margin:0;border:0;overflow:visible;background:transparent;box-shadow:none}.wave-reveal-art .wave-blook-art{position:relative;z-index:1;display:grid;place-items:center;width:min(58%,180px);aspect-ratio:1;border-radius:14px}.wave-reveal-art .wave-blook-art img,.wave-reveal-art .wave-blook-art svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 8px #0008)}.wave-reveal-card small{position:relative;z-index:1;font-size:14px;font-weight:900;text-shadow:0 2px 4px #000}@media(max-width:600px){.wave-reveal-art .wave-blook-art{width:min(62%,160px)}}.wave-next{bottom:18px;left:50%;transform:translateX(-50%);border:0;border-radius:12px;padding:13px 24px;background:#fff;color:#261433;font-weight:1000;font-size:16px;box-shadow:0 4px 0 #aaa;cursor:pointer}.gem-confetti{inset:0;overflow:hidden;pointer-events:none}.gem-confetti i{position:absolute;left:50%;top:50%;font-style:normal;font-size:clamp(15px,2vw,27px);color:var(--gem-color);text-shadow:0 0 8px #fff;animation:gem-burst 1.35s cubic-bezier(.14,.65,.35,1) var(--gem-delay) both}.batch-results-modal{width:min(850px,100%);background:#32113c}.batch-title{text-align:center}.batch-subtitle{text-align:center;color:#f4dcf5;margin:-3px 0 15px}.batch-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:min(58vh,560px);overflow:auto;padding:4px}.batch-result{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:5px;padding:12px 9px;border:2px solid #ffffff35;border-radius:13px;background:#ffffff12}.batch-art{position:relative}.batch-art img,.batch-art svg{width:64px;height:64px;object-fit:contain}.batch-count{position:absolute;right:-10px;top:-5px;border-radius:999px;padding:4px 7px;background:#facc15;color:#271335;font-size:12px;box-shadow:0 2px 6px #0008}.batch-result>strong{font-size:14px}.batch-result>span{font-size:11px;color:#efddf4}.batch-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.batch-footer>span{font-weight:900}@keyframes gem-burst{0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--gem-x)),calc(-50% + var(--gem-y) + 90vh)) rotate(720deg) scale(.7)}}
+       .pack-wave-overlay{position:fixed;inset:0;z-index:120;overflow:hidden;background:#160d20;display:grid;place-items:center;color:#fff;isolation:isolate}.wave-grid{position:absolute;inset:-1px;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:5px;padding:7px;background:#261433}.wave-tile{border-radius:clamp(4px,1.1vw,14px);background:hsl(276 35% calc(15% + var(--shade)*1.1%));border:1px solid #ffffff0b;box-shadow:inset 0 1px 3px #ffffff12;transition:background .18s,filter .18s,transform .2s;transition-delay:calc(var(--col)*24ms)}.wave-running .wave-tile{background:linear-gradient(145deg,var(--rarity-a),var(--rarity-b));filter:brightness(calc(.8 + var(--shade)*.035));transform:translateY(-3px) scale(1.015);transition-delay:calc(var(--col)*24ms)}      .wave-running.chroma-wave .wave-tile{background:linear-gradient(135deg,var(--rarity-a),var(--rarity-b),var(--rarity-a));background-size:220% 220%;animation:tile-flash .24s ease-in-out infinite alternate;transition-delay:calc(var(--col)*20ms)}.wave-running:before{content:'';position:absolute;z-index:1;inset:-50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,#ffffff55 0deg 2deg,transparent 2deg 13deg);animation:sun-spin 5s linear infinite;mask-image:radial-gradient(circle,transparent 0 8%,#000 48%,transparent 75%)}.pack-wave-overlay.chroma-wave{animation:screen-rumble .12s linear infinite}.wave-counter,.wave-skip,.wave-status,.wave-pack-button,.wave-card-slot,.wave-next,.gem-confetti{position:absolute;z-index:3}.wave-counter{bottom:18px;left:20px;padding:8px 13px;border-radius:10px;background:#160d20d9;font-size:17px;font-weight:1000;box-shadow:0 3px 12px #0008}.wave-skip{top:18px;right:20px;border:2px solid #fff9;border-radius:10px;padding:10px 17px;background:#261433e8;color:#fff;font-weight:900;cursor:pointer}.wave-status{top:20px;left:50%;transform:translateX(-50%);font-size:clamp(15px,2vw,21px);font-weight:1000;text-shadow:0 2px 5px #000}.wave-pack-button{left:50%;top:50%;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 14px 24px #0009)}.wave-pack-button .pack-preview-card{width:clamp(140px,19vw,220px);height:clamp(170px,25vw,270px);transform:rotate(0)}.wave-pack-button.ripping{animation:wave-pack-shake .12s ease-in-out 6}@keyframes wave-pack-shake{0%,100%{transform:translate(-50%,-50%) rotate(0) scale(1)}20%{transform:translate(calc(-50% - 7px),calc(-50% + 2px)) rotate(-6deg) scale(1.03)}40%{transform:translate(calc(-50% + 7px),calc(-50% - 2px)) rotate(6deg) scale(1.06)}60%{transform:translate(calc(-50% - 5px),calc(-50% + 1px)) rotate(-4deg) scale(1.03)}80%{transform:translate(calc(-50% + 4px),calc(-50% - 1px)) rotate(4deg) scale(1.02)}}.wave-pack-button.ripping .pack-crimp-top{animation:crimp-rip .65s cubic-bezier(.2,.75,.25,1) forwards}.wave-pack-button.ripping .pack-foil-face{animation:foil-open .7s .16s cubic-bezier(.2,.7,.25,1) forwards}.wave-card-slot{left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}.wave-reveal-card{position:relative;isolation:isolate;overflow:hidden;width:min(320px,88vw);aspect-ratio:.98;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;padding:14px 18px 13px;border:4px solid #fff;border-radius:13px;background:linear-gradient(145deg,var(--rarity-a),var(--rarity-b));box-shadow:0 0 35px var(--rarity-a),0 15px 50px #000a;animation:cinema-card-pop .38s cubic-bezier(.2,.8,.2,1) both}.wave-reveal-background{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover}.wave-reveal-card>b,.wave-reveal-card>span{position:relative;z-index:1;color:#fff;font-weight:1000;text-shadow:2px 2px #22172a,-2px -2px #22172a,0 4px 8px #000;letter-spacing:.02em}.wave-reveal-card>b{font-size:clamp(23px,4vw,36px);line-height:1.05}.wave-reveal-card>span{text-transform:uppercase;font-size:18px}.wave-reveal-art{position:relative;align-self:center;display:grid;place-items:center;width:100%;height:100%;min-height:0;margin:0;border:0;overflow:visible;background:transparent;box-shadow:none}.wave-reveal-art .wave-blook-art{position:relative;z-index:1;display:grid;place-items:center;width:min(58%,180px);aspect-ratio:1;border-radius:14px}       .wave-reveal-art .wave-blook-art{animation:blook-float 1.7s ease-in-out infinite}.wave-reveal-art .wave-blook-art img,.wave-reveal-art .wave-blook-art svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 8px #0008)}@keyframes blook-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}.wave-reveal-card small{position:relative;z-index:1;font-size:14px;font-weight:900;text-shadow:0 2px 4px #000}@media(max-width:600px){.wave-reveal-art .wave-blook-art{width:min(62%,160px)}}.wave-next{bottom:18px;left:50%;transform:translateX(-50%);border:0;border-radius:12px;padding:13px 24px;background:#fff;color:#261433;font-weight:1000;font-size:16px;box-shadow:0 4px 0 #aaa;cursor:pointer}.gem-confetti{inset:0;overflow:hidden;pointer-events:none}.gem-confetti i{position:absolute;left:50%;top:50%;font-style:normal;font-size:clamp(15px,2vw,27px);color:var(--gem-color);text-shadow:0 0 8px #fff;animation:gem-burst 1.35s cubic-bezier(.14,.65,.35,1) var(--gem-delay) both}.batch-results-modal{width:min(850px,100%);background:#32113c}.batch-title{text-align:center}.batch-subtitle{text-align:center;color:#f4dcf5;margin:-3px 0 15px}.batch-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:min(58vh,560px);overflow:auto;padding:4px}.batch-result{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:5px;padding:12px 9px;border:2px solid #ffffff35;border-radius:13px;background:#ffffff12}.batch-art{position:relative}.batch-art img,.batch-art svg{width:64px;height:64px;object-fit:contain}.batch-count{position:absolute;right:-10px;top:-5px;border-radius:999px;padding:4px 7px;background:#facc15;color:#271335;font-size:12px;box-shadow:0 2px 6px #0008}.batch-result>strong{font-size:14px}.batch-result>span{font-size:11px;color:#efddf4}.batch-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.batch-footer>span{font-weight:900}@keyframes gem-burst{0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--gem-x)),calc(-50% + var(--gem-y) + 90vh)) rotate(720deg) scale(.7)}}
                .fast-open-option{display:flex;align-items:center;gap:9px;padding:9px 11px;margin:2px 0 12px;border:1px solid #ffffff45;border-radius:10px;background:#ffffff12;cursor:pointer}.fast-open-option input{width:18px!important;height:18px;margin:0!important;accent-color:#84cc16}.fast-open-option span{display:grid;gap:1px}.fast-open-option b{font-size:13px}.fast-open-option small{font-size:10px;opacity:.8}.wave-tile{transition-duration:var(--wave-duration,.18s)}.wave-running .wave-tile{transition-delay:calc(var(--col)*var(--wave-step,18ms))}.wave-running.chroma-wave .wave-tile{transition-delay:calc(var(--col)*var(--wave-step,18ms))}.wave-pack-button.charging{animation:pack-charge var(--charge-duration,1.48s) cubic-bezier(.18,.7,.2,1) both}.wave-pack-button.charging .pack-preview-card{animation:pack-grow var(--charge-duration,1.48s) cubic-bezier(.18,.7,.2,1) both}.wave-pack-button.burst{animation:pack-explode .22s ease-out both}.wave-pack-button.burst .pack-preview-card{animation:pack-explode .22s ease-out both}.pack-wave-overlay.pack-burst:after{content:'';position:absolute;z-index:2;inset:0;background:radial-gradient(circle at center,#fff 0,#fff9 7%,#fff0 48%);animation:burst-flash .25s ease-out both;pointer-events:none}.wave-next{animation:next-pulse 1s ease-in-out infinite alternate}@keyframes pack-charge{0%{transform:translate(-50%,-50%) scale(1)}25%{transform:translate(calc(-50% - 7px),calc(-50% + 3px)) scale(1.08) rotate(-5deg)}48%{transform:translate(calc(-50% + 8px),calc(-50% - 5px)) scale(1.18) rotate(5deg)}68%{transform:translate(calc(-50% - 11px),calc(-50% + 3px)) scale(1.34) rotate(-7deg)}84%{transform:translate(calc(-50% + 13px),calc(-50% - 6px)) scale(1.52) rotate(8deg)}100%{transform:translate(-50%,-50%) scale(1.85)}}@keyframes pack-grow{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-5deg) scale(1.08)}50%{transform:rotate(6deg) scale(1.2)}75%{transform:rotate(-8deg) scale(1.4)}100%{transform:rotate(9deg) scale(1.7);filter:brightness(1.5)}}@keyframes pack-explode{to{transform:translate(-50%,-50%) scale(2.5);opacity:0;filter:brightness(3)}}@keyframes burst-flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}@keyframes next-pulse{to{box-shadow:0 4px 0 #aaa,0 0 20px #fff}}@media(max-width:600px){.wave-grid{gap:3px;padding:4px}.wave-skip{top:10px;right:10px;padding:8px 12px}.wave-status{top:14px;width:65%;text-align:center}.wave-counter{left:10px;bottom:12px}.batch-footer{align-items:stretch;flex-direction:column}.pack-qty-chips{grid-template-columns:repeat(3,1fr)}}
 
      .modal input,
@@ -1487,7 +1528,9 @@
       box-shadow: 0 4px 0 #290d32
     }
 
-    .studio-layout { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(260px,.8fr); gap: 14px; align-items: start; margin-bottom: 15px }
+         .studio-layout { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(260px,.8fr); gap: 14px; align-items: start; margin-bottom: 15px }
+     .studio-layout.studio-standalone { grid-template-columns: 1fr }
+
     .studio-panel { background: #fbfff3; color: var(--deep) }
     .studio-panel .section-head { background: #a7df3d; color: #214d24 }
     .studio-fields { display:grid; grid-template-columns:1fr 1fr; gap:10px }
@@ -1667,8 +1710,10 @@
       .studio-layout { grid-template-columns:1fr }
       .studio-row { grid-template-columns:minmax(110px,1fr) minmax(100px,1fr) 70px 38px 30px }
 
-      .market-layout {
-        grid-template-columns: 1fr
+      .market-special-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.market-intro{margin:0 0 14px;color:var(--deep)}.market-item-card{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:13px;border:3px solid var(--deep);border-radius:16px;background:linear-gradient(135deg,#fffce5,#c9f37a);box-shadow:0 4px 0 var(--deep)}.market-item-art{height:132px;border-radius:12px;background:linear-gradient(145deg,#87d6ed,#c1f0ff);display:grid;place-items:center}.market-item-info h3{margin:5px 0}.market-item-info p{font-size:10px;color:var(--deep)}.market-once-badge{display:inline-block;padding:4px 7px;border-radius:999px;background:#f9da60;border:2px solid var(--deep);font-size:8px}.market-empty{grid-column:1/-1;padding:28px;text-align:center;background:#f7ffdf;border:2px dashed #4f9c38;border-radius:14px}.hidden-blooks-panel{width:100%;margin-top:14px;align-self:start}.hidden-blooks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;padding:10px;background:linear-gradient(135deg,#8d4ba3,#69327d);border-radius:13px}.hidden-blook-card{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 3px;border:2px solid #e6b9f3;border-radius:10px;background:#c56dd0;color:#fff;text-align:center;text-shadow:0 1px 2px #54215c;cursor:pointer;transition:transform .15s,filter .15s}.hidden-blook-card:hover{transform:translateY(-2px);filter:brightness(1.08)}.hidden-blook-card:not(.found) .hidden-blook-art{filter:brightness(.45) grayscale(.8)}.hidden-blook-art{height:44px;display:grid;place-items:center}.hidden-blook-art svg,.hidden-blook-art img{width:42px;height:42px;object-fit:contain}.hidden-blook-card b{font-size:9px}.hidden-blook-card span{font-size:8px}.market-admin-panel{margin:14px 0}.market-admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}.market-admin-form label{display:grid;gap:5px;font-size:10px}.market-admin-form input,.market-admin-form select{width:100%;padding:9px;border:2px solid var(--deep);border-radius:9px;background:white;color:var(--ink)}.market-admin-list{display:grid;gap:7px;margin-top:14px}.market-admin-item{display:flex;align-items:center;gap:10px;padding:8px;border:2px solid #b5dc71;border-radius:12px;background:#f8ffe9}.market-admin-item>div{flex:1;display:grid;gap:4px}.market-admin-item small{font-size:9px;color:var(--deep)}
+
+            .market-layout {
+         grid-template-columns: 1fr
       }
 
       .stand {
@@ -1761,13 +1806,52 @@
       .locker-preview .locker-save { grid-column: 1 / -1; }
       .locker-catalog { min-height: 290px; }
     }
+
+    /* Hidden Blooks always use a real responsive grid, on desktop and mobile. */
+    .hidden-blooks-panel { width:100%; margin-top:14px; align-self:start; }
+    .hidden-blooks-grid {
+      display:grid !important;
+      grid-template-columns:repeat(auto-fill,minmax(105px,1fr)) !important;
+      gap:10px;
+      padding:12px;
+      background:linear-gradient(135deg,#315c3d,#254b32);
+      border:2px solid #557e58;
+      border-radius:12px;
+    }
+    .hidden-blook-card {
+      min-width:0;
+      min-height:112px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
+      padding:8px 5px;
+      border:2px solid #6e9c69;
+      border-radius:10px;
+      background:#3d7049;
+      color:#f5ffe9;
+      text-align:center;
+      overflow-wrap:anywhere;
+      cursor:pointer;
+      transition:transform .15s,background .15s;
+    }
+    .hidden-blook-card:hover { transform:translateY(-2px); background:#4a8054; }
+    .hidden-blook-art { width:100%; height:52px; display:grid; place-items:center; }
+    .hidden-blook-art svg,.hidden-blook-art img { width:48px; height:48px; object-fit:contain; }
+    .hidden-blook-card b { font-size:11px; line-height:1.2; }
+    .hidden-blook-card span { font-size:9px; line-height:1.2; }
+    @media(max-width:420px) {
+      .hidden-blooks-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:7px; padding:8px; }
+      .hidden-blook-card { min-height:100px; }
+    }
           .username-link{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0;text-align:left}
                                        .lime-plus-badge{display:inline-flex;vertical-align:middle;margin-left:5px;padding:2px 7px;align-items:center;justify-content:center;background:#ffd84d;border:1px solid #e7ad22;border-radius:5px;color:#684600;font:800 10px/1.2 system-ui,sans-serif;letter-spacing:.45px;white-space:nowrap;box-shadow:0 1px 2px #25491c40}
            .chat-role-badge{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 3px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--role-color) 24%,white);border:1px solid color-mix(in srgb,var(--role-color) 48%,white);color:var(--role-color);font:800 9px/1.3 system-ui,sans-serif;white-space:nowrap}.role-admin-list{display:grid;gap:8px;margin-top:12px}.role-admin-card{padding:10px;border:1px solid #ffffff50;border-radius:10px;background:#ffffff12}.role-admin-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.role-assigned-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.role-assigned-player{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:8px;background:#ffffff24;font-size:10px}.role-assigned-player button{font-size:15px;line-height:1;color:#b43d31}.chat-file-card{max-width:390px;margin:8px 0;padding:9px;border:1px solid #477a3545;border-radius:12px;background:#ffffffb8;color:#274a20;overflow:hidden}.chat-file-details{display:flex;align-items:center;gap:9px;min-width:0}.chat-file-details>span:first-child{font-size:22px}.chat-file-details>span:nth-child(2){display:grid;min-width:0;flex:1;overflow-wrap:anywhere}.chat-file-details small{font:10px system-ui,sans-serif;opacity:.72}.chat-file-card .btn{flex:none}.chat-compose input[type=file]{display:none}
 
     .event-banner{background:linear-gradient(110deg,#fff08b,#ffb52e);color:#713d00}
     .view-stats-btn{background:#ff9e32;color:#fff}.trade-btn{background:#32ad68;color:#fff}
-         .social-panel,.trade-layout,.trading-columns{display:grid;gap:12px}.social-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #ffffff35}.leader-row{display:grid;grid-template-columns:42px 1fr repeat(3,minmax(60px,90px));align-items:center;gap:8px;padding:9px;border-bottom:1px solid #ffffff35}.leader-row.current{background:#fff3a2;color:#345022;border-radius:8px}.leader-rank{font-family:'Titan One',sans-serif}.trade-layout{grid-template-columns:1fr 1.3fr 1fr}.trade-player{min-width:0}.trade-slots,.trade-inventory{display:grid;grid-template-columns:repeat(3,minmax(48px,1fr));gap:6px}.trade-slot{min-height:64px;display:grid;place-items:center;border:2px dashed #ffffff75;border-radius:9px;background:#ffffff16;cursor:pointer}.trade-slot img,.trade-slot svg{width:48px;height:48px;object-fit:contain}.trade-slot.selected{border-style:solid;background:#b6ef6940}.trade-inventory{max-height:260px;overflow:auto}.trade-bottom{display:grid;gap:9px;margin-top:12px}.trade-chat-box{height:130px;overflow:auto;padding:8px;background:#ffffff20;border-radius:8px}.trade-chat-line{padding:3px 0;font-size:11px}.profile-card-actions,.admin-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.admin-controls input,.admin-controls select{min-width:120px}
+         .social-panel,.trade-layout,.trading-columns{display:grid;gap:12px}.social-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #ffffff35}.leader-row{display:grid;grid-template-columns:42px 1fr repeat(3,minmax(60px,90px));align-items:center;gap:8px;padding:9px;border-bottom:1px solid #ffffff35}.leader-row.current{background:#fff3a2;color:#345022;border-radius:8px}.leader-rank{font-family:'Fredoka','Nunito Sans',sans-serif}.trade-layout{grid-template-columns:1fr 1.3fr 1fr}.trade-player{min-width:0}.trade-slots,.trade-inventory{display:grid;grid-template-columns:repeat(3,minmax(48px,1fr));gap:6px}.trade-slot{min-height:64px;display:grid;place-items:center;border:2px dashed #ffffff75;border-radius:9px;background:#ffffff16;cursor:pointer}.trade-slot img,.trade-slot svg{width:48px;height:48px;object-fit:contain}.trade-slot.selected{border-style:solid;background:#b6ef6940}.trade-inventory{max-height:260px;overflow:auto}.trade-bottom{display:grid;gap:9px;margin-top:12px}.trade-chat-box{height:130px;overflow:auto;padding:8px;background:#ffffff20;border-radius:8px}.trade-chat-line{padding:3px 0;font-size:11px}.profile-card-actions,.admin-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.admin-controls input,.admin-controls select{min-width:120px}
      .lime-avatar{width:38px;height:38px;flex:none;display:inline-grid;place-items:center;vertical-align:middle;border-radius:0;overflow:visible;background:transparent}.lime-avatar img,.lime-avatar video{width:100%;height:100%;object-fit:contain;background:transparent}.lime-avatar img.lime-art-image{object-fit:contain !important;background:transparent !important}.lime-avatar audio{width:120px;max-width:100px}.lime-avatar-file{font-size:18px}.message-head{display:flex;align-items:center;gap:7px}.customizer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.customizer-grid label{display:grid;gap:5px}.customizer-grid input[type=color]{width:100%;height:38px}.custom-file-preview{max-width:100%;max-height:120px;border-radius:10px}.custom-banner-file{font-size:9px;padding:3px 6px;background:#ffffffa8;border-radius:6px;display:inline-block;color:#29421c}.customizer-grid+.muted{margin-top:8px}
            @media(max-width:600px){.customizer-grid{grid-template-columns:1fr}}
              .news-layout{max-width:920px;margin:0 auto}.news-hero{padding:24px;background:linear-gradient(125deg,#253d20,#69b943);color:#fff;border-radius:18px;margin-bottom:16px;box-shadow:0 8px 24px #274a201c}.news-hero h2{font:32px 'Titan One',sans-serif;margin:4px 0}.news-hero p{max-width:600px;color:#ffffffd9}.news-hero .news-kicker{font:800 10px system-ui;letter-spacing:1.5px;color:#e5ffaf}.news-feed{display:grid;gap:14px}.news-card{overflow:hidden;padding:0}.news-card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px 8px}.news-card-title{font:22px 'Titan One',sans-serif;line-height:1.2}.news-card-body{padding:4px 17px 18px;white-space:pre-wrap;line-height:1.55}.news-meta{font:11px system-ui,sans-serif;opacity:.72;margin-top:5px}.news-type-pill{padding:5px 9px;border-radius:999px;background:#e7f5d3;color:#365c25;font:800 9px system-ui;white-space:nowrap}.news-link{display:inline-flex;margin:0 17px 17px;padding:9px 13px;border-radius:9px;background:#69b943;color:#fff;font:700 12px system-ui}.news-poll-options{display:grid;gap:8px;padding:0 17px 17px}.news-poll-option{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid #ffffff70;border-radius:10px;background:#ffffff24;text-align:left;overflow:hidden}.news-poll-option span{position:relative;z-index:1}.news-poll-option i{position:absolute;inset:0 auto 0 0;background:#a8e63a55}.news-poll-option:disabled{cursor:default}.news-poll-foot{padding:0 17px 14px;font:11px system-ui,sans-serif;opacity:.7}.news-composer{margin-bottom:16px}.news-composer-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.news-composer input,.news-composer textarea,.news-composer select{width:100%;padding:10px;border:1px solid #ffffff70;border-radius:9px;background:#ffffffdd;color:#243b20}.news-composer textarea{min-height:95px;grid-column:1/-1}.news-composer .news-wide{grid-column:1/-1}.news-empty{text-align:center;padding:35px 16px}.news-empty strong{display:block;font:20px 'Titan One',sans-serif;margin-bottom:7px}.news-rail{position:sticky;top:64px;align-self:flex-start;flex:0 0 350px;width:350px;height:calc(100vh - 64px);background:#252525;border-left:1px solid #ffffff20;color:#fff;display:flex;flex-direction:column;z-index:25}.news-rail-head{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#292929;border-bottom:4px solid #171717;font:21px 'Titan One',sans-serif}.news-rail-title{display:flex;align-items:center;gap:10px}.news-rail-title svg{width:23px;height:23px}.news-rail-close{font-size:25px;line-height:1;color:#fff;padding:5px 8px}.news-rail-list{overflow:auto;padding:12px 13px 22px;display:grid;align-content:start;gap:14px;scrollbar-width:thin;scrollbar-color:#686868 transparent}.news-rail .news-card{background:#1d1d1d;border:0;border-radius:7px;box-shadow:0 5px 0 #111;padding-bottom:2px;color:#fff}.news-rail .news-card-header{align-items:flex-start;padding:13px 14px 8px}.news-rail .news-card-title{font:700 19px system-ui,sans-serif}.news-rail .news-card-header>div:last-child{justify-content:flex-end}.news-rail .news-meta{color:#bdbdbd;font-size:10px}.news-rail .news-type-pill{font-size:8px}.news-rail .news-card-body{padding:4px 14px 14px;font:14px/1.38 system-ui,sans-serif;overflow-wrap:anywhere}.news-rail .news-card>div[style*='margin:0 17px']{margin:0 12px 13px!important;background:#303030!important;color:#fff!important;border-color:#ffffff20!important}.news-rail .news-link{margin:0 14px 14px;background:#69b943}.news-rail .news-poll-options{padding:0 13px 13px}.news-rail .news-poll-option{font-size:12px}.news-rail .news-poll-foot{padding:0 14px 12px}.news-rail-empty{padding:24px 16px;text-align:center;color:#ccc;background:#1d1d1d;border-radius:8px;font:13px/1.5 system-ui}.news-rail-toggle{position:fixed;right:0;top:45%;z-index:26;padding:12px 8px;border-radius:10px 0 0 10px;background:#292929;color:#fff;border:1px solid #555;box-shadow:0 3px 12px #0005;font:700 12px system-ui;writing-mode:vertical-rl}.news-rail-hidden{display:none}@media(max-width:600px){.news-card-title{font-size:19px}.news-hero{padding:19px}.news-hero h2{font-size:27px}.news-composer-grid{grid-template-columns:1fr}.news-composer textarea,.news-composer .news-wide{grid-column:auto}}@media(max-width:850px){.news-rail{position:fixed;right:0;top:57px;width:min(370px,calc(100vw - 65px));height:calc(100vh - 57px);flex-basis:auto;box-shadow:-12px 0 35px #0007}.news-rail-head{height:54px}.news-rail-toggle{top:40%}}@media(max-width:390px){.news-rail .news-card-header{display:block}.news-rail .news-card-header>div:last-child{justify-content:flex-start;margin-top:7px}}
@@ -1903,8 +1987,9 @@
                         chatRoles = {roles:[], assignments:{}, updatedAt:0},
                    globalNews = [], newsPollVotes = {}, newsVoteSubscriptions = new Set(), newsDeletedIds = new Set(),
          rolePlayerProfiles = [],
-        moderatedDeletedIds = new Set(),
-        chatBans = {};
+                 moderatedDeletedIds = new Set(),
+         chatPollVotes = {}, chatPollVoteSubscriptions = new Set(),
+         chatBans = {};
      const $ = s => document.querySelector(s);
                    const SUPABASE_URL = ['https://', 'nlzzocouzyapnqyvyblu', '.supabase.co'].join('');
             const SUPABASE_ANON_KEY = 'sb_publishable_J0tWDwkYus4QIRWLNX01Mw_Hq9M82Gb';
@@ -1967,16 +2052,33 @@
        return data?.limeNames?.[lime?.id] || lime?.name || 'Lime'
      }
 
-     function readCatalog(key) {
-       try {
-         const value = JSON.parse(localStorage.getItem(key) || 'null');
-         return Array.isArray(value) ? value : null
-       } catch (e) {
-         return null
-       }
-     }
+           function readCatalog(key) {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || 'null');
+          return Array.isArray(value) ? value : null
+        } catch (e) {
+          return null
+        }
+      }
 
-     function acceptRemoteCatalog(kind, value) {
+      // Catalogs can contain lots of custom artwork. Keep only a modest local cache;
+      // Supabase remains the source of truth when a catalog is too large for browser storage.
+      function cacheCatalog(kind, items) {
+        const key = `limelet_global_${kind}`;
+        try {
+          const serialized = JSON.stringify(items);
+          if (serialized.length > 350000) {
+            localStorage.removeItem(key);
+            return;
+          }
+          localStorage.setItem(key, serialized);
+        } catch (error) {
+          try { localStorage.removeItem(key); } catch {}
+          console.warn('Catalog cache skipped because browser storage is full:', error?.message || error);
+        }
+      }
+
+      function acceptRemoteCatalog(kind, value) {
        if (!value || !Array.isArray(value.items)) return false;
        const storageKey = `limelet_global_${kind}`;
        const versionKey = `${storageKey}_updated`;
@@ -2001,12 +2103,17 @@
          let color = previewColor || data?.limeColors?.[lime?.id] || lime?.color || '#d8ff43';
          let label = limeLabel(lime);
          if (lime?.id === 'limelet_plus_blook') return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${esc(label)}"><rect width="100" height="100" rx="22" fill="#b7f477"/><path d="M0 72h100v6c0 12-10 22-22 22H22C10 100 0 90 0 78Z" fill="#a6e364"/><ellipse cx="72" cy="5" rx="22" ry="3" fill="#e1ffad" opacity=".65"/><path d="M4 47C5 22 24 6 49 6h25c-5 11-16 20-27 26C34 41 19 49 4 47Z" fill="#d5ff9c" opacity=".45"/><path d="M30 20c0-5 6-8 12-8h7v59h17c6 0 8 3 8 8s-2 9-8 9H38c-5 0-8-3-8-8Z" fill="#fff"/><path d="M76 35c0-5 4-8 9-8s8 3 8 8v9h8c5 0 8 4 8 9s-3 8-8 8h-8v9c0 5-3 8-8 8s-9-3-9-8v-9h-8c-5 0-8-3-8-8s3-9 8-9h8Z" fill="#ffd46c" stroke="#e8b64d" stroke-width="2"/><path d="M75 37c2-4 5-5 9-5h12c4 0 7 2 8 5-5 2-11 2-16 2-5 0-9 2-13 4Z" fill="#fff0b9" opacity=".7"/></svg>`;
-                         const asset = lime?.asset || lime?.image || lime?.artwork || '';
-         const isImage = /^image\//i.test(lime?.assetType || '') || /^data:image\//i.test(asset) || /^https?:\/\//i.test(asset) || /^blob:/i.test(asset);
-         if (asset && isImage) return `<img class="lime-art-image" src="${esc(asset)}" width="${size}" height="${size}" alt="${esc(label)}" title="${esc(label)}" loading="lazy" onerror="this.hidden=true">`; 
-        if(lime?.asset&&lime.assetType?.startsWith('video/'))return `<video src="${esc(lime.asset)}" width="${size}" height="${size}" muted autoplay loop playsinline title="${esc(label)}"></video>`;
-        if(lime?.asset&&lime.assetType?.startsWith('audio/'))return `<span class="lime-avatar-file" title="${esc(lime.assetName||label)}">🎵</span>`;
-        if(lime?.asset)return `<a class="lime-avatar-file" href="${esc(lime.asset)}" download="${esc(lime.assetName||label)}" title="Download ${esc(lime.assetName||label)}">📎</a>`;
+                                   const asset = lime?.asset || lime?.image || lime?.artwork || '';
+          const assetUrl = String(asset || '').split(/[?#]/, 1)[0].toLowerCase();
+          const declaredType = String(lime?.assetType || '').toLowerCase();
+          const dataType = /^data:([^;,]+)/i.exec(String(asset || ''))?.[1]?.toLowerCase() || '';
+          const videoAsset = /^video\//i.test(dataType || declaredType) || /\.(mp4|webm|mov|m4v|ogv)$/i.test(assetUrl);
+          const audioAsset = /^audio\//i.test(dataType || declaredType) || /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(assetUrl);
+          const imageAsset = /^image\//i.test(dataType || declaredType) || /\.(apng|avif|gif|jpe?g|png|svg|webp)$/i.test(assetUrl) || /^https?:\/\//i.test(asset) || /^blob:/i.test(asset);
+          if (asset && videoAsset) return `<video class="lime-art-image lime-art-video" src="${esc(asset)}" width="${size}" height="${size}" muted autoplay loop playsinline title="${esc(label)}"></video>`;
+          if (asset && imageAsset) return `<img class="lime-art-image" src="${esc(asset)}" width="${size}" height="${size}" alt="${esc(label)}" title="${esc(label)}" loading="lazy" onerror="this.hidden=true">`;
+          if (asset && audioAsset) return `<span class="lime-avatar-file" title="${esc(lime?.assetName||label)}">🎵</span>`;
+          if (asset) return `<a class="lime-avatar-file" href="${esc(asset)}" download="${esc(lime?.assetName||label)}" title="Download ${esc(lime?.assetName||label)}">📎</a>`;
         let gradientId = `tile-${String(lime?.id || 'lime').replace(/[^a-zA-Z0-9_-]/g,'')}-${color.replace('#','')}`;
        return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${esc(label)}"><defs><linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".44" stop-color="${esc(color)}"/><stop offset="1" stop-color="${esc(color)}"/></linearGradient></defs><rect x="5" y="10" width="90" height="87" rx="24" fill="#32113c"/><rect x="7" y="5" width="86" height="85" rx="22" fill="url(#${gradientId})" stroke="#4a1c56" stroke-width="5"/><path d="M10 56v13c0 10 8 18 18 18h44c10 0 18-8 18-18V56c-1 14-11 23-25 23H35C21 79 12 70 10 56Z" fill="#32113c" opacity=".15"/><path d="M20 15h40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".28"/></svg>`
      }
@@ -2015,33 +2122,54 @@
                return [...(globalLimes || allLimes), ...(profileView?.customLimes || []), ...(data.customLimes || []), ...allLimes].find(x => String(x.id) === String(id)) || allLimes[0]
      };
 
-           function isLimeletPlusLime(lime, id = '') {
-        const name = String(lime?.name || '').trim().toLowerCase();
-        return String(id || lime?.id || '').toLowerCase() === 'limelet_plus_blook' || name === 'limelet plus' || name === 'limelet plus blook';
-      }
+                       function isLimeletPlusLime(lime, id = '') {
+         const name = String(lime?.name || '').trim().toLowerCase();
+         return String(id || lime?.id || '').toLowerCase() === 'limelet_plus_blook' || name === 'limelet plus' || name === 'limelet plus blook';
+       }
 
-      async function removeLimeletPlusLimes() {
-        if (!data || !account || !sb) return;
-        const knownLimes = [...(data.customLimes || []), ...(globalLimes || []), ...allLimes];
-        const removeIds = [...new Set([
-          ...Object.keys(data.inventory || {}).filter(id => isLimeletPlusLime(knownLimes.find(lime => String(lime.id) === String(id)), id)),
-          ...(data.customLimes || []).filter(lime => isLimeletPlusLime(lime)).map(lime => String(lime.id))
-        ])];
-        const customLimes = (data.customLimes || []).filter(lime => !isLimeletPlusLime(lime));
-        const customChanged = customLimes.length !== (data.customLimes || []).length;
-        if (removeIds.length) {
-          const { error } = await sb.from('user_limes').delete().eq('user_id', account.id).in('lime_id', removeIds);
-          if (error) throw error;
-          removeIds.forEach(id => { delete data.inventory[id]; });
-          if (removeIds.includes(String(data.equipped))) data.equipped = Object.keys(data.inventory).find(id => Number(data.inventory[id]) > 0) || 'lime_0';
-          if (removeIds.includes(String(selectedLime))) selectedLime = Object.keys(data.inventory).find(id => Number(data.inventory[id]) > 0) || 'lime_0';
-        }
-        if (customChanged) {
-          data.customLimes = customLimes;
-          const { error } = await sb.auth.updateUser({ data: { limelet_custom_limes: customLimes } });
-          if (error) throw error;
-        }
-      }
+       function isDayOneLime(lime) {
+         return String(lime?.name || '').trim().toLowerCase() === 'day one lime';
+       }
+
+       async function removeLimeletPlusLimes() {
+         if (!data || !account || !sb) return;
+         const knownLimes = [...(data.customLimes || []), ...(globalLimes || []), ...allLimes];
+         const dayOneIds = [...new Set(knownLimes.filter(isDayOneLime).map(lime => String(lime.id)))];
+         const dayOneIdSet = new Set(dayOneIds);
+         const removeIds = [...new Set([
+           ...dayOneIds,
+           ...Object.keys(data.inventory || {}).filter(id => isLimeletPlusLime(knownLimes.find(lime => String(lime.id) === String(id)), id) || dayOneIdSet.has(String(id))),
+           ...(data.customLimes || []).filter(lime => isLimeletPlusLime(lime) || isDayOneLime(lime)).map(lime => String(lime.id))
+         ])];
+         const customLimes = (data.customLimes || []).filter(lime => !isLimeletPlusLime(lime) && !isDayOneLime(lime));
+         const customChanged = customLimes.length !== (data.customLimes || []).length;
+         if (removeIds.length) {
+           let deleteError = null;
+           if (playerProfile?.is_admin && dayOneIds.length) {
+             const result = await sb.from('user_limes').delete().in('lime_id', dayOneIds);
+             deleteError = result.error;
+           }
+           if (deleteError || !playerProfile?.is_admin || !dayOneIds.length) {
+             const ownIds = removeIds.filter(id => !dayOneIdSet.has(String(id)) || deleteError || !playerProfile?.is_admin);
+             if (ownIds.length) {
+               const { error } = await sb.from('user_limes').delete().eq('user_id', account.id).in('lime_id', ownIds);
+               if (error) throw error;
+             }
+           }
+           removeIds.forEach(id => { delete data.inventory[id]; });
+           if (removeIds.includes(String(data.equipped))) data.equipped = Object.keys(data.inventory).find(id => Number(data.inventory[id]) > 0) || 'lime_0';
+           if (removeIds.includes(String(selectedLime))) selectedLime = Object.keys(data.inventory).find(id => Number(data.inventory[id]) > 0) || 'lime_0';
+           if (playerProfile?.is_admin && dayOneIds.length && !deleteError) {
+             const { error } = await sb.from('profiles').update({ equipped_lime: 'lime_0' }).in('equipped_lime', dayOneIds);
+             if (error) console.warn('Could not reset equipped Day One Lime for every player:', error.message);
+           }
+         }
+         if (customChanged) {
+           data.customLimes = customLimes;
+           const { error } = await sb.auth.updateUser({ data: { limelet_custom_limes: customLimes } });
+           if (error) throw error;
+         }
+       }
 
                function packs() {
         return Array.isArray(globalPacks) ? globalPacks : []
@@ -2064,19 +2192,21 @@
         publishPlayerLook();
       }
 
-                                                      function publicLook() {
-           const lime=limeById(data?.equipped||'lime_0');
-           const isPlus=!!playerProfile?.is_lime_plus, custom=data?.customizations||{};
-                       return {id:account?.id,name:account?.username,equipped:data?.equipped||'lime_0',equipped_lime:data?.equipped||'lime_0',banner:data?.banner||'Sunshine Starter',custom_banner:custom.bannerAsset||'',name_color:isPlus?(custom.fontColorA||'#274a20'):'#274a20',chat_color:isPlus?(custom.chatColorA||'#274a20'):'#274a20',unlocked_banners:data?.bannersOwned||[],is_lime_plus:isPlus,avatar:lime?{id:lime.id,name:limeLabel(lime),color:data?.limeColors?.[lime.id]||lime.color,asset:lime.asset||'',assetType:lime.assetType||'',assetName:lime.assetName||''}:null,customizations:isPlus?custom:{},statsTheme:isPlus?currentStatsTheme():null,inventory:{...(data?.inventory||{})},customLimes:(data?.customLimes||[]).map(l=>({...l}))};
-         }
-       function profileLook(profile={}){const id=profile.id,equipped=profile.equipped_lime||profile.equipped||'lime_0',lime=limeById(equipped);return {...profile,id,name:profile.username||profile.name,equipped,equipped_lime:equipped,banner:profile.banner||'Sunshine Starter',avatar:profile.avatar||(lime?{id:lime.id,name:limeLabel(lime),color:lime.color,asset:lime.asset||'',assetType:lime.assetType||'',assetName:lime.assetName||''}:null),name_color:profile.name_color||'#274a20',chat_color:profile.chat_color||'#274a20',custom_banner:profile.custom_banner||'',customizations:profile.customizations||{}};}
+                                                                      function publicLook() {
+            const lime=limeById(data?.equipped||'lime_0');
+            const isPlus=!!playerProfile?.is_lime_plus, custom=data?.customizations||{};
+            const sharedCustomizations={bannerColorA:custom.bannerColorA||'#ffbe40',bannerColorB:custom.bannerColorB||'#ff813c',bannerAsset:custom.bannerAsset||'',bannerAssetType:custom.bannerAssetType||'',bannerAssetName:custom.bannerAssetName||'',...(isPlus?custom:{})};
+                        return {id:account?.id,name:account?.username,equipped:data?.equipped||'lime_0',equipped_lime:data?.equipped||'lime_0',banner:data?.banner||'Sunshine Starter',custom_banner:custom.bannerAsset||'',name_color:isPlus?(custom.fontColorA||'#274a20'):'#274a20',chat_color:isPlus?(custom.chatColorA||'#274a20'):'#274a20',unlocked_banners:data?.bannersOwned||[],is_lime_plus:isPlus,avatar:lime?{id:lime.id,name:limeLabel(lime),color:data?.limeColors?.[lime.id]||lime.color,asset:lime.asset||'',assetType:lime.assetType||'',assetName:lime.assetName||''}:null,customizations:sharedCustomizations,statsTheme:isPlus?currentStatsTheme():null,inventory:{...(data?.inventory||{})},customLimes:(data?.customLimes||[]).map(l=>({...l}))};
+          }
+        function profileLook(profile={}){const id=profile.id,equipped=profile.equipped_lime||profile.equipped||'lime_0',lime=limeById(equipped),cached=id?globalOnline[id]||{}:{},customizations=profile.customizations||cached.customizations||{};return {...profile,id,name:profile.username||profile.name||cached.name,equipped,equipped_lime:equipped,banner:profile.banner||cached.banner||'Sunshine Starter',avatar:profile.avatar||cached.avatar||(lime?{id:lime.id,name:limeLabel(lime),color:lime.color,asset:lime.asset||'',assetType:lime.assetType||'',assetName:lime.assetName||''}:null),name_color:profile.name_color||cached.name_color||'#274a20',chat_color:profile.chat_color||cached.chat_color||'#274a20',custom_banner:profile.custom_banner||cached.custom_banner||customizations.bannerAsset||'',customizations};} 
                function bannerBackground(profile={}){const banner=profile.banner||'Sunshine Starter',custom=profile.customizations||{};if(banner==='Custom Banner'&&profile.custom_banner)return `background-image:url('${esc(profile.custom_banner)}');background-size:cover;background-position:center`;const colors=banner==='Mint Meadow'?'#a8f2ad,#61cdbc':banner==='Star Sailor'?'#7f7fe5,#e477d8':banner==='Custom Banner'?`${custom.bannerColorA||'#ffbe40'},${custom.bannerColorB||'#ff813c'}`:'#ffbe40,#ff813c';return `background:linear-gradient(120deg,${colors});background-size:cover;background-position:center`;}
 
        async function loadProfileLooks(ids){const wanted=[...new Set((ids||[]).filter(Boolean).map(String))];if(!sb||!wanted.length)return;const {data:rows,error}=await sb.from('profiles').select('*').in('id',wanted);if(error){console.warn('Could not load player cosmetics:',error.message);return;}for(const row of rows||[])globalOnline[row.id]={...globalOnline[row.id],...profileLook(row)};}
        function bannerAttachment(c={}){const asset=c.bannerAsset;if(!asset)return '';if(c.bannerAssetType?.startsWith('video/'))return `<video class="custom-file-preview" src="${esc(asset)}" muted autoplay loop playsinline></video>`;if(c.bannerAssetType?.startsWith('audio/'))return `<audio controls src="${esc(asset)}"></audio>`;if(!c.bannerAssetType?.startsWith('image/'))return `<a class="custom-banner-file" href="${esc(asset)}" download="${esc(c.bannerAssetName||'custom-banner-file')}">📎 ${esc(c.bannerAssetName||'Download banner file')}</a>`;return '';}
       function playerFontName(c){return c?.fontData?`LimeletFont_${String(c.fontName||'custom').replace(/[^a-z0-9]/gi,'')}`:(c?.fontFamily||'Titan One');}
       function applySharedFonts(){const id='limeletSharedFonts';let style=document.getElementById(id);if(!style){style=document.createElement('style');style.id=id;document.head.appendChild(style);}style.textContent=Object.values(globalOnline).map(p=>{const c=p.customizations;if(!c?.fontData)return '';return `@font-face{font-family:${playerFontName(c)};src:url(${JSON.stringify(c.fontData)})}`;}).join('');}
-     function publishPlayerLook(){if(!account||!globalNode||!live)return;try{globalNode.get('players').get(account.id).put({...publicLook(),last:Date.now()});globalNode.get('cosmetics').get(account.id).put({...publicLook(),last:Date.now()});}catch(e){live=false;}}
+           function safeGunValue(value){if(value===undefined||typeof value==='function'||typeof value==='symbol')return undefined;if(Array.isArray(value))return value.map(safeGunValue).filter(item=>item!==undefined);if(value&&typeof value==='object'){const clean={};for(const [key,item] of Object.entries(value)){const safe=safeGunValue(item);if(safe!==undefined)clean[key]=safe;}return clean;}return value;}
+      function publishPlayerLook(){if(!account||!globalNode||!live)return;try{const look=safeGunValue({...publicLook(),last:Date.now()});globalNode.get('players').get(account.id).put(look);globalNode.get('cosmetics').get(account.id).put(look);}catch(e){live=false;}}
      function customAvatar(look,size=38){const lime=look?.avatar||limeById(look?.equipped||look?.equipped_lime||'lime_0');return `<span class="lime-avatar" style="width:${size}px;height:${size}px">${lime?limeSvg(lime,size,look?.lime_color||''):limeSvg(limeById('lime_0'),size)}</span>`;}
                                                                                                function applyCustomFont(){let style=document.getElementById('limeletCustomFontStyle');if(!style){style=document.createElement('style');style.id='limeletCustomFontStyle';document.head.appendChild(style);}const c=playerProfile?.is_lime_plus?(data?.customizations||{}):{},name=playerFontName(c);style.textContent=`body{font-family:${JSON.stringify(name)},system-ui,sans-serif}`;applySharedFonts();if(c.fontData&&document.fonts&&window.FontFace){const key=`${name}:${c.fontData}`;if(window.limeletLoadedFontKey===key)return;window.limeletLoadedFontKey=key;fetch(c.fontData).then(response=>{if(!response.ok)throw new Error('Font file could not be read');return response.arrayBuffer()}).then(bytes=>new FontFace(name,bytes).load()).then(face=>{document.fonts.add(face);if(page==='chat')renderChatMessages();}).catch(error=>{window.limeletLoadedFontKey='';console.warn('Could not load custom font:',error);});}}
 
@@ -2194,7 +2324,7 @@
           livePresenceIds=new Set();
           if(channel&&sb)sb.removeChannel(channel).catch(error=>console.warn('Could not close live player status:',error?.message||error));
         }
-                async function loadChatRoster(){if(!sb)return;try{let rows=[],from=0,batchSize=1000;while(true){const {data,error}=await sb.from('profiles').select('id,username,equipped_lime,name_color,chat_color,banner,custom_banner,unlocked_banners,is_lime_plus').order('username',{ascending:true}).range(from,from+batchSize-1);if(error)throw error;const batch=data||[];rows=rows.concat(batch);if(batch.length<batchSize)break;from+=batchSize;}chatRoster=rows.map(row=>{const cached=globalOnline[row.id]||{},look=profileLook(row);const current={...cached,...look,id:row.id,name:row.username||cached.name||'Player',last:cached.last};globalOnline[row.id]=current;return current;});if(page==='chat')renderOnline();}catch(error){console.warn('Could not load Chat player list:',error?.message||error);}}
+                                 async function loadChatRoster(){if(!sb)return;try{let rows=[],from=0,batchSize=1000;while(true){const {data,error}=await sb.from('profiles').select('id,username,equipped_lime,name_color,chat_color,banner,custom_banner,unlocked_banners,is_lime_plus').order('username',{ascending:true}).range(from,from+batchSize-1);if(error)throw error;const batch=data||[];rows=rows.concat(batch);if(batch.length<batchSize)break;from+=batchSize;}chatRoster=rows.map(row=>{const cached=globalOnline[row.id]||{},look=profileLook(row);const current={...cached,...look,id:row.id,name:row.username||cached.name||'Player',avatar:cached.avatar||look.avatar,customizations:{...(look.customizations||{}),...(cached.customizations||{})},custom_banner:look.custom_banner||cached.custom_banner||'',last:cached.last};globalOnline[row.id]=current;return current;});if(page==='chat')renderOnline();}catch(error){console.warn('Could not load Chat player list:',error?.message||error);}}
 
       function subscribeGlobalEvents() {
        if (!sb || globalEventsChannel) return;
@@ -2222,16 +2352,20 @@
            const contents=savedItems.filter(item=>!item||item.__limelet_catalog_meta!==1);
            return {...row,id:String(row.id),name:row.name,price:Number(row.cost ?? row.price)||25,cover:row.image||'',contents,background:contents.find?.(item=>item.packBackground)?.packBackground||'',color:meta.color||row.color||'#a8e63a',coverFullArt:meta.coverFullArt===true,coverColorEnabled:meta.coverColorEnabled!==false,coverWording:meta.coverWording!==false,is_active:row.is_active!==false};
          });
-        globalLimes = limeData.map(row => {
-           const pack = rows.find(p => String(p.id)===String(row.pack_id) || p.name===row.pack_id);
-           const details = pack?.limes?.find?.(item=>String(item.limeId||item.id)===String(row.id)) || {};
-           const artwork = row.image || row.asset || row.artwork || details.artwork || details.asset || details.image || '';
-                       const assetType=row.assetType||details.assetType||details.type||(artwork&&(/^data:image\//i.test(artwork)||/^https?:\/\//i.test(artwork))?'image/*':'');
-            return {...row,id:String(row.id),name:row.name,pack:pack?.name||row.pack_id,pack_id:row.pack_id,rarity:row.rarity,chance:Number(row.chance)||100,asset:artwork,assetType,bg:details.background||row.background||''};
-         });
-        localStorage.setItem('limelet_global_packs',JSON.stringify(globalPacks));
-        localStorage.setItem('limelet_global_limes',JSON.stringify(globalLimes));
-        return {packs:globalPacks,limes:globalLimes};
+                 globalLimes = limeData.map(row => {
+            const rawPackId=String(row.pack_id||'');
+            const marketItem=rawPackId==='limelet_market';
+            const hiddenItem=rawPackId==='limelet_hidden';
+            const pack = rows.find(p => String(p.id)===rawPackId || p.name===rawPackId);
+            const details = pack?.limes?.find?.(item=>String(item.limeId||item.id)===String(row.id)) || {};
+            const artwork = row.image || row.asset || row.artwork || details.artwork || details.asset || details.image || '';
+            const assetType=row.assetType||details.assetType||details.type||(artwork&&(/^data:image\//i.test(artwork)||/^https?:\/\//i.test(artwork))?'image/*':'');
+                         const isHidden=hiddenItem||(!marketItem&&!pack);
+             return {...row,id:String(row.id),name:row.name,pack:marketItem?'Limelet Market':(isHidden?'Hidden Blooks':pack?.name||'Hidden Blooks'),pack_id:rawPackId,rarity:row.rarity,chance:Number(row.chance)||100,marketItem,marketPrice:marketItem?Math.max(1,Number(row.chance)||100):0,isHidden,asset:artwork,assetType,bg:details.background||row.background||details.packBackground||pack?.background||''};
+          });
+                 cacheCatalog('packs',globalPacks);
+         cacheCatalog('limes',globalLimes);
+         return {packs:globalPacks,limes:globalLimes};
       }
 
       let catalogChannel = null;
@@ -2335,9 +2469,9 @@
           if(page==='chat')updateChatBanUI();
         });
  
-       globalNode.get('chat').map().on(v => {
-        if (v && v.id && !chatMessages.some(m => m.id === v.id)) {
-          chatMessages.push(v);
+              globalNode.get('chat').map().on(v => {
+         if (v && v.id && !chatMessages.some(m => m.id === v.id)) {
+           chatMessages.push(v);
           chatMessages = chatMessages.slice(-100);
           if (page === 'chat') renderChatMessages()
         }
@@ -2723,10 +2857,13 @@
       });
              const selectedForRemoval = removalSelection.size;
        const collectionActions = `<button class="btn small alt" onclick="showFree=!showFree;render()">${showFree?'Hide':'Show'} starter Limes</button> <button class="btn small" onclick="groupPacks=!groupPacks;render()">${groupPacks?'Group by pack':'Group by rarity'}</button> <button class="btn small ${removalMode?'red':'alt'}" onclick="removalMode=!removalMode;removalSelection.clear();render()">${removalMode?'Cancel selection':'Select to remove'}</button>${removalMode?` <button class="btn small red" onclick="removeSelectedLimes()" ${selectedForRemoval?'':'disabled'}>Remove selected (${selectedForRemoval})</button>`:''}`;
-       el.innerHTML = `${title('My Limes','Every Lime has a little personality.',collectionActions)}<div class="collection-layout"><section class="panel">${panelHead('YOUR COLLECTION',`<span>${list.filter(l => Number(data.inventory[l.id]) > 0).length} unlocked</span>`)}${removalMode?'<p class="muted" style="margin:0 0 10px">Choose one or more owned Limes, then remove them from your collection.</p>':''}<div class="collection-list">${Object.entries(groups).map(([g,items])=>`<div class="pack-group"><div class="group-title"><span>${esc(g)}</span><span>${items.filter(i=>data.inventory[i.id]>0).length}/${items.length}</span></div><div class="collection-items">${items.map(l=>{let qty=data.inventory[l.id]||0;return `<div class="collection-card ${qty?'':'locked'} ${removalSelection.has(String(l.id))?'selected':''}" onclick="${removalMode?`toggleLimeRemoval('${esc(l.id)}')`:`selectLime('${esc(l.id)}')`}" ${removalMode&&!qty?'aria-disabled="true"':''}>${removalMode&&qty?`<span class="qty">${removalSelection.has(String(l.id))?'✓':'+'}</span>`:''}${qty?`<span class="qty" style="${removalMode?'left:4px;right:auto;':''}">x${qty}</span>`:''}${limeSvg(l,49)}<b>${qty?esc(limeLabel(l)):'Undiscovered'}</b><small class="rarity-${l.rarity.toLowerCase()}" style="font-size:8px">${esc(l.rarity)}</small></div>`}).join('')}</div></div>`).join('')}</div></section><aside class="panel inspector">${panelHead('LIME INSPECTOR')}<div class="inspector-art" style="${selected.bg?`background-image:url('${esc(selected.bg)}');background-size:cover;background-position:center`:''}">${limeSvg(selected,130)}</div><h2 style="margin:4px 0">${esc(limeLabel(selected))}</h2><div class="rarity-${selected.rarity.toLowerCase()}">${esc(selected.rarity)}</div><div class="gem-row"><div class="gem">LIME SCORE<strong>${selected.value*10}</strong></div><div class="gem">OWNED<strong>${data.inventory[selected.id]||0}</strong></div><div class="gem">SELL VALUE<strong>${selected.value}</strong></div></div><div class="gem-row">${['Common','Rare','Epic'].map(r=>`<div class="gem">${r}<strong>${ownedIds.map(id=>data.inventory[id]&&limeById(id).rarity===r?data.inventory[id]:0).reduce((a,b)=>a+b,0)}</strong></div>`).join('')}</div><button class="btn alt full" style="margin-bottom:8px" onclick="openLimeLocker('${esc(selected.id)}')">Customize Lime</button><button class="btn green full" onclick="equipLime('${esc(selected.id)}')" ${!data.inventory[selected.id]?'disabled':''}>Equip Lime</button><button class="btn red full" style="margin-top:8px" onclick="removeOwnedLimes(['${esc(selected.id)}'])" ${!data.inventory[selected.id]?'disabled':''}>Remove Lime</button><button class="btn red full" style="margin-top:8px" onclick="sellDuplicates('${esc(selected.id)}')" ${Number(data.inventory[selected.id])<2?'disabled':''}>Sell duplicates</button><p class="muted" style="font-size:9px">Remove deletes every copy. Selling keeps one copy.</p></aside></div>`
-    }
+       const hiddenLimes=limelist().filter(lime=>lime.isHidden);
+               const hiddenMarkup=hiddenLimes.length?`<section class="panel hidden-blooks-panel">${panelHead('HIDDEN BLOOKS',`<span>${hiddenLimes.filter(lime=>Number(data.inventory[lime.id])>0).length} discovered · ${hiddenLimes.length} total</span>`)}<p class="muted">Secret Blooks that are not part of any pack live here.</p><div class="hidden-blooks-grid">${hiddenLimes.map(lime=>{const qty=Number(data.inventory[lime.id])||0;return `<article class="hidden-blook-card ${qty?'found':''}" onclick="selectLime('${esc(lime.id)}')" title="Inspect ${qty?esc(limeLabel(lime)):'hidden Blook'}"><div class="hidden-blook-art">${limeSvg(lime,42)}</div><b>${qty?esc(limeLabel(lime)):'???'}</b><span>${qty?`${esc(lime.rarity||'Common')} · Owned ×${qty}`:'Undiscovered'}</span></article>`}).join('')}</div></section>`:'';
+                 el.innerHTML = `${title('My Limes','Every Lime has a little personality.',collectionActions)}<div class="collection-layout"><section class="panel">${panelHead('YOUR COLLECTION',`<span>${list.filter(l => Number(data.inventory[l.id]) > 0).length} unlocked</span>`)}${removalMode?'<p class="muted" style="margin:0 0 10px">Choose one or more owned Limes, then remove them from your collection.</p>':''}<div class="collection-list">${Object.entries(groups).map(([g,items])=>`<div class="pack-group"><div class="group-title"><span>${esc(g)}</span><span>${items.filter(i=>data.inventory[i.id]>0).length}/${items.length}</span></div><div class="collection-items">${items.map(l=>{let qty=data.inventory[l.id]||0;return `<div class="collection-card ${qty?'':'locked'} ${removalSelection.has(String(l.id))?'selected':''}" onclick="${removalMode?`toggleLimeRemoval('${esc(l.id)}')`:`selectLime('${esc(l.id)}')`}" ${removalMode&&!qty?'aria-disabled="true"':''}>${removalMode&&qty?`<span class="qty">${removalSelection.has(String(l.id))?'✓':'+'}</span>`:''}${qty?`<span class="qty" style="${removalMode?'left:4px;right:auto;':''}">x${qty}</span>`:''}${limeSvg(l,49)}<b>${qty?esc(limeLabel(l)):'Undiscovered'}</b><small class="rarity-${l.rarity.toLowerCase()}" style="font-size:8px">${esc(l.rarity)}</small></div>`}).join('')}</div></div>`).join('')}</div></section><aside class="panel inspector">${panelHead('LIME INSPECTOR')}<div class="inspector-art" style="${selected.bg?`background-image:url('${esc(selected.bg)}');background-size:cover;background-position:center`:''}">${limeSvg(selected,130)}</div><h2 style="margin:4px 0">${esc(limeLabel(selected))}</h2><div class="rarity-${selected.rarity.toLowerCase()}">${esc(selected.rarity)}</div><div class="gem-row"><div class="gem">LIME SCORE<strong>${selected.value*10}</strong></div><div class="gem">OWNED<strong>${data.inventory[selected.id]||0}</strong></div><div class="gem">SELL VALUE<strong>${selected.value}</strong></div></div><div class="gem-row">${['Common','Rare','Epic'].map(r=>`<div class="gem">${r}<strong>${ownedIds.map(id=>data.inventory[id]&&limeById(id).rarity===r?data.inventory[id]:0).reduce((a,b)=>a+b,0)}</strong></div>`).join('')}</div><button class="btn alt full" style="margin-bottom:8px" onclick="openLimeLocker('${esc(selected.id)}')">Customize Lime</button><button class="btn green full" onclick="equipLime('${esc(selected.id)}')" ${!data.inventory[selected.id]?'disabled':''}>Equip Lime</button><button class="btn red full" style="margin-top:8px" onclick="removeOwnedLimes(['${esc(selected.id)}'])" ${!data.inventory[selected.id]?'disabled':''}>Remove Lime</button><button class="btn red full" style="margin-top:8px" onclick="sellDuplicates('${esc(selected.id)}')" ${Number(data.inventory[selected.id])<2?'disabled':''}>Sell duplicates</button><p class="muted" style="font-size:9px">Remove deletes every copy. Selling keeps one copy.</p></aside></div>${hiddenMarkup}`
+            
+     }
 
-         function selectLime(id) {
+          function selectLime(id) {
        selectedLime = id;
        render()
      };
@@ -2820,8 +2957,28 @@
 
      }
 
-     function renderMarket(el) {
-       el.innerHTML = `${title('Lime Market','Pick a pack. See who you discover.')}<div class="market-layout"><section class="panel">${panelHead('THE PACK SHELF',`<span>${data.tokens} tokens</span>`)}<div class="pack-grid">${marketPacks().map(packCard).join('') || '<p class="empty-state">No illustrated packs are available right now.</p>'}</div></section><aside class="panel stand">${panelHead('CITRUS STAND')}<div class="stand-art">${icon('market')}<br>FRESH PICKS</div><h2 style="margin:4px 0">Daily Citrus</h2><p>One bright bundle, once a day.</p><button class="btn full" onclick="dailyClaim()">Claim +250 tokens</button><hr style="border:1px solid #4a1c56;margin:16px 0"><p style="font-size:10px">Packs contain Common, Uncommon, Rare, Epic, Legendary, Chroma, Unique, Mythical, and Sour Limes.</p></aside></div>`
+           async function buyMarketBlook(id) {
+        const lime=limelist().find(item=>String(item.id)===String(id)&&item.marketItem);
+        if(!lime||!account||!sb||!playerProfile)return toast('Sign in to buy a Market Blook.');
+        if(Number(data.inventory[lime.id])>0)return toast('You already own this one-time Blook.');
+        const price=Math.max(1,Number(lime.marketPrice)||100);
+        if(Number(data.tokens)<price)return toast(`You need ${(price-Number(data.tokens)).toLocaleString()} more tokens.`);
+        try {
+          const {data:debited,error:debitError}=await sb.from('profiles').update({tokens:Number(data.tokens)-price}).eq('id',account.id).gte('tokens',price).select('id').maybeSingle();
+          if(debitError)throw debitError;
+          if(!debited)throw new Error('Your token balance changed. Refresh and try again.');
+          const {error:ownError}=await sb.from('user_limes').insert({user_id:account.id,lime_id:String(lime.id),quantity:1});
+          if(ownError){await sb.from('profiles').update({tokens:Number(data.tokens)}).eq('id',account.id);if(ownError.code==='23505')throw new Error('You already own this one-time Blook.');throw ownError;}
+          data.tokens-=price;data.inventory[lime.id]=1;data.history.unshift(`Bought ${limeLabel(lime)} from Limelet Market for ${price} tokens.`);data.history=data.history.slice(0,25);
+          try{await persistPlayer();}catch(error){console.warn('Market purchase was completed but profile sync needs a retry:',error);}
+          render();toast(`${limeLabel(lime)} is yours—forever!`);
+        } catch(error){console.error('Limelet Market purchase failed:',error);toast(`Purchase failed: ${error.message||'Please try again.'}`);}
+      }
+
+      function renderMarket(el) {
+       const marketBlooks=limelist().filter(lime=>lime.marketItem);
+       const marketCards=marketBlooks.length?marketBlooks.map(lime=>{const owned=Number(data.inventory[lime.id])>0;return `<article class="market-item-card"><div class="market-item-art">${limeSvg(lime,92)}</div><div class="market-item-info"><span class="market-once-badge">ONE-TIME ITEM</span><h3>${esc(limeLabel(lime))}</h3><span class="rarity-${String(lime.rarity||'common').toLowerCase()}">${esc(lime.rarity||'Common')}</span><p>${owned?'Already in your collection':'A special Blook with no pack to open.'}</p><button class="btn full ${owned?'alt':''}" onclick="buyMarketBlook('${esc(lime.id)}')" ${owned?'disabled':''}>${owned?'Owned forever':`Buy once · ${Number(lime.marketPrice)||100} tokens`}</button></div></article>`}).join(''):'<div class="market-empty">No Limelet Market Blooks are listed right now. Check back soon!</div>';
+       el.innerHTML = `${title('Limelet Market','Special Blooks, yours forever after one purchase.')}<section class="market-feature panel">${panelHead('ONE-TIME FINDS',`<span>${Number(data.tokens).toLocaleString()} tokens</span>`)}<p class="market-intro">Each Blook can be purchased once per account. No pack required—buy it and it stays in your collection.</p><div class="market-special-grid">${marketCards}</div></section><div class="market-layout" style="margin-top:14px"><section class="panel">${panelHead('THE PACK SHELF',`<span>${data.tokens} tokens</span>`)}<div class="pack-grid">${marketPacks().map(packCard).join('') || '<p class="empty-state">No illustrated packs are available right now.</p>'}</div></section><aside class="panel stand">${panelHead('CITRUS STAND')}<div class="stand-art">${icon('market')}<br>FRESH PICKS</div><h2 style="margin:4px 0">Daily Citrus</h2><p>One bright bundle, once a day.</p><button class="btn full" onclick="dailyClaim()">Claim +250 tokens</button><hr style="border:1px solid #4a1c56;margin:16px 0"><p style="font-size:10px">Packs contain Common, Uncommon, Rare, Epic, Legendary, Chroma, Unique, Mythical, and Sour Limes.</p></aside></div>`
      }
 
            let packOpening = false;
@@ -2945,23 +3102,17 @@
        overlay.style.setProperty('--rarity-b',colorB);
        document.body.appendChild(overlay);
        const packButton = overlay.querySelector('.wave-pack-button');
-               packButton.addEventListener('click', async () => {
-          if (state.animating || state.skipped) return;
-          state.animating = true;
-          const fast = state.fastOpen;
-          const chargeTime = fast ? 560 : 1480;
-          overlay.style.setProperty('--charge-duration', `${chargeTime}ms`);
-          overlay.style.setProperty('--wave-step', fast ? '5ms' : '18ms');
-          overlay.style.setProperty('--wave-duration', fast ? '90ms' : '180ms');
-          packButton.classList.add('charging');
-          await packSleep(chargeTime);
-          if (state.skipped || !overlay.isConnected) return;
-          packButton.classList.add('burst');
-          overlay.classList.add('pack-burst');
-          await packSleep(fast ? 100 : 230);
-          if (state.skipped || !overlay.isConnected) return;
-          packButton.hidden = true;
-          overlay.classList.remove('pack-burst');
+                               packButton.addEventListener('click', async () => {
+           if (state.animating || state.skipped) return;
+           state.animating = true;
+           const fast = state.fastOpen;
+           overlay.style.setProperty('--wave-step', fast ? '5ms' : '18ms');
+           overlay.style.setProperty('--wave-duration', fast ? '90ms' : '180ms');
+           packButton.classList.add('ripping');
+           await packSleep(fast ? 260 : 650);
+           if (state.skipped || !overlay.isConnected) return;
+           packButton.hidden = true;
+
                      const chroma = ['chroma','unique','mythical'].includes(rarity);
            const sour = rarity === 'sour';
            const setWave = (a,b,flash=false) => {
@@ -3107,7 +3258,7 @@
      }
 
          function renderChat(el) {
-               el.innerHTML = `${title('Global Chat','Meet Limelet players from everywhere.',`<span id="liveBadge" class="live-badge ${live?'':'offline'}">${live?'Live':'Offline'}</span>`)}<div class="chat-layout"><section class="panel chat-main">${panelHead('LIMELET LOUNGE',`<button class="btn small" onclick="dailyClaim()">Daily +250</button>`)}<div class="chat-top"><div class="channel-tabs">${['general','pack-flex','lounge'].map(c=>`<button class="channel-tab ${data.channel===c?'active':''}" onclick="switchChannel('${c}')">#${c}</button>`).join('')}</div><span class="muted" style="font-size:9px">Be kind. Have fun.</span></div><div class="messages" id="messages"></div><div id="chatModerationNotice" class="muted" style="padding:0 12px 8px;font-size:11px"></div><div class="chat-compose-wrap"><div class="emoji-pop ${emojiOpen?'':'hidden'}" id="emojiPicker">${['😀','😎','🥳','😂','😍','🤩','🌟','🍋','🍊','💚','🎉','👏','🔥','✨','💜','🐸','🍀','🌈'].map(x=>`<button type="button" onclick="insertEmoji('${x}')">${x}</button>`).join('')}</div><form class="chat-compose" onsubmit="sendChatFromForm(event)"><button class="btn alt" type="button" onclick="emojiOpen=!emojiOpen;render()">☺</button><input id="chatInput" maxlength="250" placeholder="Write a message..." autocomplete="off"><button class="btn alt" id="chatFileButton" type="button" onclick="document.getElementById('chatFileInput').click()" title="Share a file" ${canUploadChatFiles()?'':'disabled'}>📎</button><input id="chatFileInput" type="file" hidden onchange="uploadChatFile(event)" ${canUploadChatFiles()?'':'disabled'}><button class="btn" id="chatSendButton" type="submit">Send</button><button class="btn green" id="chatFlexButton" type="button" onclick="flexOwned()">Flex Lime</button></form></div></section><aside class="panel chat-side">${panelHead('ALL PLAYERS',`<span id="onlineCount">0</span>`)}<div class="player-list" id="playersList"></div></aside></div>`;
+               el.innerHTML = `${title('Global Chat','Meet Limelet players from everywhere.',`<span id="liveBadge" class="live-badge ${live?'':'offline'}">${live?'Live':'Offline'}</span>`)}<div class="chat-layout"><section class="panel chat-main">${panelHead('LIMELET LOUNGE',`<button class="btn small" onclick="dailyClaim()">Daily +250</button>`)}<div class="chat-top"><div class="channel-tabs">${['general','pack-flex','lounge'].map(c=>`<button class="channel-tab ${data.channel===c?'active':''}" onclick="switchChannel('${c}')">#${c}</button>`).join('')}</div><span class="muted" style="font-size:9px">Be kind. Have fun.</span></div><div class="messages" id="messages"></div><div id="chatModerationNotice" class="muted" style="padding:0 12px 8px;font-size:11px"></div><div class="chat-compose-wrap"><div class="emoji-pop ${emojiOpen?'':'hidden'}" id="emojiPicker">${['😀','😎','🥳','😂','😍','🤩','🌟','🍋','🍊','💚','🎉','👏','🔥','✨','💜','🐸','🍀','🌈'].map(x=>`<button type="button" onclick="insertEmoji('${x}')">${x}</button>`).join('')}</div><form class="chat-compose" onsubmit="sendChatFromForm(event)"><button class="btn alt" type="button" onclick="emojiOpen=!emojiOpen;render()">☺</button><input id="chatInput" maxlength="250" placeholder="Write a message..." autocomplete="off"><button class="btn alt" type="button" onclick="toggleChatPollMaker()" title="Create a poll" aria-label="Create a poll">📊</button><button class="btn alt" id="chatFileButton" type="button" onclick="document.getElementById('chatFileInput').click()" title="Share a file" ${canUploadChatFiles()?'':'disabled'}>📎</button><input id="chatFileInput" type="file" hidden onchange="uploadChatFile(event)" ${canUploadChatFiles()?'':'disabled'}><button class="btn" id="chatSendButton" type="submit">Send</button><button class="btn green" id="chatFlexButton" type="button" onclick="flexOwned()">Flex Lime</button></form><form id="chatPollMaker" class="chat-poll-maker" onsubmit="createChatPoll(event)"><strong>📊 Create a poll</strong><input id="chatPollQuestion" maxlength="180" placeholder="Ask the community a question" required><textarea id="chatPollChoices" maxlength="360" placeholder="Add 2–4 choices, one per line" required></textarea><small>Optional image (JPG, PNG, GIF, or WebP · max 8 MB)</small><input id="chatPollImage" type="file" accept="image/png,image/jpeg,image/gif,image/webp"><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn alt" type="button" onclick="toggleChatPollMaker(false)">Cancel</button><button class="btn green" id="chatPollSubmit" type="submit">Post poll</button></div></form></div></section><aside class="panel chat-side">${panelHead('ALL PLAYERS',`<span id="onlineCount">0</span>`)}<div class="player-list" id="playersList"></div></aside></div>`;
                renderChatMessages();
         renderOnline();
         updateChatBanUI();
@@ -3176,11 +3327,11 @@
        const button=$('#chatFileButton');if(button){button.disabled=true;button.textContent='…';}
        try{
                    const cleanName=String(file.name||'file').replace(/[\\/\\\\]/g,'_').replace(/[^a-zA-Z0-9._() -]/g,'_').slice(0,64)||'file';
-                   // Storage policies commonly scope each player's files to a top-level user-id folder.
-          // Keep chat uploads in that same permitted namespace as pack artwork.
-          const path=`${account.id}/chat/${Date.now()}-${Math.random().toString(36).slice(2,9)}-${cleanName}`;
-          const store=sb.storage.from('limelet-assets');
-         const {error}=await store.upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream',cacheControl:'3600'});
+                                       // Storage access is scoped to each player's top-level folder, just like Blook artwork.
+           // Avoid a nested chat folder and use upsert to match the artwork uploader's storage settings.
+           const path=`${account.id}/chat-${Date.now()}-${Math.random().toString(36).slice(2,9)}-${cleanName}`;
+           const store=sb.storage.from('limelet-assets');
+          const {error}=await store.upload(path,file,{upsert:true,contentType:file.type||'application/octet-stream',cacheControl:'3600'});
          if(error)throw error;
          const url=store.getPublicUrl(path)?.data?.publicUrl;
          if(!url)throw new Error('The file uploaded, but no public link was returned. Check the limelet-assets bucket permissions.');
@@ -3207,23 +3358,24 @@
      async function loadChatMessages() {
       if (!sb) return;
       const {data:rows,error} = await sb.from('chat_messages').select('*').order('created_at',{ascending:false}).limit(100);
-             if (!error && rows) { chatMessages=rows.reverse().filter(row=>!moderatedDeletedIds.has(String(row.id))).map(row=>({id:row.id,user_id:row.user_id,name:row.username,channel:row.channel,text:row.message,time:row.created_at,flex:row.flex,look:row.look})); if(page==='chat')renderChatMessages(); }
+             if (!error && rows) { chatMessages=rows.reverse().filter(row=>!moderatedDeletedIds.has(String(row.id))).map(row=>({id:row.id,user_id:row.user_id,name:row.username,channel:row.channel,text:row.message,time:row.created_at,flex:row.flex,look:row.look})); chatMessages.forEach(subscribeChatPollVotes); if(page==='chat')renderChatMessages(); }
     }
 
     function subscribeGlobalChat() {
       if (!sb || chatSubscription) return;
       chatSubscription=sb.channel('limelet-global-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},payload=>{
                  const row=payload.new, msg={id:row.id,user_id:row.user_id,name:row.username,channel:row.channel,text:row.message,time:row.created_at,flex:row.flex,look:row.look};
-         if(moderatedDeletedIds.has(String(msg.id)))return;
-         if (!chatMessages.some(item=>String(item.id)===String(msg.id))) chatMessages.push(msg);
+                   if(moderatedDeletedIds.has(String(msg.id)))return;
+          subscribeChatPollVotes(msg);
+          if (!chatMessages.some(item=>String(item.id)===String(msg.id))) chatMessages.push(msg);
         chatMessages=chatMessages.slice(-100); if(page==='chat')renderChatMessages();
       }).subscribe();
     }
 
-                                       function renderChatMessages() {
-                   let box=$('#messages');if(!box)return;let visible=chatMessages.filter(m=>m.channel===data.channel&&!moderatedDeletedIds.has(String(m.id)));
+                                                           function renderChatMessages() {
+                    let box=$('#messages');if(!box)return;let visible=chatMessages.filter(m=>m.channel===data.channel&&!moderatedDeletedIds.has(String(m.id)));
          const basic={fontFamily:'Titan One',fontColorA:'#274a20',fontColorB:'#69b943',chatColorA:'#274a20',chatColorB:'#69b943'};
-                   box.innerHTML=visible.length?visible.map(m=>{const ownMessage=!!account&&(String(m.user_id)===String(account.id)||(!m.user_id&&m.name===account.username));const cached=globalOnline[m.user_id]||Object.values(globalOnline).find(p=>String(p.id)===String(m.user_id)||p.name===m.name)||{};const saved=m.look||{};const look=ownMessage?publicLook():profileLook({...cached,...saved,equipped_lime:m.equipped_lime||saved.equipped_lime||cached.equipped_lime,banner:m.banner||saved.banner||cached.banner,name_color:m.name_color||saved.name_color||cached.name_color,chat_color:m.chat_color||saved.chat_color||cached.chat_color});const isPlus=ownMessage?!!playerProfile?.is_lime_plus:!!(saved.is_lime_plus??cached.is_lime_plus);const style=isPlus?(look.customizations||cached.customizations||{}):{};const colors=isPlus?{...basic,...style}:basic;const nameColor=isPlus?`linear-gradient(90deg,${colors.fontColorA},${colors.fontColorB})`:look.name_color||'#274a20';const chatColor=isPlus?`linear-gradient(90deg,${colors.chatColorA},${colors.chatColorB})`:look.chat_color||'#69b943';const font=esc(`${JSON.stringify(isPlus?playerFontName(colors):'Titan One')},system-ui,sans-serif`);const nameStyle=`background:${esc(nameColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent`;const attachment=attachmentFromMessage(m.text);return `<div class="message ${ownMessage?'mine':''}"><div class="message-head">${customAvatar(look,32)}<button class="username-link" style="${nameStyle}" onclick="openPlayerProfile('${esc(m.name)}')"><b>${esc(m.name)}</b>${isPlus?plusBadgeHtml():''}</button>${roleBadgesHtml(m.user_id)}<span>${new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>${canModerateChat()&&m.id?`<span style="margin-left:auto;display:flex;gap:4px"><button class="btn red small" onclick="moderateDeleteMessage('${esc(m.id)}')" title="Delete message">Delete</button>${!ownMessage&&m.user_id?`<button class="btn small" onclick="moderateBanPlayer('${esc(m.user_id)}')" title="Ban from chat for 10 minutes">Ban 10m</button>`:''}</span>`:''}</div>${attachment?renderChatAttachment(attachment):`<div class="message-text" style="background:${esc(chatColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:${font}">${esc(m.text)}</div>`}${m.flex?`<div class="flex-card">${limeSvg(m.flex,45)}<div><b>${esc(m.flex.name)}</b><div class="rarity-${String(m.flex.rarity).toLowerCase()}" style="font-size:9px">${esc(m.flex.rarity)} Lime</div></div></div>`:''}</div>`}).join(''):'<div class="muted" style="text-align:center;padding:35px 5px">No messages yet. Start the conversation.</div>';box.scrollTop=box.scrollHeight
+                   box.innerHTML=visible.length?visible.map(m=>{const ownMessage=!!account&&(String(m.user_id)===String(account.id)||(!m.user_id&&m.name===account.username));const cached=globalOnline[m.user_id]||Object.values(globalOnline).find(p=>String(p.id)===String(m.user_id)||p.name===m.name)||{};const saved=m.look||{};const look=ownMessage?publicLook():profileLook({...cached,...saved,equipped_lime:m.equipped_lime||saved.equipped_lime||cached.equipped_lime,banner:m.banner||saved.banner||cached.banner,name_color:m.name_color||saved.name_color||cached.name_color,chat_color:m.chat_color||saved.chat_color||cached.chat_color});const isPlus=ownMessage?!!playerProfile?.is_lime_plus:!!(saved.is_lime_plus??cached.is_lime_plus);const style=isPlus?(look.customizations||cached.customizations||{}):{};const colors=isPlus?{...basic,...style}:basic;const nameColor=isPlus?`linear-gradient(90deg,${colors.fontColorA},${colors.fontColorB})`:look.name_color||'#274a20';const chatColor=isPlus?`linear-gradient(90deg,${colors.chatColorA},${colors.chatColorB})`:look.chat_color||'#69b943';const font=esc(`${JSON.stringify(isPlus?playerFontName(colors):'Titan One')},system-ui,sans-serif`);const nameStyle=`background:${esc(nameColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent`;const attachment=attachmentFromMessage(m.text);return `<div class="message ${ownMessage?'mine':''}"><div class="message-head">${customAvatar(look,32)}<button class="username-link" style="${nameStyle}" onclick="openPlayerProfile('${esc(m.name)}')"><b>${esc(m.name)}</b>${isPlus?plusBadgeHtml():''}</button>${roleBadgesHtml(m.user_id)}<span>${new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>${canModerateChat()&&m.id?`<span style="margin-left:auto;display:flex;gap:4px"><button class="btn red small" onclick="moderateDeleteMessage('${esc(m.id)}')" title="Delete message">Delete</button>${!ownMessage&&m.user_id?`<button class="btn small" onclick="moderateBanPlayer('${esc(m.user_id)}')" title="Ban from chat for 10 minutes">Ban 10m</button>`:''}</span>`:''}</div>${attachment?renderChatAttachment(attachment):m.flex?.type==='poll'?renderChatPoll(m):`<div class="message-text" style="background:${esc(chatColor)};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:${font}">${esc(m.text)}</div>`}${m.flex?.type==='poll'?'':m.flex?`<div class="flex-card">${limeSvg(m.flex,45)}<div><b>${esc(m.flex.name)}</b><div class="rarity-${String(m.flex.rarity).toLowerCase()}" style="font-size:9px">${esc(m.flex.rarity)} Lime</div></div></div>`:''}</div>`}).join(''):'<div class="muted" style="text-align:center;padding:35px 5px">No messages yet. Start the conversation.</div>';box.scrollTop=box.scrollHeight
        }
 
          function renderOnline() {
@@ -3490,7 +3642,14 @@
      }
 
 
-         function renderAdmin(el) {
+         let pendingAdminSpecialArt='';
+       function toggleSpecialPrice(){const wrap=$('#adminSpecialPriceWrap');if(wrap)wrap.hidden=$('#adminSpecialType')?.value==='hidden';}
+       function readAdminSpecialArt(input){const file=input.files?.[0];if(!file)return;if(file.size>2*1024*1024){toast('Artwork must be 2 MB or smaller.');input.value='';return;}const reader=new FileReader();reader.onload=()=>{pendingAdminSpecialArt=reader.result;const label=$('#adminSpecialFileName');if(label)label.textContent=file.name;};reader.readAsDataURL(file);}
+       function renderAdminSpecialBlooks(){const host=$('#adminSpecialItems');if(!host)return;const items=limelist().filter(lime=>lime.marketItem||lime.isHidden);host.innerHTML=items.length?items.map(lime=>`<article class="market-admin-item"><span>${limeSvg(lime,42)}</span><div><b>${esc(limeLabel(lime))}</b><small>${lime.marketItem?`Limelet Market · ${Number(lime.marketPrice)||100} tokens · one time`:'Hidden Blook · no pack'} · ${esc(lime.rarity||'Common')}</small></div><button class="btn red small" onclick="deleteAdminSpecialBlook('${esc(lime.id)}')">Delete</button></article>`).join(''):'<p class="muted">No Market or hidden Blooks yet.</p>';}
+       function addAdminSpecialBlook(){if(!playerProfile?.is_admin)return toast('Admin access is required.');const name=$('#adminSpecialName')?.value.trim(),kind=$('#adminSpecialType')?.value||'market',price=Math.floor(Number($('#adminSpecialPrice')?.value)||0),url=$('#adminSpecialUrl')?.value.trim()||'';if(!name)return toast('Enter a Blook name.');if(kind==='market'&&(price<1||price>1000000))return toast('Enter a price between 1 and 1,000,000 tokens.');if(url&&!/^https?:\/\//i.test(url))return toast('Artwork URL must start with http:// or https://.');if(limelist().some(item=>item.name.toLowerCase()===name.toLowerCase()))return toast('A Blook with that name already exists.');const id=`${kind==='market'?'market':'hidden'}_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,art=pendingAdminSpecialArt||url;const lime={id,name,rarity:$('#adminSpecialRarity')?.value||'Common',color:'#a8e63a',value:30,pack:kind==='market'?'Limelet Market':'Hidden Blooks',pack_id:kind==='market'?'limelet_market':'limelet_hidden',marketItem:kind==='market',marketPrice:kind==='market'?price:0,isHidden:kind==='hidden',chance:kind==='market'?price:100,asset:art,assetType:pendingAdminSpecialArt?'image/*':(url?'image/*':''),image:art};globalLimes=limelist().concat(lime);pendingAdminSpecialArt='';syncLimes();render();toast(`${name} added to the draft. Save changes everywhere to publish.`);}
+       function deleteAdminSpecialBlook(id){if(!playerProfile?.is_admin)return toast('Admin access is required.');const lime=limelist().find(item=>String(item.id)===String(id)&&(item.marketItem||item.isHidden));if(!lime)return; if(!confirm(`Delete ${lime.name} from the shared catalog?`))return;deletedLimeIds.add(String(id));globalLimes=limelist().filter(item=>String(item.id)!==String(id));syncLimes();render();toast(`${lime.name} removal staged. Save changes everywhere to publish.`);}
+
+       function renderAdmin(el) {
                  if (!account || playerProfile?.is_admin !== true) {
          page = 'stats';
          renderStats(el);
@@ -3503,19 +3662,21 @@
       }
              el.innerHTML = `${title('Admin Panel','Build custom packs, set Lime rarities, and manage the shared catalog.',`<button class="btn green small" id="saveAdminCatalog" onclick="saveAdminCatalog()">Save changes everywhere</button>`)}
        <div class="studio-layout">
-        <section class="panel studio-panel">${panelHead('CUSTOM PACK STUDIO')}<div class="studio-fields">
-          <label>Pack name<input id="studioName" placeholder="e.g. Garden Pack" oninput="updateStudioPreview()"></label>
+                 <section class="panel studio-panel">${panelHead('CUSTOM PACK STUDIO')}<label class="studio-pack-toggle" style="display:flex;align-items:center;gap:9px;margin:10px 0 14px;padding:11px 13px;border:2px solid #b4d890;border-radius:11px;background:#f3fae8;font-size:13px"><input id="studioAddToPack" type="checkbox" checked onchange="studioPackModeChanged()" style="width:18px;height:18px;accent-color:#63a93b"><span><b>Add these Blooks to a pack</b><small style="display:block;margin-top:2px;color:#66805b">Turn this off to create Blooks on their own, without a pack.</small></span></label><div id="studioPackOptions"><div class="studio-fields">
+           <label>Pack name<input id="studioName" placeholder="e.g. Garden Pack" oninput="updateStudioPreview()"></label>
+
           <label>Pack cost (tokens)<input id="studioCost" type="number" value="25" min="1" oninput="updateStudioPreview()"></label>
           <label>Pack color<input id="studioColor" type="color" value="#a8e63a" oninput="updateStudioPreview()"></label>
                      <label class="studio-upload">Pack cover file<input id="studioCoverFile" type="file" accept="image/*" onchange="loadStudioAsset(this.files[0],'cover')"><span id="studioCoverFileName">Any file type · up to 2 MB</span></label>
            <label class="studio-upload">Blook Background file<input id="studioBackgroundFile" type="file" accept="image/*" onchange="loadStudioAsset(this.files[0],'background')"><span id="studioBackgroundFileName">Any file type · up to 2 MB</span></label>
-         </div><div class="studio-cover-options"><label><input type="checkbox" id="studioShowColor" checked onchange="updateStudioPreview()"> Show pack color</label><label><input type="checkbox" id="studioShowWording" checked onchange="updateStudioPreview()"> Show wording on cover</label></div><div class="studio-asset-note">Upload any file type for Blooks, pack covers, or backgrounds. Animated GIFs remain animated, and transparent image backgrounds stay transparent. Each file can be up to 2 MB.</div><div class="studio-actions"><button class="btn green small" onclick="addStudioRow()">+ Add Lime</button><button class="btn alt small" onclick="exportStudioPack()">Export Pack</button><label class="btn alt small" style="display:inline-flex;align-items:center;gap:6px">Import Pack<input type="file" accept="application/json,.json" hidden onchange="importStudioPack(this.files[0]);this.value=''"></label></div>
+                   </div><div class="studio-cover-options"><label><input type="checkbox" id="studioShowColor" checked onchange="updateStudioPreview()"> Show pack color</label><label><input type="checkbox" id="studioShowWording" checked onchange="updateStudioPreview()"> Show wording on cover</label></div><div class="studio-asset-note">Upload any file type for Blooks, pack covers, or backgrounds. Animated GIFs remain animated, and transparent image backgrounds stay transparent. Each file can be up to 2 MB.</div></div><div class="studio-actions"><button class="btn green small" onclick="addStudioRow()">+ Add Blook</button><button class="btn alt small" id="studioExportButton" onclick="exportStudioPack()">Export Pack</button><label class="btn alt small" id="studioImportButton" style="display:inline-flex;align-items:center;gap:6px">Import Pack<input type="file" accept="application/json,.json" hidden onchange="importStudioPack(this.files[0]);this.value=''"></label></div>
+
         <div id="studioRows" class="studio-items"></div>
                  <div class="studio-actions"><button class="btn full" id="studioSaveButton" style="margin-top:10px" onclick="createStudioPack()">Add Pack to Limelet</button><button class="btn alt small" id="studioCancelEdit" style="display:none" onclick="cancelStudioEdit()">Cancel editing</button></div><div class="studio-status" id="studioStatus">Pack contents become globally available once saved. Chance values are weighted drop rates.</div>
         </section>
-                 <aside class="panel studio-panel">${panelHead('PACK PREVIEW')}<div id="studioPreview" class="studio-preview-card"><img class="studio-cover-image" id="studioPreviewCoverImg" hidden alt="Pack cover preview"><div class="studio-preview-tint" id="studioPreviewTint"></div><div class="studio-preview-copy" id="studioPreviewCopy"><b id="studioPreviewTag">PACK PREVIEW</b><div style="font-size:54px;color:#fff;text-shadow:0 3px #24572b">${icon('star')}</div><strong id="studioPreviewName">Your Pack</strong><span class="studio-preview-price" id="studioPreviewCost">25 Tokens · Click to Open</span><span class="studio-preview-count" id="studioPreviewCount">1 Lime in this pack</span></div><a id="studioCoverDownload" hidden class="studio-preview-price" download>Download cover file</a><a id="studioBackgroundDownload" hidden class="studio-preview-price" download>Download Blook Background file</a></div></aside>
+                                   <aside class="panel studio-panel" id="studioPreviewPanel">${panelHead('PACK PREVIEW')}<div id="studioPreview" class="studio-preview-card"><img class="studio-cover-image" id="studioPreviewCoverImg" hidden alt="Pack cover preview"><div class="studio-preview-tint" id="studioPreviewTint"></div><div class="studio-preview-copy" id="studioPreviewCopy"><b id="studioPreviewTag">PACK PREVIEW</b><div style="font-size:54px;color:#fff;text-shadow:0 3px #24572b">${icon('star')}</div><strong id="studioPreviewName">Your Pack</strong><span class="studio-preview-price" id="studioPreviewCost">25 Tokens · Click to Open</span><span class="studio-preview-count" id="studioPreviewCount">1 Lime in this pack</span></div><a id="studioCoverDownload" hidden class="studio-preview-price" download>Download cover file</a><a id="studioBackgroundDownload" hidden class="studio-preview-price" download>Download Blook Background file</a></div></aside>
       </div>
-                           <section class="panel" style="margin:14px 0">${panelHead('GRANT A BLOOK')}<p>Grant a Lime directly to a player’s collection.</p><div class="admin-controls"><input id="grantBlookUsername" placeholder="Player username"><select id="grantBlookId">${limelist().concat(data.customLimes).map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${esc(l.rarity||'Common')}</option>`).join('')}</select><input id="grantBlookQuantity" type="number" min="1" max="999" value="1" aria-label="Quantity"><button class="btn green" onclick="adminGrantBlook()">Grant Blook</button></div></section><div class="columns"><section class="panel">${panelHead('SHARED PACKS')}<p>Choose a pack to load its details and Lime contents into Custom Pack Studio.</p><div class="admin-list">${packs().map(p=>{const i=packs().indexOf(p);return `<div class="admin-chip" style="display:flex;align-items:center;gap:7px"><span>${esc(p.name)} · ${p.price||25} tokens</span><button class="btn green small" onclick="editStudioPack(${i})">Edit</button><button class="btn red small" onclick="deletePackIndex(${i})">Remove</button></div>`}).join('') || '<p>No shared packs yet.</p>'}</div><div class="admin-section pack-appearance-editor"><b>Replace Pack Artwork</b><p>Upload a complete pack image to replace the pack design everywhere. Your image is used as-is—no Limelet name, tint, frame, or extra artwork is added on top. Animated images stay animated.</p><label>Pack to customize<select id="appearancePack" onchange="loadPackAppearance(this.value)">${packs().map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label class="studio-upload">Upload complete pack artwork<input id="appearanceFile" type="file" accept="image/*"><span id="appearanceFileName">Choose an image · up to 2 MB</span></label><label>Or use image URL<input id="appearanceUrl" placeholder="https://..." oninput="updatePackAppearancePreview()"></label><div class="appearance-preview-wrap"><small>FULL ARTWORK PREVIEW</small><div id="appearancePreview" class="pack-appearance-preview"></div></div><div class="studio-actions"><button class="btn small" onclick="savePackAppearance()">Save pack artwork</button><button class="btn alt small" onclick="clearPackAppearanceCover()">Restore default pack</button></div></div></section><section class="panel">${panelHead('LIMES')}<div class="admin-list">${limelist().concat(data.customLimes).map(l=>`<button class="admin-chip" onclick="deleteLime('${esc(l.id)}')">${esc(l.name)} · remove</button>`).join('')}</div><div class="admin-section"><b>Add a Lime</b><div class="modal-grid"><label>Name<input id="adminLimeName" placeholder="Lime name"></label><label>Pack<select id="adminLimePack">${packs().map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label>Rarity<select id="adminLimeRarity">${['Common','Uncommon','Rare','Epic','Legendary','Chroma','Unique','Mythical','Sour'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Color<input id="adminLimeColor" type="color" value="#a8e63a"></label><label class="studio-upload">Lime artwork<input id="adminLimeArtFile" type="file" accept="image/*" onchange="readPreview(this.files[0],'adminLimeArtPreview')"><span>Optional · image up to 2 MB</span></label><div id="adminLimeArtPreview"></div></div><button class="btn small" onclick="adminAddLime()">Add Lime to draft</button></div><div class="admin-section"><b>Custom Lime background</b><label>Choose image<input id="limeFile" type="file" accept="image/*"></label><label>Or paste image URL<input id="limeUrl" placeholder="https://..."></label><label>Apply to Lime<select id="backgroundLime">${limelist().concat(data.customLimes).map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}</select></label><button class="btn small" onclick="applyLimeBackground()">Apply background</button></div></section></div>`;
+                           <section class="panel" style="margin:14px 0">${panelHead('GRANT A BLOOK')}<p>Grant a Lime directly to a player’s collection.</p><div class="admin-controls"><input id="grantBlookUsername" placeholder="Player username"><select id="grantBlookId">${limelist().concat(data.customLimes).map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${esc(l.rarity||'Common')}</option>`).join('')}</select><input id="grantBlookQuantity" type="number" min="1" max="999" value="1" aria-label="Quantity"><button class="btn green" onclick="adminGrantBlook()">Grant Blook</button></div></section><div class="columns"><section class="panel">${panelHead('SHARED PACKS')}<p>Choose a pack to load its details and Lime contents into Custom Pack Studio. Hidden packs stay in this list and can be shown again; they won’t appear on the Market pack shelf.</p><div class="admin-list">${packs().map((p,i)=>{const visible=p.is_active!==false;return `<div class="admin-chip" style="display:flex;align-items:center;flex-wrap:wrap;gap:7px"><span style="flex:1;min-width:130px">${esc(p.name)} · ${p.price||25} tokens · <b style="color:${visible?'#39843b':'#a24545'}">${visible?'Shown':'Hidden'}</b></span><button class="btn ${visible?'alt':'green'} small" onclick="toggleSharedPackVisibility(${i})">${visible?'Hide':'Show'}</button><button class="btn green small" onclick="editStudioPack(${i})">Edit</button><button class="btn red small" onclick="deletePackIndex(${i})">Remove</button></div>`}).join('') || '<p>No shared packs yet.</p>'}</div><div class="admin-section pack-appearance-editor"><b>Replace Pack Artwork</b><p>Upload a complete pack image to replace the pack design everywhere. Your image is used as-is—no Limelet name, tint, frame, or extra artwork is added on top. Animated images stay animated.</p><label>Pack to customize<select id="appearancePack" onchange="loadPackAppearance(this.value)">${packs().map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label class="studio-upload">Upload complete pack artwork<input id="appearanceFile" type="file" accept="image/*"><span id="appearanceFileName">Choose an image · up to 2 MB</span></label><label>Or use image URL<input id="appearanceUrl" placeholder="https://..." oninput="updatePackAppearancePreview()"></label><div class="appearance-preview-wrap"><small>FULL ARTWORK PREVIEW</small><div id="appearancePreview" class="pack-appearance-preview"></div></div><div class="studio-actions"><button class="btn small" onclick="savePackAppearance()">Save pack artwork</button><button class="btn alt small" onclick="clearPackAppearanceCover()">Restore default pack</button></div></div></section><section class="panel">${panelHead('LIMES')}<div class="admin-list">${limelist().concat(data.customLimes).map(l=>`<button class="admin-chip" onclick="deleteLime('${esc(l.id)}')">${esc(l.name)} · remove</button>`).join('')}</div><div class="admin-section"><b>Add a Lime</b><div class="modal-grid"><label>Name<input id="adminLimeName" placeholder="Lime name"></label><label>Pack<select id="adminLimePack">${packs().map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label>Rarity<select id="adminLimeRarity">${['Common','Uncommon','Rare','Epic','Legendary','Chroma','Unique','Mythical','Sour'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Color<input id="adminLimeColor" type="color" value="#a8e63a"></label><label class="studio-upload">Lime artwork<input id="adminLimeArtFile" type="file" accept="image/*" onchange="readPreview(this.files[0],'adminLimeArtPreview')"><span>Optional · image up to 2 MB</span></label><div id="adminLimeArtPreview"></div></div><button class="btn small" onclick="adminAddLime()">Add Lime to draft</button></div><div class="admin-section"><b>Custom Lime background</b><label>Choose image<input id="limeFile" type="file" accept="image/*"></label><label>Or paste image URL<input id="limeUrl" placeholder="https://..."></label><label>Apply to Lime<select id="backgroundLime">${limelist().concat(data.customLimes).map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}</select></label><button class="btn small" onclick="applyLimeBackground()">Apply background</button></div></section></div>`;
                 addStudioRow();
         renderSupabaseAdmin($('#mainContent'));
         
@@ -3626,11 +3787,26 @@
        studioAssetLink(studioBackground && !studioBackground.type.startsWith('image/') ? studioBackground : null, 'studioBackgroundDownload')
      }
 
-         function editStudioPack(index) {
+         function studioPackModeChanged(){
+        const packMode=$('#studioAddToPack')?.checked!==false;
+        const options=$('#studioPackOptions'), preview=$('#studioPreviewPanel'), layout=document.querySelector('.studio-layout');
+        if(options)options.hidden=!packMode;
+        if(preview)preview.hidden=!packMode;
+        if(layout)layout.classList.toggle('studio-standalone',!packMode);
+        ['studioExportButton','studioImportButton'].forEach(id=>{const button=$('#'+id);if(button)button.hidden=!packMode;});
+        const saveButton=$('#studioSaveButton');
+        if(saveButton&&!studioEditingName)saveButton.textContent=packMode?'Add Pack to Limelet':'Add Blooks to Limelet';
+        const status=$('#studioStatus');
+        if(status&&!studioEditingName)status.textContent=packMode?'Pack contents become globally available once saved. Chance values are weighted drop rates.':'Create standalone Blooks with no pack. You can add them to a pack later by editing a pack.';
+      }
+
+      function editStudioPack(index) {
        const pack = packs()[index];
        if (!pack) return;
-       studioEditingName = pack.name;
-               if ($('#studioName')) $('#studioName').value = pack.name;
+               studioEditingName = pack.name;
+                if ($('#studioAddToPack')) { $('#studioAddToPack').checked = true; $('#studioAddToPack').disabled = true; }
+                if ($('#studioName')) $('#studioName').value = pack.name;
+
         if ($('#studioCost')) $('#studioCost').value = pack.price || 25;
         if ($('#studioColor')) $('#studioColor').value = /^#[0-9a-f]{6}$/i.test(pack.color || '') ? pack.color : '#a8e63a';
         if ($('#studioShowColor')) $('#studioShowColor').checked = pack.coverColorEnabled !== false;
@@ -3646,6 +3822,7 @@
        packLimes.forEach(({lime,chance}) => addStudioRow(lime.name,lime.rarity,chance ?? 100,lime.color || '#a8e63a',lime.asset ? {name:lime.assetName || 'Blook file',type:lime.assetType || 'application/octet-stream',data:lime.asset} : null,lime.id));
        if (!packLimes.length) addStudioRow();
                if ($('#studioSaveButton')) $('#studioSaveButton').textContent = 'Save Pack Changes';
+         studioPackModeChanged();
         if ($('#studioCancelEdit')) $('#studioCancelEdit').style.display = '';
         if ($('#studioStatus')) $('#studioStatus').textContent = `Editing “${pack.name}”. Saving updates this shared pack and its Limes.`;
        updateStudioPreview();
@@ -3653,18 +3830,22 @@
        toast(`${pack.name} loaded into Custom Pack Studio.`)
      }
 
-     function cancelStudioEdit() {
-       studioEditingName = '';
-       studioCover = null;
+           function cancelStudioEdit() {
+        studioEditingName = '';
+        if ($('#studioAddToPack')) { $('#studioAddToPack').checked = true; $('#studioAddToPack').disabled = false; }
+        studioCover = null;
+
        studioBackground = null;
        render();
        toast('Pack editing cancelled.')
      }
 
-     function createStudioPack() {
-       const name = $('#studioName').value.trim();
-       if (!name) return toast('Enter a pack name.');
-       if (packs().some(p => p.name.toLowerCase() === name.toLowerCase() && p.name !== studioEditingName)) return toast('That pack already exists.');
+           function createStudioPack() {
+        const packMode=$('#studioAddToPack')?.checked!==false;
+        const name = $('#studioName')?.value.trim()||'';
+        if (packMode&&!name) return toast('Enter a pack name.');
+        if (packMode&&packs().some(p => p.name.toLowerCase() === name.toLowerCase() && p.name !== studioEditingName)) return toast('That pack already exists.');
+
        const rows = [...document.querySelectorAll('.studio-row')];
        const contents = rows.map(row => ({
          id:row.dataset.limeId || '',
@@ -3674,8 +3855,15 @@
          color: row.querySelector('.studio-lime-color').value,
          asset: row.dataset.asset ? {name:row.dataset.assetName,type:row.dataset.assetType,data:row.dataset.asset} : null
        }));
-       if (!contents.length || contents.some(item => !item.name)) return toast('Give every Lime a name before saving.');
-               const oldPack = packs().find(p => p.name === studioEditingName) || {};
+               if (!contents.length || contents.some(item => !item.name)) return toast('Give every Blook a name before saving.');
+        if(!packMode){
+          if(studioEditingName)return toast('Pack editing must stay attached to its pack.');
+          const stamp=Date.now();
+          const standalone=contents.map((item,index)=>({id:item.id||`standalone_${stamp}_${index}_${Math.random().toString(36).slice(2,6)}`,name:item.name,rarity:item.rarity,color:item.color,pack:'',pack_id:'',standalone:true,value:25,bg:'',asset:item.asset?.data||'',assetName:item.asset?.name||'',assetType:item.asset?.type||''}));
+          globalLimes=limelist().concat(standalone);syncLimes();render();toast(`${standalone.length} standalone Blook${standalone.length===1?'':'s'} added. Save changes everywhere to publish.`);return;
+        }
+                const oldPack = packs().find(p => p.name === studioEditingName) || {};
+
         const newPackId = oldPack.id || `limepack_${name.toLowerCase().replace(/[^a-z0-9]+/g,'_')}_${Date.now()}`;
         const pack = {...oldPack,id:newPackId,name,price:Math.max(1,+$('#studioCost').value||25),color:$('#studioColor').value,coverColorEnabled:$('#studioShowColor').checked,coverWording:$('#studioShowWording').checked,cover:studioCover?.type?.startsWith('image/') ? studioCover.data : '',coverAsset:studioCover,background:studioBackground?.type?.startsWith('image/') ? studioBackground.data : '',backgroundAsset:studioBackground,contents:[]};
        const stamp = Date.now();
@@ -3688,11 +3876,13 @@
         replacedIds.forEach(id=>{if(id&&!keptIds.has(String(id)))deletedLimeIds.add(String(id));});
         globalLimes = limelist().filter(l => !replacedIds.has(l.id)).concat(created);
        syncPacks(); syncLimes();
-       studioCover = null;
-       studioBackground = null;
-       studioEditingName = '';
-       render();
-       toast('Pack and Lime changes are live.')
+               studioCover = null;
+        studioBackground = null;
+        studioEditingName = '';
+        if ($('#studioAddToPack')) { $('#studioAddToPack').checked = true; $('#studioAddToPack').disabled = false; }
+        render();
+        toast('Pack and Lime changes are live.')
+
      }
 
          function exportStudioPack() {
@@ -3767,12 +3957,9 @@
               const deletedPackIds = new Set();
       const deletedLimeIds = new Set();
              function markAdminCatalogDraft() {
-         try {
-           localStorage.setItem('limelet_global_packs',JSON.stringify(packs()));
-           localStorage.setItem('limelet_global_limes',JSON.stringify(limelist()));
-         } catch (error) {
-           console.warn('Admin draft is too large for local browser storage; it will still publish to the catalog.', error);
-         }
+                   // Preserve smaller drafts locally, but never let artwork fill browser storage.
+          cacheCatalog('packs',packs());
+          cacheCatalog('limes',limelist());
          const status=$('#studioStatus');
         if(status) status.textContent='Unsaved Admin Studio changes. Select “Save changes everywhere” to publish artwork and catalog updates to Supabase.';
         const button=$('#saveAdminCatalog');
@@ -3869,7 +4056,8 @@
              lime.asset=image;lime.image=image;lime.bg=background;
              const limePack=draftPacks.find(p=>p.name===lime.pack||String(p.id)===String(lime.pack_id||''));
              lime.pack_id=limePack?.id||lime.pack_id||lime.pack||'Custom';
-             limeRows.push({id:String(lime.id),name:lime.name,pack_id:String(lime.pack_id),rarity:lime.rarity||'Common',chance:Number(lime.chance)||100,image});
+                           const chance=lime.marketItem?Math.max(1,Number(lime.marketPrice)||Number(lime.chance)||100):(Number(lime.chance)||100);
+              limeRows.push({id:String(lime.id),name:lime.name,pack_id:String(lime.pack_id),rarity:lime.rarity||'Common',chance,image});
            }
            // Upsert first, then remove anything absent from the saved draft. This also clears
            // abandoned/legacy generated records and handles an intentionally empty catalog.
@@ -3928,10 +4116,23 @@
        syncPacks();syncLimes();render();toast('Pack removal staged. Save changes everywhere to publish it.')
      }
 
-     function deletePack(name) {
-       const index = packs().findIndex(p => p.name === name);
-       if (index >= 0) deletePackIndex(index)
-     }
+           function deletePack(name) {
+        const index = packs().findIndex(p => p.name === name);
+        if (index >= 0) deletePackIndex(index)
+      }
+
+      function toggleSharedPackVisibility(index) {
+        if (!playerProfile?.is_admin) return toast('Admin access is required.');
+        const pack = packs()[index];
+        if (!pack) return;
+        const willShow = pack.is_active === false;
+        globalPacks = packs().map((item, i) => i === index ? {...item, is_active: willShow} : item);
+        syncPacks();
+        render();
+        toast(`“${pack.name}” will be ${willShow ? 'shown' : 'hidden'} in the Market after you save changes.`);
+      }
+
+
 
          function adminAddLime() {
        const name=$('#adminLimeName').value.trim();
